@@ -359,3 +359,65 @@ correto. Não cobre erro de modelo, truncamento nem viés.
 entre sementes/realizações. Se a segunda for maior, é ela que o leitor precisa
 ver. E antes de chamar um desvio de "significativo", verifique se ele é
 viés de modelo em vez de flutuação.
+
+---
+
+## L20. `chi2_reduzido ~ 1` não valida uma família (Experimento #04)
+
+**Medido.** Três geometrias radicalmente diferentes — Hayward (regular BH),
+Bardeen (núcleo de vácuo), Simpson–Visser (bounce) — ajustadas com a família
+`y² = 1 − r_s/r + α/r³`:
+
+| física | χ²_red | p-valor |
+|---|---|---|
+| Hayward | 1.07 ± 0.09 | 0.29 |
+| Bardeen | 1.03 ± 0.08 | 0.41 |
+| Simpson–Visser | 0.96 ± 0.08 | 0.62 |
+| Schwarzschild (verdadeira) | 0.96 ± 0.08 | 0.62 |
+
+Todas passam. A diferença entre cada uma e o controle verdadeiro é de **49σ a
+180σ** em r=3.1 km, mas a família as absorve.
+
+**Regra:** χ²_red ≈ 1 diz que o modelo não é grosseiramente incompatível, não que
+ele seja o certo. Um bom ajuste é condição **necessária**, nunca suficiente.
+Sempre rodar um controle adversarial vindo de uma física fora da família.
+
+---
+
+## L21. Cada parâmetro livre compra ajuste com poder discriminante
+
+**Medido no mesmo desenho, só mudando o número de termos:**
+
+| família | taxa de falso positivo |
+|---|---|
+| `1 − r_s/r + α/r³` (2 param) | **75%** |
+| `1 − r_s/r + α/r³ + β/r⁵` (3 param) | **100%** |
+
+O `β/r⁵` engoliu até a exponencial, que a família de 2 parâmetros recusava com
+χ²_red = 3.42 (5/5 seeds).
+
+**Regra:** ao reportar "a família ajusta os dados", diga quantos parâmetros livres
+foram usados e qual a taxa de falso positivo medida contra alternativas. Uma
+família com folga suficiente ajusta qualquer coisa — inclusive o que está errado.
+Prefira a família **mais restrita** que ainda ajusta, e justifique cada termo
+extra com física, não com χ².
+
+**O que o pipeline consegue distinguir:** mudança de **classe funcional**
+(potência → exponencial). Não distingue valores de parâmetros, geometrias
+regulares, nem truncamentos diferentes.
+
+---
+
+## L22. Dois números independentes idênticos: investigar, não celebrar
+
+**Medido.** Ao rodar o #04 pela primeira vez, três físicas diferentes deram
+χ²_red = 0.76 **exatamente**. Suspeitei de bug e fui depurar.
+
+**Não havia bug.** O χ²_red idêntico era real: a família de 3 parâmetros as
+ajustava igualmente bem. O erro estava acima — eu comparava uma família de 3
+parâmetros com o resultado do #02 de 2 parâmetros, medindo uma configuração
+diferente da que queria testar.
+
+**Regra:** quando dois resultados independentes coincidem em muitos dígitos, há
+duas possibilidades — bug ou degenerescência real. Investigue as duas antes de
+reportar qualquer uma. Aqui, suspeitar de bug foi o que revelou o erro de desenho.

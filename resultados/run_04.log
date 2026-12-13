@@ -1,0 +1,47 @@
+============================================================================================
+EXP #04 — TAXA DE FALSO POSITIVO: quanta especificidade cada parametro livre custa
+============================================================================================
+  sigma=0.0015, N=200, 5 sementes, corte chi2_red > 1.5 = rejeita
+
+============================================================================================
+FAMILIA 2p: rs + alpha/r^3   (a do #02)
+============================================================================================
+  fisica                                 chi2_red   p-valor   rejeita       veredito
+--------------------------------------------------------------------------------------------
+  Hayward (regular BH)                  1.07±0.09  2.92e-01 0/  5 FALSO POSITIVO
+  Bardeen (nucleo de vacuo)             1.03±0.08  4.11e-01 0/  5 FALSO POSITIVO
+  Simpson-Visser (bounce)               0.96±0.08  6.16e-01 0/  5 FALSO POSITIVO
+  Exponencial (decaimento rapido)       3.42±0.13  4.18e-48 5/  5     RECUSOU OK
+  Schwarzschild (CONTROLE)              0.96±0.08  6.19e-01 0/  5     aceitou OK
+
+  >>> falsos positivos: 3 de 4  (75%)
+
+============================================================================================
+FAMILIA 3p: rs + alpha/r^3 + beta/r^5  (mais livre)
+============================================================================================
+  fisica                                 chi2_red   p-valor   rejeita       veredito
+--------------------------------------------------------------------------------------------
+  Hayward (regular BH)                  0.96±0.09  6.09e-01 0/  5 FALSO POSITIVO
+  Bardeen (nucleo de vacuo)             0.96±0.08  6.12e-01 0/  5 FALSO POSITIVO
+  Simpson-Visser (bounce)               0.96±0.08  6.12e-01 0/  5 FALSO POSITIVO
+  Exponencial (decaimento rapido)       1.37±0.08  1.30e-03 0/  5 FALSO POSITIVO
+  Schwarzschild (CONTROLE)              0.96±0.08  6.12e-01 0/  5     aceitou OK
+
+  >>> falsos positivos: 4 de 4  (100%)
+
+============================================================================================
+VEREDITO
+============================================================================================
+  Familia 2p (a do #02): taxa de falso positivo = 75%
+  Familia 3p (+1 livre): taxa de falso positivo = 100%
+
+  Um parametro livre a mais DOBROU a aceitacao de fisica errada.
+  A especificidade nao e propriedade do 'metodo'; e do numero de graus
+  de liberdade que voce concede. Cada termo extra compra ajuste com
+  poder discriminante.
+
+  Consequencia pratica: reportar chi2_reduzido e obrigatorio, mas
+  chi2_red ~ 1 NAO valida a familia. Precisa de um controle adversarial
+  fora da familia, como este.
+
+-> resultados/resultado_04.json

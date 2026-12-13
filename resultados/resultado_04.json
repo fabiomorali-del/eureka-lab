@@ -1,0 +1,199 @@
+{
+  "protocolo": {
+    "objetivo": "medir taxa de falso positivo contra fisica fora da familia",
+    "corte_chi2_reduzido": 1.5,
+    "sigma": 0.0015,
+    "N": 200,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "r": "geomspace(3.1,60.0,200)",
+    "duas_familias": "2 parametros (rs, alpha/r^3) vs 3 parametros (+ beta/r^5)"
+  },
+  "2param": {
+    "fisicas": [
+      {
+        "nome": "Hayward (regular BH)",
+        "controle": false,
+        "veredito": "FALSO POSITIVO",
+        "chi2_red_medio": 1.0722835630044485,
+        "chi2_red_sd": 0.09242821274330307,
+        "p_valor_medio": 0.29210218259299625,
+        "n_seeds": 5,
+        "n_rejeitou": 0,
+        "rejeita_sempre": false,
+        "nunca_rejeita": true,
+        "params_medios": [
+          3.015947339598916,
+          1.0549372309816825
+        ]
+      },
+      {
+        "nome": "Bardeen (nucleo de vacuo)",
+        "controle": false,
+        "veredito": "FALSO POSITIVO",
+        "chi2_red_medio": 1.029677378969651,
+        "chi2_red_sd": 0.08492236835822974,
+        "p_valor_medio": 0.4113782054397057,
+        "n_seeds": 5,
+        "n_rejeitou": 0,
+        "rejeita_sempre": false,
+        "nunca_rejeita": true,
+        "params_medios": [
+          2.9873982748790637,
+          3.906063779085092
+        ]
+      },
+      {
+        "nome": "Simpson-Visser (bounce)",
+        "controle": false,
+        "veredito": "FALSO POSITIVO",
+        "chi2_red_medio": 0.962742664105925,
+        "chi2_red_sd": 0.08082072256898486,
+        "p_valor_medio": 0.6161552640502221,
+        "n_seeds": 5,
+        "n_rejeitou": 0,
+        "rejeita_sempre": false,
+        "nunca_rejeita": true,
+        "params_medios": [
+          2.997083838355583,
+          1.3714432435333541
+        ]
+      },
+      {
+        "nome": "Exponencial (decaimento rapido)",
+        "controle": false,
+        "veredito": "RECUSOU OK",
+        "chi2_red_medio": 3.415041489470268,
+        "chi2_red_sd": 0.13344089381610857,
+        "p_valor_medio": 4.1750650488441667e-48,
+        "n_seeds": 5,
+        "n_rejeitou": 5,
+        "rejeita_sempre": true,
+        "nunca_rejeita": false,
+        "params_medios": [
+          2.82549372426635,
+          3.615615656567089
+        ]
+      },
+      {
+        "nome": "Schwarzschild (CONTROLE)",
+        "controle": true,
+        "veredito": "aceitou OK",
+        "chi2_red_medio": 0.9613271062073503,
+        "chi2_red_sd": 0.08137070192457145,
+        "p_valor_medio": 0.6187073192568924,
+        "n_seeds": 5,
+        "n_rejeitou": 0,
+        "rejeita_sempre": false,
+        "nunca_rejeita": true,
+        "params_medios": [
+          3.0000302684792013,
+          -0.0003372260921695653
+        ]
+      }
+    ],
+    "n_falsos_positivos": 3,
+    "taxa_falso_positivo": 0.75
+  },
+  "3param": {
+    "fisicas": [
+      {
+        "nome": "Hayward (regular BH)",
+        "controle": false,
+        "veredito": "FALSO POSITIVO",
+        "chi2_red_medio": 0.9645183952221771,
+        "chi2_red_sd": 0.08502520453795406,
+        "p_valor_medio": 0.6087530591282115,
+        "n_seeds": 5,
+        "n_rejeitou": 0,
+        "rejeita_sempre": false,
+        "nunca_rejeita": true,
+        "params_medios": [
+          3.0020766817616353,
+          0.46845297703024186,
+          4.739128380981813
+        ]
+      },
+      {
+        "nome": "Bardeen (nucleo de vacuo)",
+        "controle": false,
+        "veredito": "FALSO POSITIVO",
+        "chi2_red_medio": 0.9638811038989781,
+        "chi2_red_sd": 0.08108169949897039,
+        "p_valor_medio": 0.612056292438482,
+        "n_seeds": 5,
+        "n_rejeitou": 0,
+        "rejeita_sempre": false,
+        "nunca_rejeita": true,
+        "params_medios": [
+          2.998606811792699,
+          4.416267296860013,
+          -4.342184042697498
+        ]
+      },
+      {
+        "nome": "Simpson-Visser (bounce)",
+        "controle": false,
+        "veredito": "FALSO POSITIVO",
+        "chi2_red_medio": 0.9637080740437222,
+        "chi2_red_sd": 0.08178134920138223,
+        "p_valor_medio": 0.6123288099311727,
+        "n_seeds": 5,
+        "n_rejeitou": 0,
+        "rejeita_sempre": false,
+        "nunca_rejeita": true,
+        "params_medios": [
+          2.998994355504475,
+          1.4535431053980747,
+          -0.6710325950269084
+        ]
+      },
+      {
+        "nome": "Exponencial (decaimento rapido)",
+        "controle": false,
+        "veredito": "FALSO POSITIVO",
+        "chi2_red_medio": 1.3653070575985118,
+        "chi2_red_sd": 0.07818645665553231,
+        "p_valor_medio": 0.0012967692972006915,
+        "n_seeds": 5,
+        "n_rejeitou": 0,
+        "rejeita_sempre": false,
+        "nunca_rejeita": true,
+        "params_medios": [
+          2.8875911794191045,
+          6.509190544095974,
+          -24.93363636138039
+        ]
+      },
+      {
+        "nome": "Schwarzschild (CONTROLE)",
+        "controle": true,
+        "veredito": "aceitou OK",
+        "chi2_red_medio": 0.9638652168948425,
+        "chi2_red_sd": 0.0820598799322902,
+        "p_valor_medio": 0.6116902806181332,
+        "n_seeds": 5,
+        "n_rejeitou": 0,
+        "rejeita_sempre": false,
+        "nunca_rejeita": true,
+        "params_medios": [
+          2.9990648690658093,
+          -0.03963137700019442,
+          0.3081743959844464
+        ]
+      }
+    ],
+    "n_falsos_positivos": 4,
+    "taxa_falso_positivo": 1.0
+  },
+  "veredito": {
+    "taxa_fp_2param": 0.75,
+    "taxa_fp_3param": 1.0,
+    "conclusao": "liberdade extra compra ajuste, nao discriminacao"
+  }
+}
