@@ -842,3 +842,77 @@ detector que funciona em media e falha em casos concretos.
 **Reabre se:** alguem achar um funcional que identifique ordem com margem >10 em
 todas as sementes a um custo menor que 8e4. Nao testei familias nao-lineares nos
 parametros, onde a projecao deixa de ser exata.
+
+## L33. `s2` do OLS mente por 3x sob ruido correlacionado, e nenhum metodo padrao conserta
+
+**Medido** em `experimento_10_ruido_correlacionado.py`, 2026-12-13.
+
+Ruido AR(1), `x[i] = phi x[i-1] + e[i]`, em r=4.6..150 (140 pontos), sigma=1e-6.
+
+| phi | sd OLS | sd real | mentira |
+|---|---|---|---|
+| 0.00 | 5.31e-02 | 4.20e-02 | 0.79 |
+| 0.60 | 4.84e-02 | 8.30e-02 | 1.72 |
+| 0.90 | 3.72e-02 | 1.20e-01 | **3.23** |
+
+O estimador NAO fica viesado (3000 amostras: |z| <= 1.6). O que quebra e a
+BARRA.
+
+Cinco metodos testados, razao barra/sd_real (1.00 = honesta), phi=0.9:
+  OLS 0.31 | HAC 0.39 | bootstrap em blocos 0.46 | GLS(phi conhecido) 1.69 |
+  GLS(phi estimado) 0.74
+
+**Nenhum acerta.** Os tres "robustos" subestimam.
+
+Por que cada um falha:
+1. HAC/Bartlett: precisa L ~ 1/(1-phi). Mesmo L=60 chega so a 0.56, porque o
+   kernel pesa lags decrescentes e o AR(1) decai geometricamente.
+2. Bootstrap em blocos de r: QUEBRA a relacao funcional r <-> 1/Omega. Nao e
+   um estimador valido aqui. Erro meu de desenho.
+3. GLS: superestima, mas erra para o lado SEGURO.
+
+**Regra:** nunca reportar `s2` do OLS como barra sem testar autocorrelacao nos
+residuos. Havendo correlacao, reportar GLS e DECLARAR que e conservadora. Nao
+existe barra honesta e nao-conservadora com n=140 e correlacao forte; o que
+existe e escolher para que lado errar.
+
+## L34. Invariancia algebrica vale para o erro inteiro, nao so para o vies
+
+**Medido** no mesmo experimento.
+
+O #07 mostrou que erro multiplicativo em r nao move o spin (`s=10` -> desvio
+1.8e-14). Aqui testei o caso forte: MESMA realizacao de ruido, escalas 1x/10x/100x.
+
+| phi | desvio s=1 | desvio s=10 | desvio s=100 |
+|---|---|---|---|
+| 0.00 | -4.636178e-02 | -4.636178e-02 | -4.636178e-02 |
+| 0.90 | -9.824481e-02 | -9.824481e-02 | -9.824481e-02 |
+
+Identico digito por digito. Nao e so o vies: o ERRO INTEIRO e invariante a
+escala de r, com qualquer estrutura de ruido.
+
+Consequencia: erro de calibracao de escala (distancia, massa) nao afeta o spin,
+nem em vies nem em variancia. A informacao do spin esta inteiramente no
+intercepto, que nao sabe onde esta a origem de r.
+
+**Regra:** quando achar uma invariancia, teste com o MESMO ruido em escalas
+diferentes. Se o desvio for identico e nao apenas pequeno, a invariancia e do
+modelo e vale para todo erro -- nao apenas para o vies.
+
+## L35. Antes de escrever resultado, verifique qual arquivo ja existe
+
+**Medido** na pratica, 2026-12-13.
+
+Numerei meu experimento como #09 e sobrescrevi `resultados/resultado_09.json`,
+que pertencia ao experimento de custo de informacao de outro agente
+(`experimento_09_custo_informacao.py`, doc de 172 linhas).
+
+O write_file recusou o .md por conteudo nao lido -- e so por isso o dano nao
+foi maior. O JSON foi sobrescrito e teve de ser restaurado com `git checkout`.
+
+**Regras:**
+1. Antes de criar `docs/EXPERIMENTO-NN.md` ou `resultados/resultado_NN.json`,
+   rode `ls` no diretorio. Numero livre nao e numero seu.
+2. Nunca escrever em `resultados/` sem `git status` limpo naquele arquivo.
+3. A recusa do write_file em arquivo nao lido nao e burocracia: foi o unico
+   guarda que funcionou.
