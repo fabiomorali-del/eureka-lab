@@ -843,7 +843,7 @@ detector que funciona em media e falha em casos concretos.
 todas as sementes a um custo menor que 8e4. Nao testei familias nao-lineares nos
 parametros, onde a projecao deixa de ser exata.
 
-## L33. `s2` do OLS mente por 3x sob ruido correlacionado, e nenhum metodo padrao conserta
+## L37. `s2` do OLS mente por 3x sob ruido correlacionado, e nenhum metodo padrao conserta
 
 **Medido** em `experimento_10_ruido_correlacionado.py`, 2026-12-13.
 
@@ -876,7 +876,7 @@ residuos. Havendo correlacao, reportar GLS e DECLARAR que e conservadora. Nao
 existe barra honesta e nao-conservadora com n=140 e correlacao forte; o que
 existe e escolher para que lado errar.
 
-## L34. Invariancia algebrica vale para o erro inteiro, nao so para o vies
+## L38. Invariancia algebrica vale para o erro inteiro, nao so para o vies
 
 **Medido** no mesmo experimento.
 
@@ -899,7 +899,7 @@ intercepto, que nao sabe onde esta a origem de r.
 diferentes. Se o desvio for identico e nao apenas pequeno, a invariancia e do
 modelo e vale para todo erro -- nao apenas para o vies.
 
-## L35. Antes de escrever resultado, verifique qual arquivo ja existe
+## L39. Antes de escrever resultado, verifique qual arquivo ja existe
 
 **Medido** na pratica, 2026-12-13.
 
