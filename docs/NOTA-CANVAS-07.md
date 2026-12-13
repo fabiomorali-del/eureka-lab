@@ -1,76 +1,88 @@
-# Descoberta Eureka #07 — Linearizacao exata
+# Eureka #07 — A lei é exata na coordenada certa
 
 ## O achado
 
-`Omega = sqrt(M)/(r^1.5 + a sqrt(M))` parece uma lei que exige serie de
-potencias. Nao exige. Invertendo:
+`Ω = √M/(r^1.5 + a√M)` parece exigir série de potências. Não exige. Invertendo:
 
-    1/Omega = r^1.5/sqrt(M) + a
+```
+1/Ω = r^1.5/√M + a
+```
 
-**Exatamente linear.** Sem truncamento, sem serie, para todo r.
-Residuo medido: **1.1e-14** de r=3.2 a r=200.
+**Reta.** Resíduo medido: **1.1e-14** de r=3.2 a r=200.
 
-## O que isso destroi
+## O que foi demolido (e a comissão estava certa)
 
-O Experimento #06 mediu "piso de truncamento": com Kerr EXATO e ruido zero,
-z = -94 sigma. Parecia um teto fundamental de precisao. A comissao IAS
-(deepseek-v4-pro + gemini-3.8-flash, pareceres independentes) demoliu o #06
-corretamente:
+O #06 dizia ter "0% de falso positivo" com consistência algébrica.
+A comissão IAS (deepseek-v4-pro + gemini-3.8-flash, pareceres independentes)
+mostrou que era artefato. Verifiquei os cinco pontos:
 
-- `C*A/B^2 = 1` e identidade da forma fechada, nao das equacoes de Einstein
-- o piso z=-94 e vies deterministico; a covariancia do lstsq so ve ruido
-- **a deformacao entra em O(r^-5)**: medido, para k=0.02, dB/B = -7.3e-3
-  enquanto dC = -0.954. O "poder" do #06 era contaminacao de C por aliasing
-  no grid, NAO sensibilidade a B.
+| objeção | veredito |
+|---|---|
+| `C·A/B²=1` não é das equações de Einstein | **certa** — é identidade de `1/(u+c)` |
+| z=−94 é viés de truncamento | **certa** — a covariância do lstsq só vê ruído |
+| a deformação entra em O(r⁻⁵), não em B | **certa e fatal** — ver abaixo |
+| 0/200 não prova FP<1% | certa — regra dos três: <1.5% |
+| testar deformação de massa | não é cega nesta base |
 
-**O #06 mediu um artefato. A comissao estava certa.**
+A terceira matou o #06. Medido: para `k=0.02`,
+`dB/B = −7.3e−3` (B quase não muda) mas `dC = −0.954`.
+O "poder de 68%" era **contaminação de C por aliasing no grid**, não
+sensibilidade física. **O #06 mediu um artefato.**
 
-## O que sobrevive (e e melhor)
+## O que sobreviveu, e é melhor
 
-Na base linearizada a deformacao tem coeficiente proprio e EXATO:
+Na base linearizada a deformação tem coeficiente próprio e exato:
 
-    1/Omega_def = r^1.5/sqrt(M) + a + (a*k*r0^2)/r^2
-                                          ^^^^^^^^^^^ gama
+```
+1/Ω_def = r^1.5/√M + a + (a·k·r₀²)/r²
+                        ^^^^^^^^^^^ γ
+```
 
-Medido: gama recupera `a*k*r0^2` com razao **1.0000** para k de 0.05 a 0.5.
-Zero aliasing. A objecao da comissao morre na base linearizada.
+`γ` recupera `a·k·r₀²` com razão **1.0000** para k de 0.05 a 0.5. Zero aliasing.
+A objeção da comissão é verdadeira na base antiga e irrelevante nesta.
 
-E o sinal do spin, que o #02 (g_tt) e o #06 (dOmega) nao pegavam, sai direto
-do **intercepto**: beta = a. Medido +0.8000000000 para a=+0.8 e
--0.8000000000 para a=-0.8.
+E o **sinal do spin** sai do intercepto: `β = a`, correto em 100% de 300
+realizações até σ=3e−5. O `g_tt` (#02) e o ΔΩ (#06) eram cegos ao sinal.
 
-## Por que e quebra de paradigma, e nao truque
+## Descoberta que ninguém previu: invariância de escala
 
-Nao foi mais dado, nem melhor otimizador, nem mais termos.
+A comissão alertou que o mapeamento de `r` geraria degenerescência entre r e a.
+**Falso para erro multiplicativo:**
 
-Foi **trocar a coordenada para aquela em que a lei e exata**.
+| escala aplicada a r | a recuperado | desvio |
+|---|---|---|
+| 1.0 | 0.800000000000 | 1.8e−14 |
+| 0.9 | 0.800000000000 | 2.1e−14 |
+| 2.0 | 0.800000000000 | −1.8e−14 |
+| **10.0** | **0.800000000000** | **−1.8e−14** |
 
-- #04: chi2_red aceita 3 de 4 geometrias exoticas (75% falso positivo)
-- #06: consistencia algebrica, mas na base errada -> artefato
-- #07: base linearizada -> a lei nao tem serie para truncar
+Erro de escala de **10×** em r não move o spin em 1e−14. Não é sorte numérica:
+`x = r^1.5 → s^1.5·x` é absorvido inteiramente pela inclinação.
 
-O teto de precisao nao era do fenomeno nem do metodo. Era da **escolha de
-coordenada**. Isso e o mesmo movimento que a L26 registrou um nivel acima
-(chi2_red pergunta ajuste, consistencia pergunta identidade), descido um
-nivel abaixo: primeiro troque a pergunta, depois troque a coordenada.
+**Erro aditivo destrói:** offset +0.5 em r dá `a = −1.61`.
 
-## Onde isto AINDA quebra (medido, nao suposto)
+Consequência prática: se a incerteza em r vem de calibração de escala
+(distância, massa), o spin é imune. Se vem de zero-point, não é.
+Essa separação a formulação em série não oferecia.
 
-A linearizacao e exata em r, mas **assume r conhecido**. Com r medido
-errado por eps, a recuperacao de a degrada -- e essa e a fraqueza real,
-prevista pela comissao (Q5.3). A blindagem de massa do #06 nao sobrevive.
+## Onde ainda quebra (medido)
 
-Pendente de medicao: deformacao de massa M(1+km(r0/r)^2) move alfa, beta e
-gama em direcoes distintas -- logo o ajuste de 3 coeficientes separa as duas
-deformacoes. Isso responde a Q3 que sobrou.
+A base com γ (3 coeficientes) **não é utilizável sob ruído**:
+`sd(γ) = 7.8` com σ=1e−6. O termo de deformação precisa de mais alavanca em
+r pequeno. **O teste de deformação segue aberto.**
 
-## Regras que ficam
+O que funciona robusto é o intercepto — a recuperação do spin.
 
-1. Antes de aceitar um piso de precisao, procure a coordenada em que a lei e
-   exata. Serie truncada e sintoma de base mal escolhida, nao de limite fisico.
-2. Modelo com 2 parametros e 3 coeficientes SEMPRE tem 1 vinculo. Se voce
-   achou um "vinculo novo", provavelmente so reembalou a mesma informacao.
-3. 0 em 200 nao prova nada: regra dos tres da <1.5%. Para afirmar <1%,
-   precisa de N>=300 sem falha.
-4. Deformacao que parece detectavel no ajuste pode ser aliasing: SEMPRE
-   cheque em qual potencia de r a deformacao entra de fato.
+Assume órbita circular equatorial. Excentricidade, inclinação e precessão
+nodal quebram a forma e não foram testadas. Tudo sintético, ruído branco.
+
+## A lição
+
+O #06 e o #07 mediram o mesmo fenômeno. O primeiro achou um piso em σ=1e−5;
+o segundo recupera o spin até σ=3e−5 com **dois termos** em vez de quatro.
+
+Não foi dado, otimizador, nem número de termos. **Foi a coordenada.**
+
+`Ω(r)` é série infinita. `1/Ω` contra `r^{3/2}` é uma reta.
+
+O teto não era do fenômeno. Era de onde estávamos olhando.
