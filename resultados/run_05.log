@@ -1,0 +1,55 @@
+================================================================================================
+EXP #05 — O TESTE QUE O #04 NAO FEZ: extrapolacao fora da janela de ajuste
+================================================================================================
+  treino em r=[8,20], previsao em r=[3.1,7] (perto) e r=[25,60] (longe)
+  sigma=0.0015; erro reportado em unidades de sigma
+
+================================================================================================
+FAMILIA 2p: rs + alpha/r^3
+================================================================================================
+  fisica                                       DENTRO      PERTO (r<8)     LONGE (r>20)
+------------------------------------------------------------------------------------------------
+  Hayward (regular BH)                     0.1s            5.0s            0.1s
+  Bardeen (nucleo de vacuo)                0.1s            3.4s            0.1s
+  Simpson-Visser (bounce)                  0.1s            3.7s            0.1s
+  Exponencial (decaimento rapido)          0.1s           22.4s            0.3s
+  Schwarzschild (CONTROLE)                 0.1s            4.3s            0.1s
+
+================================================================================================
+FAMILIA 3p: + beta/r^5
+================================================================================================
+  fisica                                       DENTRO      PERTO (r<8)     LONGE (r>20)
+------------------------------------------------------------------------------------------------
+  Hayward (regular BH)                     0.1s           54.2s            0.1s
+  Bardeen (nucleo de vacuo)                0.1s           51.6s            0.1s
+  Simpson-Visser (bounce)                  0.1s           53.5s            0.1s
+  Exponencial (decaimento rapido)          0.1s           76.9s            0.2s
+  Schwarzschild (CONTROLE)                 0.1s           54.4s            0.1s
+
+================================================================================================
+VEREDITO: o teste de extrapolacao separa as geometrias?
+================================================================================================
+
+  2param: controle extrapola 4.3s (perto), 0.1s (longe)
+    Hayward (regular BH)               x    1.1 perto, x    1.0 longe  nao separa
+    Bardeen (nucleo de vacuo)          x    0.8 perto, x    1.0 longe  nao separa
+    Simpson-Visser (bounce)            x    0.8 perto, x    1.0 longe  nao separa
+    Exponencial (decaimento rapido)    x    5.2 perto, x    5.5 longe  SEPARA
+    -> 1 de 4 separadas por extrapolacao
+
+  3param: controle extrapola 54.4s (perto), 0.1s (longe)
+    Hayward (regular BH)               x    1.0 perto, x    1.0 longe  nao separa
+    Bardeen (nucleo de vacuo)          x    0.9 perto, x    1.0 longe  nao separa
+    Simpson-Visser (bounce)            x    1.0 perto, x    1.0 longe  nao separa
+    Exponencial (decaimento rapido)    x    1.4 perto, x    1.8 longe  nao separa
+    -> 0 de 4 separadas por extrapolacao
+
+-> resultados/resultado_05.json
+
+================================================================================================
+O QUE ISSO SIGNIFICA
+================================================================================================
+  Se a fisica exotica extrapola muito PIOR que o controle, entao o
+  teste de extrapolacao e o detector de modelo que o chi2 nao era.
+  Se todas extrapolam parecido, a familia e um aproximador universal
+  no intervalo e nenhum teste radial separa as geometrias.

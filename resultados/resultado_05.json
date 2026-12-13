@@ -1,0 +1,260 @@
+{
+  "protocolo": {
+    "pergunta": "a familia extrapola, ou so ajusta dentro?",
+    "treino": "linspace(8,20,80)",
+    "previsao_perto": "linspace(3.1,7,60)  (extrapolacao para dentro)",
+    "previsao_longe": "linspace(25,60,60)  (extrapolacao para fora)",
+    "sigma": 0.0015,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "2param": [
+    {
+      "nome": "Hayward (regular BH)",
+      "perto": {
+        "media": 0.0074402414311981035,
+        "sd": 0.006141777799236804,
+        "em_sigmas": 4.960160954132069
+      },
+      "longe": {
+        "media": 8.553501014776108e-05,
+        "sd": 4.3523821085161054e-05,
+        "em_sigmas": 0.05702334009850738
+      },
+      "dentro": {
+        "media": 0.00014033561197921901,
+        "sd": 5.6979852560723365e-05,
+        "em_sigmas": 0.09355707465281267
+      }
+    },
+    {
+      "nome": "Bardeen (nucleo de vacuo)",
+      "perto": {
+        "media": 0.005099333375821197,
+        "sd": 0.0035621222842559743,
+        "em_sigmas": 3.3995555838807983
+      },
+      "longe": {
+        "media": 8.295022574442182e-05,
+        "sd": 4.8195324570076445e-05,
+        "em_sigmas": 0.05530015049628122
+      },
+      "dentro": {
+        "media": 0.00013963194076410998,
+        "sd": 5.7436210974655366e-05,
+        "em_sigmas": 0.09308796050940665
+      }
+    },
+    {
+      "nome": "Simpson-Visser (bounce)",
+      "perto": {
+        "media": 0.005481273310316816,
+        "sd": 0.0042674366886485985,
+        "em_sigmas": 3.654182206877877
+      },
+      "longe": {
+        "media": 8.34257992417342e-05,
+        "sd": 4.6737934556876436e-05,
+        "em_sigmas": 0.05561719949448947
+      },
+      "dentro": {
+        "media": 0.00013976001040702762,
+        "sd": 5.7270672847783524e-05,
+        "em_sigmas": 0.09317334027135174
+      }
+    },
+    {
+      "nome": "Exponencial (decaimento rapido)",
+      "perto": {
+        "media": 0.033579799571061254,
+        "sd": 0.0053356015552870496,
+        "em_sigmas": 22.38653304737417
+      },
+      "longe": {
+        "media": 0.0004593347120383214,
+        "sd": 0.00010512775543160488,
+        "em_sigmas": 0.30622314135888096
+      },
+      "dentro": {
+        "media": 0.0002097821179162168,
+        "sd": 3.0612234873299945e-05,
+        "em_sigmas": 0.13985474527747785
+      }
+    },
+    {
+      "nome": "Schwarzschild (CONTROLE)",
+      "perto": {
+        "media": 0.006481913600692324,
+        "sd": 0.005728943319135948,
+        "em_sigmas": 4.321275733794883
+      },
+      "longe": {
+        "media": 8.352075085539884e-05,
+        "sd": 4.6368110426336065e-05,
+        "em_sigmas": 0.05568050057026589
+      },
+      "dentro": {
+        "media": 0.00013979074090043702,
+        "sd": 5.7206536329700026e-05,
+        "em_sigmas": 0.093193827266958
+      }
+    }
+  ],
+  "3param": [
+    {
+      "nome": "Hayward (regular BH)",
+      "perto": {
+        "media": 0.08130121840336002,
+        "sd": 0.05697107270267671,
+        "em_sigmas": 54.20081226890668
+      },
+      "longe": {
+        "media": 0.00015607926987030101,
+        "sd": 0.0001845909087603891,
+        "em_sigmas": 0.10405284658020067
+      },
+      "dentro": {
+        "media": 0.0001722139116467994,
+        "sd": 9.33371574024212e-05,
+        "em_sigmas": 0.11480927443119959
+      }
+    },
+    {
+      "nome": "Bardeen (nucleo de vacuo)",
+      "perto": {
+        "media": 0.07734517169759293,
+        "sd": 0.05821460864314998,
+        "em_sigmas": 51.56344779839529
+      },
+      "longe": {
+        "media": 0.00015582884518785018,
+        "sd": 0.00018565583012801593,
+        "em_sigmas": 0.10388589679190012
+      },
+      "dentro": {
+        "media": 0.0001722331302528399,
+        "sd": 9.327546383909435e-05,
+        "em_sigmas": 0.11482208683522659
+      }
+    },
+    {
+      "nome": "Simpson-Visser (bounce)",
+      "perto": {
+        "media": 0.08031287889956697,
+        "sd": 0.057142587094282674,
+        "em_sigmas": 53.541919266377974
+      },
+      "longe": {
+        "media": 0.00015570429413853005,
+        "sd": 0.00018541299121916527,
+        "em_sigmas": 0.10380286275902002
+      },
+      "dentro": {
+        "media": 0.00017220560096757487,
+        "sd": 9.329723838785378e-05,
+        "em_sigmas": 0.11480373397838324
+      }
+    },
+    {
+      "nome": "Exponencial (decaimento rapido)",
+      "perto": {
+        "media": 0.11539878814783244,
+        "sd": 0.04675378023601888,
+        "em_sigmas": 76.9325254318883
+      },
+      "longe": {
+        "media": 0.00028711695201296165,
+        "sd": 0.0002401325627860607,
+        "em_sigmas": 0.19141130134197443
+      },
+      "dentro": {
+        "media": 0.0001738486071037007,
+        "sd": 8.890067891454389e-05,
+        "em_sigmas": 0.11589907140246712
+      }
+    },
+    {
+      "nome": "Schwarzschild (CONTROLE)",
+      "perto": {
+        "media": 0.08164205258088868,
+        "sd": 0.05733442826001144,
+        "em_sigmas": 54.42803505392578
+      },
+      "longe": {
+        "media": 0.00015563697807469766,
+        "sd": 0.00018528864281891591,
+        "em_sigmas": 0.10375798538313177
+      },
+      "dentro": {
+        "media": 0.0001721905889567049,
+        "sd": 9.330446386899168e-05,
+        "em_sigmas": 0.1147937259711366
+      }
+    }
+  ],
+  "2param_separa": {
+    "n_separa": 1,
+    "n_total": 4,
+    "detalhe": [
+      {
+        "nome": "Hayward (regular BH)",
+        "fator_perto": 1.147846436953961,
+        "fator_longe": 1.0241168724147316,
+        "separa": false
+      },
+      {
+        "nome": "Bardeen (nucleo de vacuo)",
+        "fator_perto": 0.7867018429984233,
+        "fator_longe": 0.9931690615190377,
+        "separa": false
+      },
+      {
+        "nome": "Simpson-Visser (bounce)",
+        "fator_perto": 0.845625790157303,
+        "fator_longe": 0.9988631374515655,
+        "separa": false
+      },
+      {
+        "nome": "Exponencial (decaimento rapido)",
+        "fator_perto": 5.1805379768521815,
+        "fator_longe": 5.499647780149593,
+        "separa": true
+      }
+    ]
+  },
+  "3param_separa": {
+    "n_separa": 0,
+    "n_total": 4,
+    "detalhe": [
+      {
+        "nome": "Hayward (regular BH)",
+        "fator_perto": 0.9958252620217876,
+        "fator_longe": 1.002841816906719,
+        "separa": false
+      },
+      {
+        "nome": "Bardeen (nucleo de vacuo)",
+        "fator_perto": 0.9473692692985822,
+        "fator_longe": 1.001232786163841,
+        "separa": false
+      },
+      {
+        "nome": "Simpson-Visser (bounce)",
+        "fator_perto": 0.9837194970079323,
+        "fator_longe": 1.0004325197306263,
+        "separa": false
+      },
+      {
+        "nome": "Exponencial (decaimento rapido)",
+        "fator_perto": 1.4134724017809148,
+        "fator_longe": 1.8447862170335922,
+        "separa": false
+      }
+    ]
+  }
+}

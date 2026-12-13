@@ -421,3 +421,33 @@ diferente da que queria testar.
 **Regra:** quando dois resultados independentes coincidem em muitos dígitos, há
 duas possibilidades — bug ou degenerescência real. Investigue as duas antes de
 reportar qualquer uma. Aqui, suspeitar de bug foi o que revelou o erro de desenho.
+
+---
+
+## L23. Extrapolação separa CLASSE, e detecta sobre-parametrização (Exp #05)
+
+**Medido.** Treinando em `r=[8,20]` e prevendo em `r=[3.1,7]` (o parecer IAS
+propôs isso como o teste que o χ² não faz):
+
+| física | 2 params: erro perto | 3 params: erro perto |
+|---|---|---|
+| Hayward | 5.0σ | 54.2σ |
+| Bardeen | 3.4σ | 51.6σ |
+| Simpson–Visser | 3.7σ | 53.5σ |
+| Exponencial | **22.4σ** | 76.9σ |
+| **Schwarzschild (verdadeiro)** | **4.3σ** | **54.4σ** |
+
+Nenhuma geometria exótica extrapola pior que o controle, exceto a exponencial —
+que muda de classe funcional. **1 de 4 separadas** com 2 parâmetros, **0 de 4**
+com 3.
+
+**O achado maior está no controle:** o Schwarzschild verdadeiro passa de 4.3σ
+para **54.4σ** só por ganhar um termo `β/r⁵`. Um parâmetro a mais absorve ruído
+dentro da janela e inventa estrutura fora dela.
+
+**Regras:**
+1. Se sua família extrapola pior do que o ruído justifica, você tem termos
+   demais. Compare contra um modelo mais restrito, não contra zero.
+2. Use o erro de extrapolação para escolher **quantos termos**, nunca **qual
+   física**.
+3. More flexibility = worse physics is the normal case, not the exception.

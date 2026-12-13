@@ -1,0 +1,45 @@
+Voce e um membro da comissao cientifica IAS do projeto Eureka. SO TEXTO: nao escreva codigo, nao leia arquivos, nao modifique nada. Responda em prosa, em portugues, de forma curta e tecnica.
+
+Todos os numeros abaixo foram MEDIDOS neste host. Nenhum e estimativa.
+
+§1 O PROBLEMA
+Tres experimentos tentaram descobrir a lei fisica de um objeto compacto a partir de telemetria ruidosa, usando regressao simbolica e ajuste parametrico. Todos geraram os dados de uma fisica que JA ESTAVA na familia do modelo. Isso mede o pipeline, nao a natureza. O quarto experimento fechou essa lacuna.
+
+§2 O QUE FOI MEDIDO
+
+Experimento #02 - o observavel e cego:
+Em Kerr, Sigma = r^2 + a^2 cos^2(theta). No equador cos=0, Sigma=r^2, g_tt = -(1-2M/r), INDEPENDENTE de a. Medido: a=0, 0.5, 0.9, 0.999 dao todos 0.707106781187 em r=6. Fora do equador a=+0.8 e a=-0.8 dao identicos, diferenca exatamente 0.0. O SINAL do spin e exatamente irrecuperavel de dtau/dt.
+
+Degenerescencia: qualquer curvatura de segunda ordem e lida como "alpha". Medido: termo u^3 -> alpha=0.389; termo u^4 -> 0.544; newtoniano 1-1.5/r -> 0.2485; 1-3/r+0.10/r^2 -> 0.2501. Nenhum e a familia correta.
+
+Experimento #03 - a assinatura angular quebra a degenerescencia:
+Em Kerr o coeficiente de segunda ordem e alpha(theta) = rs a^2 cos^2(theta), enquanto qualquer alternativa escalar tem alpha constante. Medindo em 5 angulos (0, 25, 40, 60, 80 graus), as duas hipoteses fazem predicoes diferentes. Resultado: Delta AIC +24207 a favor de Kerr nos dados de Kerr; Delta AIC -17212 a favor de escalar num controle negativo ADVERSARIAL (escalar calibrado para dar o mesmo alpha do Kerr a 40 graus, que um teste de angulo unico nao separa); nulo da c=-0.0023. a recuperado 0.7815 +- 0.0016 contra verdade 0.8, em 10/10 seeds.
+Vies de -2.4% diagnosticado: e TRUNCAMENTO. Ajustando dados igualmente truncados (sem o termo -2Ma^4/r^5) recupera 0.8008. O termo ignorado desloca.
+
+Experimento #04 - TAXA DE FALSO POSITIVO (o resultado mais duro):
+Dados gerados por fisica FORA da familia. Familia de 2 parametros y^2 = 1 - rs/r + alpha/r^3:
+  Hayward (buraco negro regular):      chi2_red = 1.07  -> ACEITOU (falso positivo)
+  Bardeen (nucleo de vacuo):           chi2_red = 1.03  -> ACEITOU (falso positivo)
+  Simpson-Visser (bounce):             chi2_red = 0.96  -> ACEITOU (falso positivo)
+  exponencial de decaimento rapido:    chi2_red = 3.42  -> RECUSOU (correto, 5/5 seeds)
+  Schwarzschild (controle verdadeiro): chi2_red = 0.96  -> aceitou (correto)
+  Taxa de falso positivo: 75%.
+
+Familia de 3 parametros (acrescentando beta/r^5):
+  as quatro fisicas passam, inclusa a exponencial (chi2_red 1.37).
+  Taxa de falso positivo: 100%.
+
+Em r=3.1 km, cada uma dessas geometrias difere do controle verdadeiro por 49 a 180 sigmas de ruido. Mesmo assim a familia as absorve com chi2_red perto de 1.
+
+§3 AS PERGUNTAS
+1. Um chi2_red perto de 1 aceitando geometrias diferentes por 49-180 sigmas indica que o teste estatistico esta mal formulado, ou que as geometrias realmente sao indistinguiveis neste observavel e faixa de r? De um mecanismo concreto para separar, ou diga que nao ha.
+2. Cada parametro livre levou a taxa de 75% para 100%. Isso significa que a regressao simbolica so consegue detectar mudanca de CLASSE FUNCIONAL (potencia vs exponencial)? Se sim, qual e o experimento que mede algo que nao seja apenas isso?
+3. O Experimento #03 (assinatura angular, Delta AIC ~2e4) sobrevive ao achado do #04, ou tambem e apenas "ajuste bom de familia flexivel"? Justifique.
+4. Qual e o proximo passo com maior razao valor/custo? Considere: (a) observavel que sonda g_tphi (arrasto de referenciais, que carrega o SINAL do spin como a^1 e e maximo no equador), (b) dados reais de LIGO/GWOSC, (c) colocar LLM dentro do loop de busca, (d) declarar que este pipeline de SR nao serve para inferir geometria e mudar de abordagem.
+5. Escreva a frase MAIS HONESTA que podemos publicar sobre os quatro experimentos juntos, sem inflar.
+
+§4 O QUE NAO PRECISA RESPONDER
+- Ja sabemos que o sinal de a e irrecuperavel de dtau/dt. Medido, exato.
+- Ja sabemos que amostragem log-espacada perto do horizonte melhora deteccao. Medido, 6.5x.
+- Ja testamos restricao de forma via dados aumentados: nao podou nada (1 de 7 com erro cego abaixo do limiar nos dois casos). Reabra so se apontar a implementacao no passo de selecao.
+- Ja sabemos que tudo isso e circular (injetamos a resposta). Nao precisa avisar; precisamos do passo que nao seja.
