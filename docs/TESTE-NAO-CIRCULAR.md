@@ -1,6 +1,7 @@
-# Experimento #03 — desenho do teste NÃO-CIRCULAR
+# Teste NÃO-CIRCULAR — desenho (não é o #03 angular)
 
-**Status:** desenho, não executado. Escrito depois do #02.
+**Status:** desenho, não executado. Escrito depois do Exp. α (nota: o "#03"
+angular, de Kerr, é outro experimento — ver `docs/EXPERIMENTO-03.md`).
 **Motivação:** #01 e #02 são ambos circulares — nós geramos os dados com a
 resposta. O #02 mediu o poder do desenho, não a natureza. Este documento define
 o que seria preciso para sair da circularidade e ser testável com telemetria.
@@ -98,8 +99,8 @@ deve carregar no título a palavra **método**, não **descoberta**.
 
 ## Herança do #02 que este desenho usa
 
-- Amostragem log-espaçada (L6).
-- Comparação obrigatória com `curve_fit` no mesmo dataset (L7).
-- Três controles negativos antes de qualquer interpretação (L9).
-- Selo real por `os.urandom` sem vazar derivadas (L10).
-- BIC ao lado da escolha do PySR (L8).
+- Amostragem log-espaçada (L12).
+- Comparação obrigatória com `curve_fit` no mesmo dataset (L13).
+- Três controles negativos antes de qualquer interpretação (L15).
+- Selo real por `os.urandom` sem vazar derivadas (L16).
+- BIC ao lado da escolha do PySR (L14).

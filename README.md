@@ -125,7 +125,7 @@ do desenho**, não a natureza. Não diz nada sobre Kerr (que exige `g_tφ`, e cu
 `g_tt` difere só a O(a²), cego ao sinal do spin).
 
 Detalhe completo em `docs/EXPERIMENTO-02.md`; lições novas em `docs/LICOES.md`
-(L6–L10).
+(L12–L16).
 
 ## Protocolo obrigatório do pipeline
 
@@ -146,9 +146,9 @@ interpretação física. Ordem não é negociável.
    ou gramática — não os dados.
 5. **Três controles negativos.** (a) nulo, (b) termo **fora** da gramática,
    (c) lei de ordem inferior. Sem eles o número não é uma medida: no #02 um
-   newtoniano puro deu α aparente = 0.25 (#L9).
+   newtoniano puro deu α aparente = 0.25 (#L15).
 6. **BIC ao lado da escolha do PySR.** `model_selection="best"` não otimiza BIC
-   (#L8); divergência é diagnóstico.
+   (#L14); divergência é diagnóstico.
 7. **Frase máxima honesta.** Escrever explicitamente o que o experimento não
    prova, inclusive a circularidade quando o gabarito foi fornecido por nós.
 
