@@ -1,44 +1,40 @@
-import numpy as np
-from scipy.optimize import curve_fit
-np.seterr(all='ignore')
-RS,SIGMA=3.0,0.0015
-def sqv(v): return np.sqrt(np.clip(v,0,None))
-def fam(r,rs,a3): return np.sqrt(np.clip(1-rs/r+a3/r**3,0,None))
-V={"Hayward":(lambda r: sqv(1-RS*r**2/(r**3+1)),4),
-   "Bardeen":(lambda r: sqv(1-RS*r**2/(r**2+1)**1.5),5),
-   "SimpVisser":(lambda r: sqv(1-RS/np.sqrt(r**2+1)),5),
-   "GaussBonnet":(lambda r: sqv(1-RS/r+2.0/r**4),4)}
+"""Hipotese: lambda_{k+1}/lambda_k -> (sqrt2-1)^4 = 0.0294373 (independente de c)
+E' o mesmo fator que governa a matriz de Hilbert. Se confirmar, a estrutura
+espectral tem constante de Ouro-2 e nao depende do deslocamento c.
 
-def ajusta(g,N,seed):
-    r=np.geomspace(3.05,60.0,N)
-    rg=np.random.default_rng(seed)
-    y=g(r)+rg.normal(0,SIGMA,N)
-    p,_=curve_fit(fam,r,y,p0=[3.0,1.0],sigma=np.full(N,SIGMA),maxfev=400000)
-    return r,(y-fam(r,*p))/SIGMA
+Teste com mpmath (precisao alta), N grande, varios c.
+Nao construir R denso e diagonalizar em float -- usar eigsy do mpmath.
+"""
+import mpmath as mp
+mp.mp.dps = 120
+Q = (mp.sqrt(2)-1)**4
+print(f"(sqrt2-1)^4 = {mp.nstr(Q, 15)}")
+print()
 
-def estima_m(res,r):
-    # sistematico esperado ~ df/(2y)/sigma ; y~0.9 -> quase constante
-    # ajusta |res| medio em bins como A*r^-m
-    edges=np.geomspace(3.05,60,13); xs=[];ys=[]
-    for i in range(len(edges)-1):
-        m=(r>=edges[i])&(r<edges[i+1])
-        if m.sum()<10: continue
-        xs.append(np.median(r[m])); ys.append(np.abs(np.mean(res[m])))
-    xs=np.array(xs);ys=np.array(ys)
-    ok=ys>0
-    if ok.sum()<4: return np.nan,np.nan
-    sl,ic=np.polyfit(np.log(xs[ok]),np.log(ys[ok]),1)
-    return -sl, np.exp(ic)
+def espectro(N, c):
+    x = [mp.mpf(2*m+c) for m in range(2, 2+N)]
+    R = mp.matrix([[2*mp.sqrt(x[i]*x[j])/(x[i]+x[j]) for j in range(N)]
+                   for i in range(N)])
+    ev = mp.eigsy(R, eigvals_only=True)
+    return sorted([e for e in ev], reverse=True)
 
-print(f"{'fisica':<12}{'m_true':>7}{'N':>8}{'m_est':>8}{'sd':>7}{'A':>9}")
-print("-"*52)
-for nome,(g,mt) in V.items():
-    for N in (3000,20000,80000):
-        ms=[]
-        for s in range(8):
-            r,res=ajusta(g,N,1000+s)
-            m,A=estima_m(res,r)
-            if np.isfinite(m): ms.append(m)
-        ms=np.array(ms)
-        print(f"{nome:<12}{mt:>7}{N:>8}{np.median(ms):>8.2f}{np.std(ms):>7.2f}{np.median([A]) if False else 0:>9.0f}" if False else
-              f"{nome:<12}{mt:>7}{N:>8}{np.median(ms):>8.2f}{np.std(ms):>7.2f}")
+print("="*78)
+print("A) razoes consecutivas vs (sqrt2-1)^4")
+print("="*78)
+for c in (1, 6, 12, 30):
+    N = 14
+    ev = espectro(N, c)
+    rr = [ev[i+1]/ev[i] for i in range(len(ev)-1)]
+    print(f"\n  c={c}, N={N}")
+    print("  k: ratio        ratio/Q")
+    for k in range(min(8, len(rr))):
+        print(f"  {k+1}: {mp.nstr(rr[k], 9):>12}  {mp.nstr(rr[k]/Q, 8):>8}")
+
+print()
+print("="*78)
+print("B) a razao CAI para Q? (N=18, c=6, mais modos)")
+print("="*78)
+ev = espectro(18, 6)
+rr = [ev[i+1]/ev[i] for i in range(len(ev)-1)]
+for k in range(len(rr)):
+    print(f"  k={k+1:>2}: {mp.nstr(rr[k], 10):>14}  ratio/Q = {mp.nstr(rr[k]/Q, 9):>10}")

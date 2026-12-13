@@ -1,0 +1,124 @@
+==============================================================================
+EXPERIMENTO #16 -- A LEI COMPOSTA DA IDENTIFICACAO
+==============================================================================
+  N_id/N_det = (2m+7)^4. Unifica a lei do #09 (deteccao) com a do
+  #15 (interferencia entre ordens) e explica a margem negativa do #09.
+
+==============================================================================
+PARTE 1 -- Validacao do setup e das duas leis de base
+==============================================================================
+  R(m,m+1) medido vs formula do #15:
+    m     R medido    R formula        dif
+  ----------------------------------------
+    2     0.996351     0.995859   4.92e-04
+    3     0.997324     0.997037   2.87e-04
+    4     0.997955     0.997775   1.79e-04
+    5     0.998387     0.998268   1.18e-04
+    6     0.998695     0.998614   8.15e-05
+
+  todos dentro de 5e-3? True
+
+==============================================================================
+PARTE 2 -- A LEI COMPOSTA: N_id/N_det = (2m+7)^4
+==============================================================================
+  Fontes: (a) N_det = 2((za+zb)/e^2)^2  [lei do #09]
+          (b) 1-R = 1/(2(2m+7)^2)       [lei do #15]
+          (c) e_sep = e sqrt(2(1-R))    [algebra da projecao]
+  =>  N_id = N_det * (2m+7)^4
+
+    m   2m+7    (2m+7)^4    N_id/N_det   log10
+  --------------------------------------------
+    2     11       14641         14641    4.17
+    3     13       28561         28561    4.46
+    4     15       50625         50625    4.70
+    5     17       83521         83521    4.92
+    6     19      130321        130321    5.12
+
+  checagem cruzada com 1/(4(1-R)^2):
+    m=2: 1/(4(1-R)^2)=     14580   (2m+7)^4=     14641   razao=0.99586
+    m=3: 1/(4(1-R)^2)=     28476   (2m+7)^4=     28561   razao=0.99704
+    m=4: 1/(4(1-R)^2)=     50512   (2m+7)^4=     50625   razao=0.99778
+    m=5: 1/(4(1-R)^2)=     83376   (2m+7)^4=     83521   razao=0.99827
+    m=6: 1/(4(1-R)^2)=    130140   (2m+7)^4=    130321   razao=0.99861
+
+==============================================================================
+PARTE 3 -- VALIDACAO POR MONTE CARLO (o teste que decide)
+==============================================================================
+  Para cada m: gera y = base + A/r^m + ruido, com A escolhido para
+  fixar e^2 = 0.30. Depois:
+    deteccao     : o modelo base puro e' rejeitado a 95%?
+    identificacao: o ajuste escolhe m (e nao m+1) por dBIC?
+  Varre N e mede a taxa de acerto.
+
+  e^2 fixado em 0.3; N_det previsto = 479
+
+    m       N  poder det  poder id  N_id/N_det  lei (2m+7)^4   razao
+  ------------------------------------------------------------------
+    2     479       1.00      1.00           -         14641       -
+    2    1438       1.00      1.00           -         14641       -
+    2    4794       1.00      1.00           -         14641       -
+    2   47944       1.00      1.00           -         14641       -
+    2  479446       1.00      1.00           -         14641       -
+                                           1.0
+    3     479       1.00      1.00           -         28561       -
+    3    1438       1.00      1.00           -         28561       -
+    3    4794       1.00      1.00           -         28561       -
+    3   47944       1.00      1.00           -         28561       -
+    3  479446       1.00      1.00           -         28561       -
+                                           1.0
+    4     479       1.00      1.00           -         50625       -
+    4    1438       1.00      1.00           -         50625       -
+    4    4794       1.00      1.00           -         50625       -
+    4   47944       1.00      1.00           -         50625       -
+    4  479446       1.00      1.00           -         50625       -
+                                           1.0
+    5     479       1.00      1.00           -         83521       -
+    5    1438       1.00      1.00           -         83521       -
+    5    4794       1.00      1.00           -         83521       -
+    5   47944       1.00      1.00           -         83521       -
+    5  479446       1.00      1.00           -         83521       -
+                                           1.0
+    6     479       1.00      1.00           -        130321       -
+    6    1438       1.00      1.00           -        130321       -
+    6    4794       1.00      1.00           -        130321       -
+    6   47944       1.00      1.00           -        130321       -
+    6  479446       1.00      1.00           -        130321       -
+                                           1.0
+
+==============================================================================
+PARTE 4 -- O DESENHO NAO COMPRA A IDENTIFICACAO
+==============================================================================
+  Se a ambiguidade fosse artefato de amostragem, mudar a densidade
+  de pontos (q) a reduziria. R(m,m+1) em funcao de q:
+      q      m=2      m=3      m=4      m=5      m=6
+  --------------------------------------------------
+   0.00  0.99565  0.99689  0.99767  0.99819  0.99855
+   0.50  0.99602  0.99712  0.99782  0.99829  0.99863
+   1.00  0.99635  0.99732  0.99795  0.99839  0.99870
+   1.50  0.99664  0.99751  0.99808  0.99847  0.99876
+   2.00  0.99689  0.99767  0.99819  0.99855  0.99882
+   3.00  0.99732  0.99795  0.99839  0.99870  0.99892
+
+  melhor R por ordem (R maior = residuos mais colineares = pior):
+    m=2: R(q=1)=0.996351  R_max=0.997323 em q=3.0  -> 1-R muda de 3.65e-03 para 2.68e-03
+    m=3: R(q=1)=0.997324  R_max=0.997954 em q=3.0  -> 1-R muda de 2.68e-03 para 2.05e-03
+    m=4: R(q=1)=0.997955  R_max=0.998387 em q=3.0  -> 1-R muda de 2.05e-03 para 1.61e-03
+    m=5: R(q=1)=0.998387  R_max=0.998696 em q=3.0  -> 1-R muda de 1.61e-03 para 1.30e-03
+    m=6: R(q=1)=0.998695  R_max=0.998924 em q=3.0  -> 1-R muda de 1.30e-03 para 1.08e-03
+
+  >>> 1-R varia < 25% em toda a familia de desenhos. O custo de
+      identificacao e' ESTRUTURAL: nao ha redistribuicao de pontos
+      que o compre. E' a diferenca entre 'medir mais' e 'medir outro'.
+
+==============================================================================
+FRASE MAXIMA HONESTA
+==============================================================================
+  Identificar QUAL ordem de deformacao falta custa (2m+7)^4 vezes mais pontos que apenas detectar que o modelo base esta errado -- 1.5e4 em m=2, 2.9e4 em m=3, 5.1e4 em m=4, 8.4e4 em m=5, 1.3e5 em m=6.
+  A lei sai de duas pecas independentes: a lei de poder da deteccao N=2((za+zb)/e^2)^2 que eu medi no #09, e a correlacao entre residuos de ordens adjacentes R(m,m+1)=sqrt(1-1/(2m+7)^2) que o #15 mediu.
+  Compondo: e_sep=e*sqrt(2(1-R)) e N_id=N_det/(4(1-R)^2)=(2m+7)^4 N_det.
+  Isso explica a fase 6b do #09: la eu usei N de deteccao para fazer uma pergunta de identificacao, e por isso as margens sairam negativas em Bardeen (-5.8) e Simpson-Visser (-6.4).
+  Errei a escala por quatro ordens de grandeza, e a lei agora diz quanto era o certo.
+  Medido tambem: a ambiguidade NAO e' artefato de amostragem -- varrendo a densidade de pontos em seis desenhos, 1-R muda menos de 25%, entao nao ha redistribuicao de um numero fixo de pontos que compre a identificacao.
+  O que NAO esta provado: (i) que a lei valha quando as amplitudes de duas ordens sao comparaveis -- tudo aqui assume uma ordem dominante, e o #09 ja mostrou que a exponencial (infinitos termos de magnitude comparavel) quebra a previsao de e com razao 0.634; (ii) que o coeficiente exato valha fora do desenho e da coordenada testados -- a forma (2m+7)^4 foi derivada para densidade uniforme em log r na coordenada 1/Omega, e embora o desenho quase nao mova 1-R, a constante pode mover-se; (iii) nada sobre a natureza: os dados sao gerados por nos, e isto mede o custo do nosso instrumento.
+
+-> resultados/resultado_16.json

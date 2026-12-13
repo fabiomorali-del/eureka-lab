@@ -1127,3 +1127,68 @@ e' observavel nao e' uma amplitude pequena, e' uma DIRECAO que o aparelho nao
 separa. Aqui as ordens altas nao sao pequenas -- sao quase o mesmo vetor.
 Isso e' mais informativo que "a amplitude e' minuscula", porque diz o que
 mudar no aparato (a base), nao quanto aumentar o sinal.
+
+## L49. Uma razão que "bate" num ponto e não tende a ele não é limite
+
+**Custo real, 2026-12-13.** As razões espectrais consecutivas da matriz de
+correlação deram `0.0427, 0.0388, 0.0358, 0.0335, 0.0312, 0.0288, 0.0261, ...`
+E `(sqrt2-1)^4 = 0.0294373`. Em `k=6` deu `0.028751` -- acordo de 2.4%.
+
+Parecia identidade. **Nao era.** De `k=7` em diante a razão/Q cai
+monotonicamente: `0.888, 0.797, 0.705, 0.614, 0.525, 0.439, 0.357, 0.278,
+0.203, 0.132, 0.064`. A razão nao converge para Q; **passa por** Q.
+
+**Regra:** antes de declarar uma constante, calcule a sequencia em `N` bem
+maior e olhe a TENDENCIA, nao o primeiro acordo. Se a diferença a um valor
+fixo cresce monotonicamente depois do acordo, e' cruzamento, nao limite.
+
+**Corolario:** as constantes classicas (aurea, `sqrt2-1`, `pi`) aparecem em
+sequencias por acidente com probabilidade nao desprezivel. Uma coincidencia
+de 3 digitos num ponto nao e' evidencia; precisa de 3 digitos em `N -> inf`.
+
+## L50. `det(A)^{1/N}` nao e' media geometrica do espectro (e o `float64` mente no `det`)
+
+**Dois erros no mesmo item, ambos meus.**
+
+**(a) Definicao.** Chamei `rho_eff = det(R)^{2/(N(N-1))}` de "media geometrica
+das correlacoes". Isso so vale se `R` for diagonal. Para matriz de correlacao
+geral com off-diagonais, `det(A)^{1/N}` e' o produto de TODOS os autovalores,
+nao uma media das correlacoes de par. O numero estava certo, a interpretacao
+errada -- e a interpretacao errada ia virar "lei" no doc.
+
+**(b) Underflow.** `np.linalg.det` em `float64` deu `0.00000e+00` para
+`N >= 30`. O determinante real e' `~1e-274` em `N=20` e nao nulo em lugar
+nenhum. O script imprimiu `rho_eff = 0` e `1-rho_eff = 1.000` sem uma unica
+mensagem de erro.
+
+**Regra:** qualquer determinante que decaia geometricamente com `N` precisa
+de `mpmath` (dps >= 60). `float64` tem piso `1e-308` e o silencio e' total.
+
+**Regra:** ao definir um "invariante", escreva a formula e verifique a
+definicao em 2x2 a mao antes de confiar na generalizacao.
+
+## L51. A estrutura que faltava: a familia de potencias tem posto ~1
+
+**Medido** em `experimento_16_postos.py`. A matriz de correlacao inteira das
+deformacoes `r^-m` (nao so vizinhas) e' uma **matriz de Hilbert deslocada**:
+
+    R = D H D,  H_mn = 1/(m+n+c),  D = diag(sqrt(2m+c))
+    R_mn = sech( (1/2) ln((2m+c)/(2n+c)) )      identidade exata, 1e-16
+
+`PR(N) = 0.918 + 0.0620 ln(N)`, `R^2 = 0.9886`. **400 ordens ocupam 1.27
+dimensoes.** `lambda_1` cresce LINEAR em `N`; `lambda_2/lambda_1 ~ 0.1` mesmo
+em `N=400`.
+
+**Por que isso e' util e nao so bonito:** explica de uma vez o resultado
+negativo do #09 (margem de BIC negativa ao tentar IDENTIFICAR a ordem).
+Nao era ruido de Monte Carlo -- e' que o modo 1 carrega 97.5% do sinal e o
+modo 2 apenas 2.4%, e o modo 3 cai para 5e-4. As ordens nao sao parametros
+independentes: sao harmonicos de UMA direcao.
+
+**Regra estrategica:** quando uma familia de bases tem gramiano de Cauchy, o
+numero de parametros ajustaveis e' ficcao. Adicionar ordens nao adiciona
+informacao. Se o objetivo e' discriminar estrutura, mude a FAMILIA ou meca
+outra grandeza -- nao melhore o ajuste da mesma familia.
+
+**Como detectar cedo:** calcule o participation ratio do gramiano antes de
+ajustar. Se `PR/N < 5%`, o ajuste de `N` parametros e' ilusao de resolucao.
