@@ -1051,3 +1051,79 @@ com o teste de linearidade (L44.1).
 **Corolario:** nao normalize os pesos (`w/w.max()`) "por seguranca" -- isso
 muda a estatistica. `e` e' `sqrt(mean((res/sigma_u)^2))` com `sigma_u`
 ABSOLUTO. Normalizar cancela o sinal.
+
+## L46. Autovalor abaixo de `eps_maquina` nao e' descoberta, e' ruido
+
+**Custo real, 2026-12-13.** Calculei a Gram das deformacoes projetadas e achei
+um autovetor "stealth" com `e^2 = 2.9e-19` contra o maior de `76` -- razao
+`3.9e-21`. Parecia um resultado espetacular: uma deformacao INVISIVEL.
+
+Era ruido numerico. A razao esta abaixo de `eps_maquina = 2.2e-16`.
+
+**Os tres testes que derrubaram, e que devem virar rotina:**
+1. **Estabilidade em N.** `N = 400/800/1600/3200` deu
+   `3.6e-18, 7.3e-19, 3.1e-19, 4.2e-19` -- oscila, nao converge.
+2. **Numero de condicao.** `cond = 1.5e16 > 1/eps = 4.5e15`. Autovalor abaixo
+   disso nao tem digitos significativos.
+3. **Escala fisica.** `3.9e-21` e' 21 ordens abaixo; nenhum efeito fisico faz
+   isso. Se fosse real, seria o achado do seculo.
+
+**Regra:** antes de reportar um autovalor pequeno (ou qualquer grandeza que
+"quase cancela"), imprima `cond` e refaca com 2-3 valores de N e de
+resolucao. Se o valor oscila, e' ruido.
+
+**Corolario:** diagonalize a matriz NORMALIZADA (correlacao, diagonal 1). Se a
+condicao continuar alta, o problema e' estrutural e os autovalores pequenos
+nao sao interpretaveis.
+
+## L47. A matriz de correlacao das ordens e' quase-IDENTIDADE, e tem forma fechada
+
+**Medido** em `experimento_15_superposicao.py`.
+
+A correlacao entre os residuos das deformacoes `1/r^m` e `1/r^(m+1)`, com o
+peso correto `w ~ r^-6`:
+
+    R(m,m+1) = sqrt(1 - 1/(2m+7)^2)        <- formula fechada
+    1 - R    = 1/(2(2m+7)^2)               <- concordando a 3 digitos ate m=100
+
+INDEPENDENTE de r_min, da massa e do spin. A derivacao: com
+`int r^-k dr/r ~ a^-k/k`,
+
+    numerador   ~ rmin^-(2m+7)/(2m+7)
+    denominador ~ sqrt[rmin^-(2m+6)/(2m+6) * rmin^-(2m+8)/(2m+8)]
+
+e `(2m+6)+(2m+8) = 2(2m+7)` EXATAMENTE -> os rmin cancelam.
+
+**Interpretacao:** ordens adjacentes NAO sao ortogonais; sao quase o MESMO
+vetor (R -> 0.999). A resolucao entre elas decai como `1/m^2`.
+
+**Consequencia:** identificar a ordem e' muito mais caro que detectar a
+deformacao, e este custo e' INDEPENDENTE de r_min -- nao adianta mais
+precisao radial. Explica a margem de BIC negativa medida no #09 (L36) para
+Bardeen (-5.8) e Simpson-Visser (-6.4): nao era ruido de Monte Carlo, era
+coerencia estrutural entre ordens.
+
+**Regra:** quando dois modelos aninhados tem residuos com correlacao > 0.99,
+a selecao de modelo entre eles vai falhar em amostras individuais mesmo com
+sinal grande. A correlacao e' a causa; a margem negativa e' o sintoma.
+
+## L48. Superposicao "quantica": nao; superposicao linear com interferencia: sim
+
+**Medido** no mesmo experimento.
+
+Nao temos espaco de Hilbert, fase complexa nem medicao -- chamar o que fazemos
+de superposicao quantica seria enfeite. Mas:
+
+    u = u_Kerr + sum_m c_m/r^m        <- LINEAR, superpoe EXATO
+    e^2(c) = (1/N) c' G c             <- QUADRATICO, nao superpoe
+    G_mn = <M_w t_m, M_w t_n>_w       <- Gram = a INTERFERENCIA
+
+Verificado: a forma quadratica `c' G c / N` reproduz `e^2` medido com razao
+`1.0000000000` em 4 combinacoes aleatorias. As amplitudes superpoem; o
+observavel e' quadratico.
+
+**O que vale importar da MQ nao e' a superposicao.** E' o criterio: o que nao
+e' observavel nao e' uma amplitude pequena, e' uma DIRECAO que o aparelho nao
+separa. Aqui as ordens altas nao sao pequenas -- sao quase o mesmo vetor.
+Isso e' mais informativo que "a amplitude e' minuscula", porque diz o que
+mudar no aparato (a base), nao quanto aumentar o sinal.
