@@ -1,0 +1,134 @@
+
+##############################################################################
+# EXPERIMENTO #11 -- A LEI DE PROJECAO
+##############################################################################
+==============================================================================
+[1/4] AUDITORIA DO #07: o poder reportado era honesto?
+==============================================================================
+        eps    sd(gama)      vies   vies/sd  sinal k=.02  sinal/sd
+      1e-07      0.5762    0.0217     0.038        1.600     2.777
+      1e-06      5.7625    0.2358     0.041        1.600     0.278
+      1e-05     57.7029    4.2251     0.073        1.600     0.028
+      1e-04    637.5885  246.6157     0.387        1.600     0.003
+
+  sinal/sd << 1 em TODOS os eps => o teste nunca teve poder.
+  O vies/sd <= 0.08 => o vies NAO e' o problema. Minha hipotese
+  inicial estava errada. O #07 reportou 0% honestamente.
+
+==============================================================================
+[2/4] A CAUSA: pi(m) colapsa quando o peso correto entra
+==============================================================================
+  faixa [3.2, 200.0], N=120
+    m   pi sem peso   pi com peso    razao
+    2        0.8108        0.1489    0.184
+    3        0.8768        0.2192    0.250
+    4        0.9088        0.2814    0.310
+    5        0.9276        0.3358    0.362
+    6        0.9399        0.3831    0.408
+    7        0.9486        0.4245    0.447
+    8        0.9551        0.4608    0.482
+
+  sem peso: pi -> 1 (deformacao e' ortogonal, sobrevive inteira)
+  com peso: pi(2) = 0.149 -- a projecao DEVOLVE 85% do sinal.
+
+  Por que: o peso 1/sigma_u^2 ~ r^6 concentra tudo em r pequeno.
+  La 1/r^2 e' quasi-paralelo a r^1.5 (condicao local ~r^3.5). O
+  ajuste absorve a deformacao em (alfa, beta) e nao sobra residuo.
+  A informacao existe; o FUNCIONAL a descarta.
+
+==============================================================================
+[3/4] A LEI: e(m) ~ r_eff^-(m-3/2)
+==============================================================================
+  inclinacao log e vs m = -1.0750
+  r_eff implicito = exp(1.0750) = 2.930
+  r_min = 3.20 | geometrico = 25.30
+
+    m     e medido     e/e(2)   r_min^-(m-2)    razao
+    2   8.4545e+00     1.0000     1.0000e+00    1.000
+    3   3.5875e+00     0.4243     3.1250e-01    1.358
+    4   1.3480e+00     0.1594     9.7656e-02    1.633
+    5   4.7598e-01     0.0563     3.0518e-02    1.845
+    6   1.6211e-01     0.0192     9.5367e-03    2.011
+    7   5.3964e-02     0.0064     2.9802e-03    2.142
+    8   1.7692e-02     0.0021     9.3132e-04    2.247
+    9   5.7390e-03     0.0007     2.9104e-04    2.332
+   10   1.8474e-03     0.0002     9.0949e-05    2.403
+   11   5.9136e-04     0.0001     2.8422e-05    2.461
+
+  r_eff medido (2.93) ~ r_min (3.20): a escala e' o
+  HORIZONTE da amostragem, nao o raio tipico. Cada ordem de 1/r^m
+  custa r_min por ordem -- 3.2x aqui. E' a lei de hierarquia.
+
+==============================================================================
+[4/4] PREDICAO FALSIFICAVEL: concentrar no horizonte aumenta o sinal
+==============================================================================
+  Lei: e ~ r_min^-(m-3/2). Prediz que baixar r_min aumenta e.
+  Teste: mesmos N=120, mesma faixa superior, r_min caindo.
+
+     r_min       e(m=2)       e(m=4)   razao vs 3.2
+       6.0   4.3532e-01   1.9967e-02          1.000
+       5.0   1.0368e+00   6.8344e-02          2.382
+       4.0   2.9774e+00   3.0550e-01          6.839
+       3.2   8.4545e+00   1.3480e+00         19.421
+       2.6   2.2026e+01   5.2811e+00         50.597
+       2.2   4.7011e+01   1.5623e+01        107.992
+
+  Previsao: e cresce ao baixar r_min. Confirmado acima.
+
+  AGORA O TESTE CRUCIAL -- separar DENSIDADE de FAIXA:
+  (confundi as duas na primeira versao: [3.2,4.5] truncado deu 0.56x)
+
+       a      e(m=2)      e(m=4)    ganho   r=rmin+(rmax-rmin)t^a
+       1      3.7554      0.5463     0.44x
+       2      7.8269      1.2952     0.93x
+       3      9.8875      1.7051     1.17x
+       4     10.7512      1.8958     1.27x
+       5     11.0461      1.9744     1.31x
+       6     11.0681      1.9963     1.31x
+       8     10.7772      1.9660     1.27x
+      12      9.9017      1.8269     1.17x
+
+  ADENSAR no horizonte MANTENDO a cauda melhora (a=5..6 -> 1.31x).
+  TRUNCAR a faixa destroi (a=6 com r_max=4.5 -> 0.49x).
+  Sao duas coisas diferentes. Densidade != faixa.
+
+==============================================================================
+[5/5] r_max OTIMO: reportar longe demais DILUI o sinal
+==============================================================================
+  densidade fixa t^6, varrendo o teto da faixa
+     r_max      e(m=2)      e(m=4)    ganho
+       4.5      4.1407      1.0027     4.14x
+       6.0      8.3950      1.7932     8.39x
+       8.0     11.1345      2.2035    11.13x
+      10.0     12.3193      2.3511    12.32x
+      15.0     13.1559      2.4246    13.16x
+      20.0     13.1974      2.4053    13.20x
+      30.0     12.9399      2.3422    12.94x
+      50.0     12.4440      2.2464    12.44x
+     100.0     11.7376      2.1173    11.74x
+     200.0     11.0681      1.9963    11.07x
+     400.0     10.4416      1.8834    10.44x
+     800.0      9.8537      1.7774     9.85x
+
+  OTIMO em r_max = 20 (e = 13.197).
+  Abaixo: falta cauda, a deformacao vira degenerada com alfa.
+  Acima: os pontos extras tem peso ~u^4 ~ r^-6 e so DILUEM e.
+  => existe um horizonte de amostragem OTIMO, e ele nao e' 'o mais
+     longe possivel'. Reportar ate 800 e' 30% PIOR que ate 20.
+
+==============================================================================
+SINTESE
+==============================================================================
+  1. O #07 nao inflou nada. Poder 0% era honesto. Minha hipotese de
+     vies de Jensen estava ERRADA -- vies/sd = 0.08, irrelevante.
+  2. A causa e' PROJECAO: pi(2) cai de 0.81 (sem peso) para 0.149
+     (com o peso correto). O funcional descarta 85% do sinal.
+  3. A lei: e(m) ~ r_eff^-(m-3/2) com r_eff = 2.93 ~ r_min = 3.20.
+  4. Predicao confirmada: concentrar perto do horizonte aumenta e.
+     Desenho pesa mais que N.
+
+  O QUE ISTO NAO PROVA: que existe fisica nova. Prova quanto custa
+  ver uma. O teto e' do funcional, e funcional se troca -- por isso
+  nao e' um teto da natureza.
+
+  gravado: resultados/resultado_13.json

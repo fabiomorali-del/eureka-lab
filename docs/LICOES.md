@@ -916,3 +916,138 @@ foi maior. O JSON foi sobrescrito e teve de ser restaurado com `git checkout`.
 2. Nunca escrever em `resultados/` sem `git status` limpo naquele arquivo.
 3. A recusa do write_file em arquivo nao lido nao e burocracia: foi o unico
    guarda que funcionou.
+
+## L40. Antes de culpar o estimador, leia o que ele reportou
+
+**Custo real, 2026-12-13.** Eu ia publicar um experimento inteiro sobre "o #07
+inflou o poder por vies de Jensen". A hipotese era plausivel e testavel: ajustar
+em `u = 1/Omega` com ruido aditivo em `Omega` produz vies `O(eps^2)` que cresce
+como `r^4.5` e imita `A/r^2`.
+
+Fui ler `resultado_07.json`: o #07 reportou poder **0.0%** em eps=1e-5 e 1e-4.
+Ele nao inflou nada. E o vies medido e' 4.2 contra `sd = 57.7` -- **7%**.
+
+**Regra:** antes de acusar um resultado anterior de erro, abra o artefato que
+ele produziu (JSON, log) e leia o numero. "O codigo parece ter este defeito"
+nao e' o mesmo que "o numero publicado esta errado". Os dois passos custam
+minutos; pular o segundo custou um experimento de rascunho.
+
+**Corolario:** um vies pequeno contra uma variancia grande e' irrelevante. Antes
+de reportar vies, calcule `vies/sd`. Se < 0.1, o problema e' outro.
+
+## L41. O peso importa mais que o modelo: `Omega^4`, nao `u^4`
+
+**Medido** em `experimento_13_lei_projecao.py` (bug corrigido no caminho).
+
+No ajuste em `u = 1/Omega` com ruido ABSOLUTO `eps` em `Omega`:
+
+    sigma_u = eps/Omega^2   =>   peso correto = 1/sigma_u^2 = Omega^4/eps^2
+
+Como `u = 1/Omega`, isso e' `u^-4`, NAO `u^4`. Escrevi `u**4` e o peso ficou
+invertido -- concentrava em `r` grande, que e' o ponto MAIS ruidoso.
+
+Medido (`scratch/probe_peso.py`): o peso correto cai por fator 3.2e10 de r_min
+a r_max; o invertido sobe pelo mesmo fator. A diferenca e' de 20 ordens de
+grandeza na razao entre os pontos extremos.
+
+O bug foi detectado porque a PREDICAO FALSIFICAVEL falhou (0.40x em vez de
+>1x). Sem uma predicao registrada antes, o resultado errado teria sido
+publicado como "lei".
+
+**Regra:** ao trocar de coordenada por conveniencia algebrica, rederive o peso.
+Se a coordenada nova e' uma funcao `1/x`, todo expoente de peso muda de sinal.
+E registre a predicao ANTES de rodar -- foi o unico detector que funcionou.
+
+## L42. Ha um `r_max` otimo: reportar longe demais DILUI o sinal
+
+**Medido** no mesmo experimento, densidade fixa `t^6`, variando so o teto.
+
+| r_max | e(m=2) | ganho vs 200 |
+|---|---|---|
+| 4.5 | 4.14 | 0.37x |
+| **20** | **13.20** | **1.19x** |
+| 200 | 11.07 | 1.00x |
+| 800 | 9.85 | 0.89x |
+
+Existe um otimo finito (aqui ~20). Abaixo dele falta cauda e a deformacao
+degenera com o coeficiente dominante. Acima, os pontos extras tem peso
+`~Omega^4 ~ r^-6` e apenas DILUEM `e`.
+
+**Regra:** "mais dados" e "mais faixa" nao sao a mesma coisa. Em ajuste
+ponderado com peso que decai, estender a faixa adiciona pontos de peso ~0 que
+dividem `e` por `sqrt(N)` sem contribuir no numerador. Sempre varra o teto da
+faixa antes de assumir que o maximo possivel e' o melhor.
+
+**Reabre se:** o peso nao decair (ruido homoscedastico) -- ai mais faixa sempre
+ajuda, ate o limite de validade do modelo.
+
+## L43. Antes de numerar um experimento, `ls` o diretorio -- duas vezes no mesmo dia
+
+**Custo real, 2026-12-13.** Segunda colisao de numeracao no mesmo dia.
+
+Colisao 1: escrevi L33-L35 enquanto outro agente escrevia L33-L36. Corrigido
+renumerando para L37-L39.
+
+Colisao 2: criei `experimento_11_lei_projecao.py` e `resultado_11.json`
+enquanto outro agente ja tinha `experimento_11_alpha_interpretacao.py`,
+`experimento_12_teto_guardiao.py`, `docs/EXPERIMENTO-11.md` e
+`resultados/resultado_11.json`. Meu script SOBRESCREVEU o `resultado_11.json`
+dele. Nenhum dos dois estava commitado, entao `git checkout` nao restaurou --
+tive de REGERAR o artefato dele rodando o script dele.
+
+Meu experimento virou #13.
+
+**Regra:** antes de criar `experimento_NN`, `docs/EXPERIMENTO-NN.md` ou
+`resultados/resultado_NN.json`, rode:
+
+    ls experimento_*.py docs/EXPERIMENTO-*.md resultados/resultado_*.json
+
+Numero livre nao e' numero seu. E `git status` limpo nao protege arquivo que
+nunca foi commitado.
+
+**Corolario:** escreva artefatos para um caminho que inclua o NOME do
+experimento, nao so o numero. `resultado_lei_projecao.json` nao colide;
+`resultado_11.json` colide.
+
+## L44. Teste de sanidade antes do resultado: 3 checagens que pegam tudo
+
+**Medido** em `experimento_14_lei_escala.py`. Quatro bugs meus, todos pegos
+pelas MESMAS tres checagens, escritas antes do resultado final:
+
+1. **Linearidade no parametro de sinal.** Se `e(amp)` nao for exatamente
+   proporcional a `amp`, o ajuste esta quebrado. Medido: `e/amp = 7.88279`
+   identico a 6 digitos em `amp` de 1e-4 a 1e-1. Quando deu `1.0419e+01`
+   CONSTANTE em `amp` e em `m`, era o sinal de que `amp` estava sendo
+   cancelado -- bug no ajuste.
+
+2. **Nulo calibrado.** Com deformacao ZERO, `chi2/dof` tem de dar ~1. Medi
+   0.995 com FP 0.0%. Se desse 1.3, o teste estaria inflado e todo poder
+   medido seria espurio.
+
+3. **Identidade algebrica conhecida.** `chi2_sistematico = N * e^2` tem de
+   valer EXATAMENTE. Medi razao 1.000000.
+
+**Regra:** escreva estas tres antes de medir qualquer coisa que dependa de
+estatistica de teste. Elas custam 5 minutos e pegam 4 bugs em sequencia. Sem
+elas, o bug 2 (sinal independente de amp) produziria uma "lei" com expoente
+zero publicada como descoberta.
+
+## L45. Escala numerica: ajuste a DEFORMACAO, nao o valor absoluto
+
+**Medido** no mesmo experimento.
+
+O modelo e' `u = u0 + t` com `u0 ~ 2310` em r_max e `t ~ 1e-5`. Ajustar
+`y = 1/om` (absoluto) com pesos `w ~ Omega^4` que variam por 3.2e10 faz o
+solver devolver coeficientes que absorvem `t` inteiramente -- `e` fica
+independente de `amp`.
+
+Correcao: ajuste `t` (a deformacao) contra a MESMA base `X` e os MESMOS pesos.
+Linearidade e' preservada e `e/amp` fica constante a 6 digitos.
+
+**Regra:** quando o sinal for ordens de grandeza menor que o valor de fundo,
+separe os dois ANTES de ajustar. Ajuste a perturbacao, nao a soma. Verifique
+com o teste de linearidade (L44.1).
+
+**Corolario:** nao normalize os pesos (`w/w.max()`) "por seguranca" -- isso
+muda a estatistica. `e` e' `sqrt(mean((res/sigma_u)^2))` com `sigma_u`
+ABSOLUTO. Normalizar cancela o sinal.
