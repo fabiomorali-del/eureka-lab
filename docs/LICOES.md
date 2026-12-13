@@ -451,3 +451,85 @@ dentro da janela e inventa estrutura fora dela.
 2. Use o erro de extrapolação para escolher **quantos termos**, nunca **qual
    física**.
 3. More flexibility = worse physics is the normal case, not the exception.
+
+---
+
+## L24. Hook global em venv: use `.pth`, nunca `sitecustomize.py`
+
+**Medido** no venv compartilhado `~/eureka-lab/.venv` (Python 3.12.3).
+
+**O problema.** O default de uma biblioteca abria abas no navegador do usuário
+(`EGraph.saturate(visualize=True)` → `webbrowser.open("data:text/html;base64,…")`,
+ver L25). A correção local é passar `visualize=False`, mas a defesa em
+profundidade para um venv **compartilhado por vários agentes** é neutralizar
+`webbrowser` no ambiente.
+
+**A armadilha.** A primeira tentativa natural é um `sitecustomize.py` dentro de
+`site-packages/` do venv. **Ele nunca roda.**
+
+```
+ordem de sys.path:  ... /usr/lib/python3.12  ANTES  <venv>/lib/.../site-packages
+```
+
+O `site` importa `sitecustomize` pelo nome — e o primeiro encontrado vence. Se
+existe `/usr/lib/python3.12/sitecustomize.py` do sistema, o do venv é sombra
+permanente. Medido: o hook não executa; nenhuma mensagem, nenhum erro.
+
+**A solução.** Um arquivo `.pth` em `site-packages/`, porque o `site` processa
+**todos** os `.pth` de todos os `site-packages` que estão no `sys.path`, sem
+shadowing. Uma linha: `import _eureka_nobrowser` (o módulo faz o monkeypatch).
+
+```python
+# <venv>/lib/python3.12/site-packages/_eureka_nobrowser.pth
+import _eureka_nobrowser
+```
+
+**Verificado.** Com `EUREKA_ALLOW_BROWSER` não definido, `webbrowser.open(...)`
+retorna `False` e registra em `~/.hermes/blocked-browser.log`. Com
+`EUREKA_ALLOW_BROWSER=1`, passa.
+
+**Regra:** para hook global de processo em venv, `.pth`; `sitecustomize.py` só
+funciona se não houver um do sistema adiante no `sys.path` — e você não controla
+isso numa máquina que não é sua.
+
+**Escopo honesto:** interceptar `webbrowser.open` só cobre o caminho que passa
+por ali. Se a biblioteca chamar `subprocess` com `xdg-open`, ou `os.startfile`,
+a guarda não vê. É defesa em profundidade, **não** é a correção — a correção é o
+flag certo na chamada (`visualize=False`). E note o custo escondido: o
+`visualize=True` também **serializa o e-graph a cada passo**, o que é CPU
+desperdiçada mesmo quando a aba é bloqueada.
+
+---
+
+## L25. Um módulo pode estar "testado" e nunca ter rodado
+
+**Medido** em `egraph_classes.py`, 2026-12-13. Três bugs simultâneos, e o
+primeiro mascarava os outros dois.
+
+| # | local | mecanismo | efeito observável |
+|---|---|---|---|
+| 1 | `:75` `E(i64(i + j))` | `egglog/runtime.py:321` faz `assert isinstance(args[0], int\|float\|str\|bool)`; `i64` não passa | `AssertionError` no **registro** de `REGRAS_BASICAS` |
+| 2 | `provar_iguais` | `eg.check(ea == eb)` sem `eg.let()` — as expressões não pertencem a e-graph nenhum | `check` falha **sempre**, inclusive para dois lados idênticos |
+| 3 | `REGRAS_BASICAS` | falta `a*(b/c) → (a*b)/c` | o exemplo do próprio docstring não é provado |
+
+**O ponto epistemológico, que é o motivo desta lição existir:**
+
+O `docs/EGRAPHS-AVALIACAO.md` concluía "egglog não provou em nenhuma das 4
+configurações, SymPy ganha por 37×". O veredito **estava certo**, mas por um
+caminho que não era o documentado: os números daquela tabela vieram de um script
+descartável (`t_egglog_rules.py`, classe `E` própria com `f64`), **não** do
+módulo do repositório. O módulo nunca rodou. A tabela era reprodutível; o
+caminho de código citado ao lado dela não era.
+
+**Regras:**
+1. Toda conclusão medida cita **o arquivo que a gerou** — se o número veio de um
+   scratch, ou o scratch entra no repo ou a citação muda.
+2. Um módulo sem teste de fumaça é uma hipótese, não uma ferramenta. Um teste
+   de 5 linhas (`test_egraph_classes.py`) teria pegado os três bugs.
+3. Bug no **registro** (decorator, schema, import-time) esconde bugs no uso:
+   nada depois da linha que levanta executa.
+
+**Reabre se:** alguém adicionar `a*(b/c) → (a*b)/c`. Testado: **dispara panic
+de overflow** (`ESCALA = 1e6`, dobra de constantes chega a `1e12` e satura além
+de `2^63`). Corrigir exige baixar `ESCALA` ou trocar a dobra de `i64` para
+racional — é outra decisão, não um bugfix.

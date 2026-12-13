@@ -72,9 +72,13 @@ def REGRAS_BASICAS(eg: EGraph) -> None:
         yield rewrite(a + const(0.0)).to(a)
         yield rewrite(a - const(0.0)).to(a)
         yield rewrite(a * const(0.0)).to(const(0.0))
-        yield rewrite(E(i) + E(j)).to(E(i64(i + j)))
-        yield rewrite(E(i) * E(j)).to(E(i64(i * j)))
-        yield rewrite(E(i) - E(j)).to(E(i64(i - j)))
+        # NAO envolver em i64(): os parametros i, j JA sao i64, e
+        # egglog/runtime.py:321 faz assert isinstance(args[0], int|float|str|bool)
+        # ao construir um literal. Passar i64 para i64() levanta AssertionError
+        # no REGISTRO da regra, o que derrubava REGRAS_BASICAS inteira.
+        yield rewrite(E(i) + E(j)).to(E(i + j))
+        yield rewrite(E(i) * E(j)).to(E(i * j))
+        yield rewrite(E(i) - E(j)).to(E(i - j))
 
 
 def _traduzir(expr, var: "E", sym) -> "E":
@@ -124,6 +128,14 @@ def provar_iguais(a, b, regras: Callable[[EGraph], None] = REGRAS_BASICAS,
         # o e-graph a cada passo e chama webbrowser.open(). Esta funcao roda em
         # loop pareado O(n^2) (classificar), entao o default abria dezenas de abas
         # no navegador do usuario. Tambem evita o custo de serializacao.
+        #
+        # let() ANTES do saturate(): sem registrar as expressoes no e-graph,
+        # `eg.check(ea == eb)` compara termos que nao pertencem a e-graph nenhum
+        # e levanta EggSmolError ("Check failed") sempre -- inclusive quando os
+        # dois lados sao literalmente identicos. Medido: sem let, 2+r vs r+2
+        # falhava; com let, prova.
+        ea = eg.let("ea", ea)
+        eb = eg.let("eb", eb)
         eg.saturate(visualize=False)
         eg.check(ea == eb)
         return True
