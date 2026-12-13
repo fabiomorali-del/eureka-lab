@@ -1,0 +1,150 @@
+# Lições validadas — e erros cometidos
+
+Regra: cada lição aqui foi medida neste repositório, não copiada de tutorial.
+Cada erro registra o número medido, o mecanismo e a condição de reabertura.
+
+---
+
+## L1. `model_selection="best"` ≠ `equations_.iloc[-1]`
+
+**Medido.** Rodando 5 seeds e comparando as duas leituras:
+
+| seed | equação selecionada (`m.sympy()`) | erro cego | erro do `iloc[-1]` | cx do `iloc[-1]` |
+|---|---|---|---|---|
+| 0 | `sqrt(0.99973124 - 2.9977636/r)` | 0.000289 | 0.024860 | 11 |
+| 1 | `sqrt((r - 3.0013258)/r)` | 0.000336 | 0.022959 | 15 |
+| 2 | `sqrt((r - 3.0013258)/r)` | 0.000336 | 0.029128 | 15 |
+| 3 | `sqrt(0.9997456 - 2.9979389/r)` | 0.000260 | 0.024392 | 13 |
+| 4 | `sqrt(0.999732 - 2.9978144/r)` | 0.000277 | 0.006107 | 12 |
+
+O `iloc[-1]` é a equação **mais complexa** da fronteira de Pareto, não a
+selecionada. Erra **20× a 85× mais** na extrapolação.
+
+**Regra:** sempre `m.sympy()` / `m.predict(X)` (usa a selecionada). Para uma
+candidata específica, `m.predict(X, index=<idx>)` com o índice explícito.
+
+**Erro que isso causou aqui:** a primeira versão deste relatório afirmou
+"5 seeds: erro médio 0.000324 ± 0.000018" lendo `iloc[-1]`, e concluiu que "a
+forma da equação não é estável". As duas conclusões estavam erradas — a forma
+selecionada é estável (`sqrt(1 - C/r)` em 5/5 seeds) e o erro médio real é
+0.000299 ± 0.000031.
+
+**Reabre se:** você quiser deliberadamente a fronteira inteira para análise de
+trade-off — aí itere `modelo.equations_.iterrows()` e reporte o erro cego de
+cada uma, como em `avaliar_fronteira()`.
+
+---
+
+## L2. Menor erro de treino perde para menor erro fora da distribuição
+
+**Medido** (uma execução, 40 iterações):
+
+| cx | equação | loss treino | erro zona cega |
+|---|---|---|---|
+| 6 | `sqrt((r - 3.001326)/r)` | 1.38e-06 | **0.000336** |
+| 7 | `0.9991511 - 1.4647137/(r - 0.98695534)` | 1.33e-06 | 0.017574 (**52×**) |
+| 9 | `0.9991054 - 2.9258301/((r-1.9884012)+r)` | 1.32e-06 | 0.017054 (**51×**) |
+
+As duas de complexidade maior têm loss de treino **menor** e extrapolam ~50×
+pior. Os deslocamentos espúrios (≈0.987, ≈1.988) absorvem ruído dos 120 pontos.
+
+**Regra:** o conjunto de validação precisa ser escolhido onde o fenômeno é
+crítico (perto do horizonte), não numa fração aleatória do domínio treinado.
+
+---
+
+## L3. O desvio na constante é ruído, não viés do PySR
+
+**Medido.** PySR: `r_s = 3.001326`. Ajuste clássico de 1 parâmetro
+(`scipy.optimize.curve_fit`) nos mesmos dados: `3.001333 ± 0.003336`.
+Monte Carlo com 500 ruídos independentes: média `3.000023`, desvio `0.004141`.
+
+`|3.001326 − 3.0| / 0.003336 = 0.40 σ`. O valor do PySR está no percentil 60.8
+da distribuição de estimativas.
+
+**Regra:** antes de chamar um desvio de "erro do método", compare-o com a
+incerteza estatística do estimador clássico no mesmo dataset.
+
+---
+
+## L4. `deterministic=True` exige `parallelism="serial"`
+
+**Medido.** `random_state=42, deterministic=True, procs=8` levanta
+`ValueError: To ensure deterministic searches, you must set parallelism='serial'`.
+
+Aviso que aparece sem isso: "Setting `random_state` without also setting
+`deterministic=True` and `parallelism='serial'` will result in
+non-deterministic searches."
+
+**Custo medido** (serial, 40 iterações, 20 populações): `deterministic` deu
+`r_s=2.998802`, erro cego 0.000235, cx=14 — tão bom quanto o paralelo. A busca
+é estocástica de qualquer forma; para reprodutibilidade de artigo, pague o
+serial.
+
+---
+
+## L5. `TemplateExpressionSpec` não exporta para SymPy
+
+**Medido.** `m.sympy()` levanta
+`ValueError: expression_spec=TemplateExpressionSpec(...) does not support sympy export`.
+
+Colunas disponíveis em `m.equations_` com template:
+`['complexity','loss','equation','score','julia_expression','lambda_format']`
+(perde `sympy_format`).
+
+**Regra:** com template, leia `equations_['equation']` e trate a raiz
+numericamente, ou reconstrua a expressão à mão.
+
+Template testado (`combine="sqrt(1 - f(r))"`, `maxsize=8`): achou
+`f = (#1 + (3.001322 / #1)) - #1`, cx=7, erro cego **0.000340** — mesmo
+desempenho, com a forma física imposta em vez de descoberta.
+
+---
+
+## L6. `guesses` precisa de literal numérico, não símbolo livre
+
+**Medido.** `guesses=["sqrt(1 - c/r)"]` → erro de parse no Julia
+(`_parse_guess_expression`). `guesses=["sqrt(1 - 3/r)"]` funciona.
+
+E o palpite **não garante** o resultado: com `sqrt(1 - 1/r)` como semente a
+busca convergiu para cx=9, `r_s=2.462383`, erro cego **0.016703** — 50× pior.
+Palpite errado ancora a população no lugar errado.
+
+**Regra:** use `guesses` para acelerar quando a forma é conhecida, e sempre
+valide o resultado fora da distribuição — a semente não protege contra ajuste ruim.
+
+---
+
+## L7. Restrição dimensional funciona, mas não melhora este caso
+
+**Medido.** `X_units=["km"], y_units=""` (adimensional) +
+`dimensional_constraint_penalty=1e5`: `r_s=3.001333`, erro cego 0.000338, cx=14.
+
+Praticamente idêntico ao baseline (3.001326 / 0.000336). Faz sentido: aqui as
+duas variáveis já são adimensionais/da mesma unidade, então a análise
+dimensional não poda nada.
+
+**Onde vai importar** (Experimento #02+): `r` em km, `M` em kg, `c` em m/s →
+a restrição passa a eliminar famílias inteiras de candidatas inválidas.
+
+---
+
+## L8. A primeira execução baixa o Julia (2–5 min)
+
+**Medido.** `import pysr` na primeira vez: `real 2m40s`, com
+`juliapkg` instalando `SymbolicRegression.jl`, `PythonCall`, `OpenSSL_jll`.
+Execuções seguintes: a busca em si leva **~22 s** com `procs=8`.
+
+Não confunda o bootstrap com lentidão do método. Em contexto de agente com
+timeout, rode o bootstrap uma vez e mantenha o venv.
+
+---
+
+## L9. `m.sympy()` pode devolver raiz não resolvida por símbolo positivo
+
+**Medido.** Com `sp.Symbol('r', positive=True)` o `sp.solve` devolveu lista
+vazia para `sqrt((r-3.0013)/r)`; com o símbolo extraído da própria expressão
+(`next(iter(eq.free_symbols))`) resolve `3.0013258` corretamente. O PySR
+normaliza para `sqrt(r - a)/sqrt(r)`, cuja raiz o solver trata diferente.
+
+**Regra:** extraia o símbolo da expressão, não o reconstrua.

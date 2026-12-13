@@ -77,6 +77,11 @@ precessão de um giroscópio embarcado (Lense–Thirring, nula se a=0).
 
 ```
 experimento_01_interestelar.py   # gera telemetria, roda PySR, testa cego, plota
+receitas.py                      # receitas PySR 2.x testadas (reuso entre experimentos)
+docs/
+  LICOES.md                      # 9 lições medidas — com os erros cometidos
+  ESTADO-DA-ARTE.md              # varredura arXiv/GitHub: o que muda o roteiro
+  TRILHA.md                      # comandos verificados nesta máquina
 resultados/
   resultado_01.json              # fronteira de Pareto completa + erros
   experimento_01.png             # lei descoberta vs verdade oculta
@@ -84,6 +89,27 @@ resultados/
   prompt_thorne.txt              # prompt autocontido enviado ao agente
   run.log                        # saída bruta da execução
 ```
+
+## Lições que este repo guarda
+
+`docs/LICOES.md` registra nove coisas medidas aqui, incluindo um erro meu que foi
+corrigido: eu havia lido `equations_.iloc[-1]` (a equação mais **complexa**) e
+concluído que a forma descoberta era instável entre seeds. Lendo o modelo
+**selecionado**, a forma é `sqrt(1 - C/r)` em 5 de 5 seeds e a dispersão em `r_s`
+cai para 0.0027 km. Como consequência, `receitas.py` nunca expõe `iloc[-1]`.
+
+## Roteiro (de `docs/ESTADO-DA-ARTE.md`)
+
+- **#02 Kerr** — `dτ/dt` só sonda `g_tt` e é cego ao sinal do spin; o discriminador
+  é arrasto de referenciais (Ω prógrada vs retrógrada, raio do ISCO).
+- **#03 LLM no loop** — o estado da arte (LLM-SR, SR-Scientist) usa o LLM para
+  propor a *forma*, não só para interpretar. Nosso #01 usou o LLM só no fim.
+- **#04 Restrição estrutural** — impor `G_μν = 8πG T_μν` como restrição; sem isso
+  a "métrica descoberta" é ajuste de curva.
+
+Lacuna verificada no arXiv (dez/2026): `abs:"symbolic regression" AND
+abs:Schwarzschild` devolve **0 resultados**. Não há literatura aplicando SR para
+descobrir métrica — é espaço aberto.
 
 ## Reproduzir
 
