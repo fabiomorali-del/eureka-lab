@@ -98,6 +98,50 @@ para o jeito que funciona.
 
 ---
 
+## 4b. O contraexemplo que devemos temer (Foucart 2025)
+
+**`Disk mass predictions for binary neutron star mergers: limitations of
+proposed symbolic regression models`** (2511.11887, François Foucart).
+
+Reanalisa fórmulas de massa de disco obtidas por SR publicadas por outro grupo:
+(a) o ganho sobre o modelo anterior vinha em boa parte de **usar outra métrica
+de erro** no ajuste, não da forma simbólica; (b) **muitas das fórmulas dão
+resultados não-físicos** quando usadas na faixa completa de parâmetros relevante,
+o que as torna perigosas em pipelines de inferência.
+
+**Por que é sobre nós:** o #01 produz uma fórmula que ajusta e extrapola bem
+*naquele cenário*. Nada nele garante que a expressão se comporte fisicamente em
+outros regimes — e publicar sem essa checagem é exatamente o erro que Foucart
+expôs. Antes de qualquer resultado sair como "lei descoberta", testar o
+comportamento nos limites e verificar se a expressão permanece física.
+
+## 4c. Teste que fizemos e FALHOU (restrição de forma)
+
+A ideia de que impor forma física eliminaria as equações overfitadas da fronteira
+(o parecer do Thorne sugeriu isso, citando `Shape-constrained Symbolic Regression`,
+2103.15624) **não se confirmou** no nosso caso.
+
+Procedimento: augmentar o dataset sem revelar `r_s` — 4 pontos em `r =
+200..1600` com `y = 1` e peso 5, mais 40 pontos pareados impondo monotonicidade.
+
+| | equações com erro cego < 0.002 |
+|---|---|
+| baseline | **1 de 7** |
+| com restrição de forma | **1 de 7** |
+
+As equações de complexidade alta continuam presentes: cx=7 passou de erro cego
+0.0173 para 0.0302, cx=9 aparece com 0.0304. A restrição **não podou nada** — só
+mudou quais formas espúrias a busca preferiu.
+
+**Conclusão honesta:** a ideia do paper não se transfere automaticamente. A
+restrição de forma (segundo o paper) é implementada por aritmética intervalar e
+descarte de soluções inviáveis *no passo de seleção* do algoritmo evolutivo. O
+que testamos aqui foi uma aproximação via dados aumentados de um otimizador de
+força bruta — que é uma coisa diferente e não impõe a restrição.
+
+**Reabre se:** alguém implementar a restrição no passo de seleção (Operon tem
+suporte a isso; a PySR não expõe). Aí o teste vale de novo.
+
 ## 5. Benchmarks — a régua que nos falta
 
 Sem benchmark, "funcionou no #01" não é evidência de nada.

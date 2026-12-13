@@ -1,0 +1,236 @@
+{
+  "verificado_em": "2026-12-13",
+  "metodo": "arXiv API id_list; todos os IDs resolvidos, titulos conferidos",
+  "origem": "notas 'arXiv Eureka'/'Parecer Thorne-2' criadas pelo agente Thorne no canvas Maestri, entao verificadas aqui",
+  "n_encontrados": 22,
+  "n_nao_encontrados": 0,
+  "referencias": [
+    {
+      "id": "2006.09334v1",
+      "publicado": "2020-06-16",
+      "titulo": "Gravity Probe Spin: Prospects for measuring general-relativistic precession of intrinsic spin using a ferromagnetic gyroscope",
+      "autores": [
+        "Pavel Fadeev",
+        "Tao Wang",
+        "Y. B. Band",
+        "Dmitry Budker"
+      ]
+    },
+    {
+      "id": "2004.07187v1",
+      "publicado": "2020-04-15",
+      "titulo": "Detection of the Schwarzschild precession in the orbit of the star S2 near the Galactic centre massive black hole",
+      "autores": [
+        " GRAVITY Collaboration",
+        "R. Abuter",
+        "A. Amorim",
+        "M. Bauboeck"
+      ]
+    },
+    {
+      "id": "2511.11887v1",
+      "publicado": "2025-11-14",
+      "titulo": "Disk mass predictions for binary neutron star mergers: limitations of proposed symbolic regression models",
+      "autores": [
+        "Francois Foucart"
+      ]
+    },
+    {
+      "id": "2606.11322v2",
+      "publicado": "2026-06-09",
+      "titulo": "Ring Position Angles and Spin in M87* and Sgr A*",
+      "autores": [
+        "Nicholas S. Conroy",
+        "Michi Bauböck",
+        "Vadim Bernshteyn",
+        "Paul Tiede"
+      ]
+    },
+    {
+      "id": "2103.15624v2",
+      "publicado": "2021-03-29",
+      "titulo": "Shape-constrained Symbolic Regression -- Improving Extrapolation with Prior Knowledge",
+      "autores": [
+        "Gabriel Kronberger",
+        "Fabricio Olivetti de França",
+        "Bogdan Burlacu",
+        "Christian Haider"
+      ]
+    },
+    {
+      "id": "2305.01582v3",
+      "publicado": "2023-05-02",
+      "titulo": "Interpretable Machine Learning for Science with PySR and SymbolicRegression.jl",
+      "autores": [
+        "Miles Cranmer"
+      ]
+    },
+    {
+      "id": "2305.13341v1",
+      "publicado": "2023-05-21",
+      "titulo": "Discovering Causal Relations and Equations from Data",
+      "autores": [
+        "Gustau Camps-Valls",
+        "Andreas Gerhardus",
+        "Urmi Ninad",
+        "Gherardo Varando"
+      ]
+    },
+    {
+      "id": "2202.02306v1",
+      "publicado": "2022-02-04",
+      "titulo": "Rediscovering orbital mechanics with machine learning",
+      "autores": [
+        "Pablo Lemos",
+        "Niall Jeffrey",
+        "Miles Cranmer",
+        "Shirley Ho"
+      ]
+    },
+    {
+      "id": "2611.14353v1",
+      "publicado": "2026-11-10",
+      "titulo": "Black Holes beyond General Relativity: The Effective Metric Description",
+      "autores": [
+        "Manuel Del Piano",
+        "Stefan Hohenegger",
+        "Francesco Sannino"
+      ]
+    },
+    {
+      "id": "2512.19406v3",
+      "publicado": "2025-12-22",
+      "titulo": "Optical appearance of regularized compact objects without an exterior photon sphere",
+      "autores": [
+        "Ashok B. Joshi",
+        "Vishva Patel",
+        "Parth C. Varasani"
+      ]
+    },
+    {
+      "id": "2609.02313v1",
+      "publicado": "2026-09-02",
+      "titulo": "Redshift Spectroscopy as a Probe of Regular Black Holes, Black Bounces, and Scalar-Hair Compact Objects",
+      "autores": [
+        "Ali Övgün",
+        "Reggie C. Pantig",
+        "Joel Saavedra"
+      ]
+    },
+    {
+      "id": "2606.28381v2",
+      "publicado": "2026-06-20",
+      "titulo": "Evolutional Math: symbolic regression for exact closed forms, with graded verification and reproducible discovery records",
+      "autores": [
+        "Artem Andrianov"
+      ]
+    },
+    {
+      "id": "1101.0811v2",
+      "publicado": "2011-01-04",
+      "titulo": "Measuring the Spins of Accreting Black Holes",
+      "autores": [
+        "Jeffrey E. McClintock",
+        "Ramesh Narayan",
+        "Shane W. Davis",
+        "Lijun Gou"
+      ]
+    },
+    {
+      "id": "2410.22864v2",
+      "publicado": "2024-10-30",
+      "titulo": "Future prospects for measuring 1PPN parameters using observations of S2 and S62 at the Galactic Center",
+      "autores": [
+        "Victor de Mora Losada",
+        "Riccardo Della Monica",
+        "Ivan de Martino",
+        "Mariafelicia De Laurentis"
+      ]
+    },
+    {
+      "id": "2509.23628v1",
+      "publicado": "2025-09-28",
+      "titulo": "Interferometric inference of black hole spin from photon ring size and brightness",
+      "autores": [
+        "Joseph R. Farah",
+        "Alexandru Lupsasca",
+        "Eliot Quataert",
+        "Michael D. Johnson"
+      ]
+    },
+    {
+      "id": "2511.22794v1",
+      "publicado": "2025-11-27",
+      "titulo": "Can Synthetic Data Improve Symbolic Regression Extrapolation Performance?",
+      "autores": [
+        "Fitria Wulandari Ramlan",
+        "Colm O'Riordan",
+        "Gabriel Kronberger",
+        "James McDermott"
+      ]
+    },
+    {
+      "id": "2610.42024v1",
+      "publicado": "2026-10-30",
+      "titulo": "Know When the Equation Is Wrong: Structural Uncertainty for LLM-Guided Symbolic Regression under Extrapolation",
+      "autores": [
+        "Mostafa Cham",
+        "Bayu Adhi Tama",
+        "Jianwu Wang"
+      ]
+    },
+    {
+      "id": "1709.08935v2",
+      "publicado": "2017-09-26",
+      "titulo": "Distinguishing between Kerr and rotating JNW space-times via frame dragging and tidal effects",
+      "autores": [
+        "Tathagata Karmakar",
+        "Tapobrata Sarkar"
+      ]
+    },
+    {
+      "id": "1609.09490v2",
+      "publicado": "2016-09-29",
+      "titulo": "Measuring the Innermost Stable Circular Orbits of Supermassive Black Holes",
+      "autores": [
+        "G. Chartas",
+        "H. Krawczynski",
+        "L. Zalesky",
+        "C. S. Kochanek"
+      ]
+    },
+    {
+      "id": "2606.09638v1",
+      "publicado": "2026-06-08",
+      "titulo": "Data-driven discovery of governing differential equations across physical systems",
+      "autores": [
+        "Siyu Lou",
+        "Hao Xu",
+        "Wenguan Wang",
+        "Lu Lu"
+      ]
+    },
+    {
+      "id": "2607.08150v1",
+      "publicado": "2026-07-09",
+      "titulo": "DeepPySR -- A Symbolic Regression Framework with Dynamic Pruning, Pareto Selection, and Hierarchical Composition for Real-World Scientific Discovery",
+      "autores": [
+        "Fuling Chen",
+        "Kevin Vinsen",
+        "Phillip Melton",
+        "Rae-Chi Huang"
+      ]
+    },
+    {
+      "id": "2610.03947v1",
+      "publicado": "2026-10-02",
+      "titulo": "Synthesizing Physics Formulae with Transformers",
+      "autores": [
+        "Shuwei Wang",
+        "Vadim Bulitko",
+        "Michael Youngblood",
+        "Ramon Lawrence"
+      ]
+    }
+  ]
+}

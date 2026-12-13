@@ -148,3 +148,39 @@ vazia para `sqrt((r-3.0013)/r)`; com o símbolo extraído da própria expressão
 normaliza para `sqrt(r - a)/sqrt(r)`, cuja raiz o solver trata diferente.
 
 **Regra:** extraia o símbolo da expressão, não o reconstrua.
+
+---
+
+## L10. Ameaça de publicação: fórmula que extrapola bem e ainda assim é perigosa
+
+**Fonte.** Foucart, *Disk mass predictions for binary neutron star mergers:
+limitations of proposed symbolic regression models* (arXiv:2511.11887).
+
+Reanálise de fórmulas de SR publicadas por outro grupo, com dois achados:
+
+1. O ganho atribuído à regressão simbólica vinha em boa parte de ter usado
+   **outra métrica de erro** no ajuste dos parâmetros — não da forma simbólica.
+2. **Muitas das fórmulas produzem resultados não-físicos** na faixa completa de
+   parâmetros relevante, o que as torna perigosas em pipelines de inferência.
+
+**Regra para nós:** "extrapolou bem na zona cega" não é suficiente. Antes de
+chamar algo de lei descoberta, varrer os limites (`r → ∞`, `r → 0`, sinal,
+monotonicidade) e verificar se a expressão permanece física em TODO o domínio
+de uso pretendido — não só onde validamos.
+
+---
+
+## L11. Comparar métricas de erro só vale se o denominador for o mesmo
+
+**Origem.** Mesmo paper (L10), achado 1. É a mesma armadilha que o manual do
+karpathy-coding-rules registra: `0.000336` treinado em MSE e `0.017574` em MAE
+não são comparáveis; e `loss` da PySR normaliza de forma diferente de `np.mean(abs(...))`.
+
+**Medido aqui:** a coluna `loss` da PySR (1.38e-06) e o `erro_zona_cega`
+(0.000336) usam escalas diferentes. Reportar "51× pior" exige comparar a MESMA
+métrica nos dois conjuntos — o que fizemos (erro cego de cada candidata), mas
+não podemos chamar de "51× pior no treino".
+
+**Regra:** ao dizer "X vezes melhor/pior", diga a métrica e o conjunto de dados.
+Comparar `loss` da PySR com erro absoluto médio é comparar coisas distintas.
+
