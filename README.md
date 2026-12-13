@@ -73,13 +73,94 @@ prógrada vs retrógrada no plano equatorial (em Schwarzschild `Ω₊ = Ω₋`; 
 se separam por ΔΩ ∝ a), o raio do ISCO (6M para a=0, ~1M–9M para a=±1), ou a
 precessão de um giroscópio embarcado (Lense–Thirring, nula se a=0).
 
+## Experimento #02 — Deformação em `g_tt`: o método mede α?
+
+Família Reissner–Nordström-like `y = sqrt(1 - rs/r + alpha*(rs/r)^2)`, `rs=3.0 km`,
+`σ=0.0015`. O α verdadeiro foi **sorteado por `os.urandom` e selado** (SHA-256)
+antes da análise e só aberto no fim: **α = +0.061858**.
+
+### Resultado
+
+| método | r_s | α | desvio |
+|---|---|---|---|
+| verdadeiro (selado) | 3.0 | +0.061858 | — |
+| `curve_fit` 2-par, mesmos dados | 3.00491 ± 0.01069 | **+0.06343 ± 0.01011** | **0.16 σ** |
+| PySR (`model_selection="best"`) | 2.9457 | **≈ 0** | falhou |
+
+Δχ²(α=0) = 36.4 → **6.1 σ**. O estimador clássico recupera α; o PySR **não inseriu
+o termo quadrático**, e nenhuma equação da fronteira continha a família correta.
+
+### O mecanismo, medido
+
+**94% do sinal de α vinha de 9 dos 120 pontos** (r = 6–10 km). `∂y/∂α` vale 0.174
+em r=6 km e 0.0013 em r=60 km — fator **134**. Uma base racional flexível
+(`cx=7: -1.4587/(r-0.8225)+0.99893`) absorvia 27 dos 36.4 de Δχ² **sem α**, com
+BIC 27 unidades melhor que a equação selecionada.
+
+Redesenhando a amostragem para `geomspace(3.05, 60)` com o **mesmo α selado**:
+
+- `curve_fit`: α = +0.06384 ± 0.00154 (41 σ)
+- **PySR achou a curvatura**, mas por forma algebricamente equivalente
+  `sqrt((r-2.80232)/(r+0.20999))` → reajustada dá α = +0.06424; erro cego 0.000809.
+
+**O gargalo era o desenho de amostragem, não o algoritmo.**
+
+### Controles negativos — o achado mais importante
+
+| dados gerados por | α "lido" | |
+|---|---|---|
+| α = 0 (nulo) | −0.0000 | ✅ |
+| α = 0.06 | +0.0620 | ✅ |
+| termo `u³`, β = 0.40 (**fora da família**) | **+0.3766** | ❌ falso positivo |
+| `1 − 1.5/r` (newtoniano, **não é métrica**) | **+0.2489** | ❌ falso positivo |
+
+**A leitura de α não é específica.** Qualquer curvatura de segunda ordem produz
+um α aparente de 0.25–0.38. Reportar "α = X" sem esses controles ao lado seria
+fabricar evidência.
+
+### O que o #02 NÃO prova
+
+Continua **circular**: nós injetamos α. O experimento mede o **poder discriminante
+do desenho**, não a natureza. Não diz nada sobre Kerr (que exige `g_tφ`, e cujo
+`g_tt` difere só a O(a²), cego ao sinal do spin).
+
+Detalhe completo em `docs/EXPERIMENTO-02.md`; lições novas em `docs/LICOES.md`
+(L6–L10).
+
+## Protocolo obrigatório do pipeline
+
+Todo resultado simbólico passa por estas etapas **antes** de qualquer
+interpretação física. Ordem não é negociável.
+
+1. **Previsão registrada antes.** Fisher matrix (ou equivalente analítico) para
+   `σ` dos parâmetros e a correlação esperada. Gravar em JSON com timestamp.
+   No #02 a previsão foi σ_α = 0.0105; a calibração real deu 0.0108 (3%).
+2. **Selo real.** O parâmetro a recuperar é sorteado de `os.urandom`, gravado em
+   arquivo com SHA-256 do dataset, e **não é lido** por nenhum código de análise
+   até a fase final. Nada derivável dele (horizonte, massa, raio) pode ir para
+   stdout antes da revelação — isso vazou parcialmente no #02.
+3. **Amostragem informativa.** Log-espaçada em r, concentrando onde a derivada
+   parcial do termo novo é grande. Grid linear desperdiça pontos (#02: 74%).
+4. **Baseline clássico no mesmo dataset.** `curve_fit` com o número certo de
+   parâmetros. Se o clássico vê o efeito e o PySR não, o problema é orçamento
+   ou gramática — não os dados.
+5. **Três controles negativos.** (a) nulo, (b) termo **fora** da gramática,
+   (c) lei de ordem inferior. Sem eles o número não é uma medida: no #02 um
+   newtoniano puro deu α aparente = 0.25 (#L9).
+6. **BIC ao lado da escolha do PySR.** `model_selection="best"` não otimiza BIC
+   (#L8); divergência é diagnóstico.
+7. **Frase máxima honesta.** Escrever explicitamente o que o experimento não
+   prova, inclusive a circularidade quando o gabarito foi fornecido por nós.
+
 ## Estrutura
 
 ```
 experimento_01_interestelar.py   # gera telemetria, roda PySR, testa cego, plota
+experimento_02_alpha.py          # deformação α: Fisher, selo os.urandom, controles
 receitas.py                      # receitas PySR 2.x testadas (reuso entre experimentos)
 docs/
-  LICOES.md                      # 9 lições medidas — com os erros cometidos
+  LICOES.md                      # 10 lições medidas — com os erros cometidos
+  EXPERIMENTO-02.md              # desenho, previsão Fisher, resultado cego, controles
   ESTADO-DA-ARTE.md              # varredura arXiv/GitHub: o que muda o roteiro
   TRILHA.md                      # comandos verificados nesta máquina
 resultados/
@@ -92,7 +173,7 @@ resultados/
 
 ## Lições que este repo guarda
 
-`docs/LICOES.md` registra nove coisas medidas aqui, incluindo um erro meu que foi
+`docs/LICOES.md` registra dez coisas medidas aqui, incluindo um erro meu que foi
 corrigido: eu havia lido `equations_.iloc[-1]` (a equação mais **complexa**) e
 concluído que a forma descoberta era instável entre seeds. Lendo o modelo
 **selecionado**, a forma é `sqrt(1 - C/r)` em 5 de 5 seeds e a dispersão em `r_s`

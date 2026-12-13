@@ -1,0 +1,6 @@
+[0m
+> build · flint-v1.1-free
+[0m→ [0mSkill "agent-self-awareness" 
+[0m◈ [0mWeb Search via Tavily ""2404.18400" LLM in the loop symbolic regression" 
+[0m◈ [0mWeb Search via Tavily "arXiv 2404.18400 LLM symbolic regression" 
+> build · flint-v1.1-free

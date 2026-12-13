@@ -1,0 +1,123 @@
+Voce e um membro da comissao cientifica IAS do projeto Eureka. SO TEXTO: nao escreva codigo, nao leia arquivos, nao modifique nada. Responda em prosa, em portugues.
+
+Todos os numeros abaixo foram MEDIDOS neste host. Nenhum e estimativa.
+
+================================================================
+§1 O PROBLEMA
+================================================================
+Estamos testando se um observavel (taxa de passagem do tempo dtau/dt de
+um observador estatico) consegue medir o spin de um buraco negro, usando
+regressao simbolica (PySR) para descobrir a lei a partir de dados brutos.
+
+Fisica exata (Kerr, Boyer-Lindquist, G=c=1):
+  Sigma = r^2 + a^2 cos^2(theta)
+  g_tt  = -(1 - 2Mr/Sigma)
+  dtau/dt = sqrt(1 - 2Mr/(r^2 + a^2 cos^2 theta))
+
+Dois achados MEDIDOS e IRREFUTAVEIS:
+
+(1) No EQUADOR (theta=90), cos^2=0, Sigma=r^2, e g_tt = -(1-2M/r):
+    INDEPENDENTE de a. Medido: a=0.0, 0.5, 0.9, 0.999 todos dao
+    dtau/dt = 0.707106781187 em r=6. Nem o modulo do spin aparece.
+
+(2) Fora do equador (theta=40 graus), a dependencia existe mas e apenas
+    em a^2: a=+0.8 e a=-0.8 dao 0.710747745822 identicos (diferenca
+    exatamente 0.0). O SINAL do spin e exatamente irrecuperavel de g_tt.
+
+================================================================
+§2 CUSTOS E RESULTADOS ABERTOS
+================================================================
+
+Teste A — curva de ajuste de 2 parametros (rs, alpha) na familia
+y = sqrt(1 - rs/r + alpha (rs/r)^2), rs=3.0 oculto, alpha SORTEADO
+via os.urandom e SELADO com sha256 antes da analise. sigma=0.0015.
+
+  alpha verdadeiro (revelado no fim): +0.061858
+  Amostragem UNIFORME r em [6,60], N=120:
+     alpha = +0.06343 +- 0.01011  (6.1 sigma de deteccao)
+     chi2(alpha=0)=170.4  chi2(2p)=134.1  delta=36.4
+     (replicacao minha com seed diferente: +0.05301 +- 0.00986, delta=25.0)
+  Amostragem GEOMETRICA r em geomspace(3.05,60), N=120, MESMO alpha:
+     alpha = +0.06384 +- 0.00154  (41 sigma)
+     -> o gargalo era DESENHO DE AMOSTRAGEM, nao o algoritmo. Ganho 6.5x.
+
+  Concentracao do sinal: dy/dalpha = 0.174 em r=6 e 0.00128 em r=60
+  (fator 136). Os 9 pontos com maior dy/dalpha carregam 84.2% da
+  informacao de Fisher total.
+
+Teste B — PySR (regressao simbolica) nos MESMOS dados uniformes:
+  Devolveu sqrt((r - 2.9457)/r), ou seja alpha = 0 EXATO. Um alpha
+  verdadeiro de 0.0619 (6.1 sigma) foi perdido. Nenhuma equacao da
+  fronteira de Pareto jamais continha a familia correta. Uma base
+  racional flexivel (cx=7: -1.4587/(r-0.8225)+0.99893) absorvia 27 dos
+  36.4 de delta chi2 SEM alpha, e tinha BIC 27 unidades MELHOR que a
+  equacao selecionada.
+  Com amostragem geometrica o PySR ACHOU a curvatura, mas por forma
+  algebricamente EQUIVALENTE: sqrt((r-2.80232)/(r+0.20999)), que
+  reajustada da alpha=+0.06424. Erro cego em r=2.85-3.0: 0.000809.
+
+Teste C — ESPECIFICIDADE (o achado que mais importa). Medido minha
+replicacao independente, amostragem geometrica, curva de 2 parametros:
+  entrada                          alpha_lido        veredito
+  alpha=0 (nulo)                   +0.0004+-0.0016   correto
+  alpha=+0.0619 (familia certa)    +0.0597+-0.0016   correto
+  u^3 beta=+0.40 (FORA da familia) +0.3898+-0.0029   FALSO POSITIVO
+  u^4 beta=+0.80 (FORA da familia) +0.5435+-0.0055   FALSO POSITIVO
+  newtoniano 1-1.5/r (FORA, nao e metrica) +0.2485+-0.0014  FALSO POSITIVO
+  1-3/r+0.10/r^2 (FORA, coef direto)       +0.2501+-0.0000  FALSO POSITIVO
+  => A leitura de alpha NAO E ESPECIFICA. Qualquer curvatura de segunda
+     ordem produz um alpha aparente entre 0.25 e 0.39.
+
+Teste D — usando o LIMITE FISICO como filtro (heuristica nossa):
+  Em teorias com termo alpha, evita-se horizonte nu se alpha <= 1/4
+  (limite extremal). Filtrando: se alpha_medido > 1/4 com 3 sigma de
+  folga, a familia e REJEITADA.
+  Resultado: rejeitou 3 dos 4 falsos positivos (u^3, u^4, 1/r^2 direto).
+  O newtoniano 1-1.5/r SOBREVIVEU com alpha=+0.2485, exatamente no
+  limite 1/4.
+
+Teste E — limite de informacao (Fisher/Cramer-Rao) para sigma_A:
+  r em [6,60], N=120: sigma_A = 9.2e-2 (A/sigma_A = 4.1)
+  r em [6,60], N=2000: sigma_A = 2.5e-2 (A/sigma_A = 15.1)
+  r em [3.1,6], N=120: sigma_A = 2.5e-3 (A/sigma_A = 152)
+  r em [3.1,6], N=2000: sigma_A = 6.1e-4 (A/sigma_A = 611)
+  Ou seja: aproximar a sonda do horizonte vale mais que multiplicar amostras.
+
+================================================================
+§3 AS PERGUNTAS
+================================================================
+1. A nao-especificidade do Teste C e fatal ou contornavel? Se qualquer
+   coeficiente de segunda ordem vira "alpha", existe ALGUM teste
+   observacional que separe a familia correta de uma alternativa
+   degenerada? De um mecanismo concreto, nao um voto de confianca.
+   Se sim, o eixo vive; se nao, o eixo morre e dizemos isso.
+
+2. O limite de extremalidade (Teste D) e um filtro legitimo ou e
+   coincidencia? Note que o newtoniano escapou cravado em 1/4. Isso e
+   sinal de que 1/4 e um atrator da degenerescencia? Ha um limite
+   fisico melhor (por exemplo, consistencia com o ISCO, com sombra do
+   EHT, ou com o limite de Birkhoff) que corte mais?
+
+3. Qual e o proximo experimento de MAIOR razao valor/custo? Considere:
+   (a) refazer com observavel diferente que sonda g_tphi (arrasto de
+   referenciais: Omega prograda vs retrograda), (b) usar dados reais de
+   LIGO/GWOSC em vez de sinteticos, (c) colocar um LLM dentro do loop
+   de busca (LLM-SR, arXiv 2404.18400) em vez de so interpretar no fim,
+   (d) nada disso, o eixo do spin esta morto e devemos mudar de alvo.
+   Responda com uma escolha e o numero que a sustenta.
+
+4. Escreva a frase MAIS HONESTA que podemos publicar sobre este
+   resultado, sem inflar. Uma frase.
+
+================================================================
+§4 O QUE NAO PRECISA RESPONDER
+================================================================
+- Ja sabemos que o sinal de a e irrecuperavel de g_tt (medido, exato).
+  Nao proponha "medir o sinal com dtau/dt".
+- Ja sabemos que amostragem geometrica perto do horizonte melhora a
+  deteccao em 6.5x. Nao proponha isso de novo.
+- Ja testamos restricao de forma via dados aumentados: NAO podou as
+  equacoes overfitadas (1 de 7 com erro cego abaixo do limiar nos dois
+  casos). Reabra so se apontar a implementacao no passo de selecao.
+- O experimento e CIRCULAR por construcao (nos injetamos alpha). Nao
+  precisa nos avisar disso; precisamos do proximo passo que nao seja.

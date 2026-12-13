@@ -1,0 +1,63 @@
+[0m
+> build · google/gemini-3.8-flash
+Parecer da comissão científica IAS sobre o protocolo experimental Eureka:
+
+---
+
+### 1. A não-especificidade do Teste C é fatal ou contornável?
+
+A não-especificidade **não é fatal**, mas encerra em definitivo o uso de regressão univariada em $g_{tt}(r)$ como ferramenta de inferência teórica. Ela é contornável através de um mecanismo analítico e observacional concreto: **quebra de degenerescência multipolar via acoplamento orbital e espectral**.
+
+Qualquer expansão em campo fraco/intermediário de uma teoria métrica invariante sob reflexão equatorial escreve-se como uma série de Taylor em $u = 1/r$:
+$$g_{tt} = -(1 - 2M u + c_2 u^2 + c_3 u^3 + \dots)$$
+Quando ajustamos uma curva bivariada com termo quadrático livre, o parâmetro $\alpha$ atua puramente como um termo osculador de segunda ordem: ele absorve tanto o coeficiente quadrático genuíno quanto as projeções de ordens superiores truncadas no domínio amostrado. Ajustar apenas $d\tau/dt(r)$ é, por teorema de Taylor, matematicamente incapaz de discernir se $c_2$ provém do spin em Kerr ($a^2 \cos^2\theta$), de uma carga escalar de gravidade modificada, de um termo de maré ou de uma truncagem de alta ordem.
+
+**O mecanismo concreto de separação:**
+A métrica de Kerr impõe relações de consistência rígidas e universais (no-hair theorem) entre momentos de multipolo massa-corrente ($M_l + i S_l = M (i a)^l$), ligando de forma unívoca o setor estático ($g_{tt}$) ao setor cinemático ($g_{t\phi}$) e ao setor espacial ($g_{rr}$). Para separar a família de Kerr de uma teoria alternativa degenerada em $u^2$:
+1. **Medição simultânea de dois observáveis independentes no mesmo sistema**: $d\tau/dt(r)$ e a frequência orbital circular $\Omega(r) = d\phi/dt = (-g_{t\phi,\ r} \pm \sqrt{(g_{t\phi,\ r})^2 - g_{tt,\ r} g_{\phi\phi,\ r}}) / g_{\phi\phi,\ r}$. Em Kerr, o parâmetro $a$ governa simultaneamente a curvatura de $g_{tt}$ em segunda ordem ($a^2$) e a assimetria linear em $\Omega$ ($a^1$). Uma teoria concorrente que produza o mesmo $c_2$ espúrio em $g_{tt}$ falha em predizer a magnitude e o sinal exatos da separação entre órbitas prógradas e retrógradas.
+2. **Teste dos Resíduos Cruzados (Cross-Residual Test)**: Ajusta-se o modelo conjunto exigindo a dependência angular $\cos^2\theta$. Como $c_2(\theta) = a^2 \cos^2\theta$ varia estritamente com a latitude (sendo identicamente zero no equador e máximo nos polos), qualquer contaminação que seja esfericamente simétrica (como termos escalares, métricas alternativas estáticas ou expansões newtonianas) não apresentará a modulação latitudinal proporcional a $\cos^2\theta$.
+
+Portanto, o eixo vive, mas **apenas sob a condição mandatória de medição multi-angular e multipolar**. Se o protocolo insistir em observadores estáticos em ângulo fixo, o eixo está morto.
+
+---
+
+### 2. O limite de extremalidade (Teste D) e o atrator 1/4
+
+O limite $\alpha \le 1/4$ **não é coincidência matemática nem filtro físico completo**: ele é a fronteira analítica exata de ramificação complexa (bifurcação de raízes) da função testada.
+
+Sob a parametrização adotada:
+$$y = \sqrt{1 - \frac{r_s}{r} + \alpha \left(\frac{r_s}{r}\right)^2}$$
+Fazendo $z = r_s/r$, o discriminante do polinômio interno $1 - z + \alpha z^2$ é $\Delta = 1 - 4\alpha$. Quando $\alpha > 1/4$, $\Delta < 0$, o discriminante torna-se negativo e o radicando nunca atinge zero para $z$ real; logo, o horizonte aparente desaparece e a função permanece puramente real positiva para todo $r > 0$ (horizonte nu sem singularidade de coordenada no radicando). O valor $\alpha = 1/4$ é exatamente a raiz dupla onde $1 - z + \frac{1}{4}z^2 = (1 - z/2)^2$.
+
+Por que o modelo pseudo-newtoniano $1 - 1.5/r$ escapou cravado em $0.2485 \approx 1/4$?
+A expansão de Taylor do modelo newtoniano $y = 1 - 0.5 (r_s/r)$ ao quadrado fornece exatamente:
+$$y^2 = \left(1 - \frac{r_s}{2r}\right)^2 = 1 - \frac{r_s}{r} + \frac{1}{4}\left(\frac{r_s}{r}\right)^2$$
+O falso positivo newtoniano não apenas "parece" ter $\alpha \approx 1/4$: ele é, identicamente, a raiz dupla $\alpha = 1/4$ em quadratura. Ele não foi rejeitado porque está matematicamente dentro da família de funções do ajuste no ponto $\alpha = 1/4$. Portanto, $1/4$ é um atrator algébrico de degenerescência desse ajuste específico, e não um filtro de seleção confiável.
+
+**O filtro físico correto e superior:**
+O melhor limitador é a **consistência da localização do ISCO (Última Órbita Circular Estável)**.
+Em qualquer métrica estacionária, o ISCO é dado pela perda de estabilidade radial da geodésica nula/tipo-tempo ($V_{\text{eff}}'' = 0$). Em Kerr, o ISCO equatorial varia de $r = 6M$ ($a=0$) a $r = 1M$ ($a=1$, prógrado) e $r = 9M$ ($a=1$, retrógrado). O modelo newtoniano não tem ISCO em geodésicas métricas reais compatíveis com essa dispersão, e a sombra de Kerr observada pelo EHT impõe diâmetro angular $\approx 5\sqrt{3} M$ com distorção circular $< 10\%$. Exigir consistência conjunta com o raio do ISCO corta sumariamente a degenerescência $\alpha = 1/4$, pois as órbitas circulares sob $\sqrt{1 - z + \frac{1}{4}z^2} = |1 - z/2|$ produzem potenciais radiais totalmente incompatíveis com a dinâmica relativística orbital.
+
+---
+
+### 3. O próximo experimento de maior razão valor/custo
+
+**Escolha: (a) Refazer com um observável que sonde $g_{t\phi}$ (arrasto de referenciais / frame dragging).**
+
+**O número que sustenta a escolha:**
+No Teste A e na física de Kerr exata:
+- A sensibilidade de $g_{tt}$ ao spin em $\theta=40^\circ$ e $a=0.8$ é de segunda ordem ($a^2 = 0.64$), e no equador ela é **$0.0$** (fator zero de sensibilidade).
+- No Teste A medido, a derivada do sinal em relação ao parâmetro decai por um fator de **$136$** ($0.174 \to 0.00128$) entre $r=6$ e $r=60$.
+- Em contraste, no setor cruzado $g_{t\phi} = -\frac{2M a r \sin^2\theta}{\Sigma}$, a dependência em $a$ é de **primeira ordem linear ($a^1$)**, que é **máxima no equador ($\sin\theta = 1$)** — exatamente onde os discos de acreção emitem o sinal eletromagnético mais denso.
+- O deslocamento em frequência orbital para órbitas circulares prógradas e retrógradas em $r=6M$ dá uma separação direta $\Delta\Omega = \Omega_{\text{prog}} - \Omega_{\text{ret}} \approx \frac{4 a M^{1/2}}{r^{5/2}} \approx \mathbf{0.036}$ rad/s para $a=0.8$, o que representa uma variação relativa mensurável ordens de magnitude superior ao ruído do Teste A ($\sigma = 0.0015$, permitindo detecções de spin com SNR $> 24$ sem necessidade de amostragem na garganta do horizonte).
+
+Descartam-se as outras alternativas:
+- *(b) Dados reais de LIGO/GWOSC*: prematuro; o algoritmo falhou em dados sintéticos controlados com ruído gaussiano simplificado. Aplicá-lo a formas de onda ruidosas reais de ondas gravitacionais sem resolver a parametrização degenerada apenas obscurecerá os diagnósticos.
+- *(c) LLM-SR*: adiciona custo computacional e opacidade heurística sem resolver o teorema de base física subjacente (se o observável não carrega informação do sinal de $a$, nenhum LLM pode inferi-lo a partir dos dados).
+- *(d) Abandonar o eixo*: desnecessário; o obstáculo não reside no spin, mas na projeção estática cega $g_{tt}$.
+
+---
+
+### 4. A declaração pública honesta
+
+> "Demonstramos que a dilatação temporal de observadores estáticos em torno de um buraco negro de Kerr é intrinsecamente incapaz de determinar o sinal do spin e apresenta degenerescência com curvaturas espúrias de segunda ordem, exigindo o acoplamento do arrasto de referenciais ($g_{t\phi}$) ou múltiplos ângulos de visada para que a regressão simbólica identifique fisicamente a solução de Kerr."

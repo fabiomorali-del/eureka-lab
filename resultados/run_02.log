@@ -1,0 +1,73 @@
+============================================================================
+EXP #02 v3 — O OBJETO GIRA? Resposta por limite de informacao
+============================================================================
+  a=0.8 theta=40deg -> A = a^2 cos^2(theta) = 0.375567
+                           alpha = r_s*A = 1.126702
+
+[1] CEGUEIRA AO SINAL do spin (theta=40, r=10):
+    a=+0.8 -> 0.837330571851282
+    a=-0.8 -> 0.837330571851282
+    diferenca = 0.00e+00  (exatamente zero: g_tt so ve a^2)
+
+[2] POR QUE O SR NAO ACHA: amplitude dos termos (y^2):
+         r    termo 1/r   termo 1/r^3      razao  SNR do alpha
+       3.2      0.93750     3.438e-02   3.67e-02          7.09
+       4.0      0.75000     1.760e-02   2.35e-02          6.07
+       5.0      0.60000     9.014e-03   1.50e-02          3.84
+       6.0      0.50000     5.216e-03   1.04e-02          2.47
+       8.0      0.37500     2.201e-03   5.87e-03          1.16
+      10.0      0.30000     1.127e-03   3.76e-03          0.63
+      20.0      0.15000     1.408e-04   9.39e-04          0.09
+      60.0      0.05000     5.216e-06   1.04e-04          0.00
+    SNR=1 ocorre por volta de r~8.5 km: acima disso o spin e indistinguivel de ruido.
+
+[3] LIMITE DE CRAMER-RAO (sigma_A de 1 parametro):
+      r_min   r_max     N     sigma_A   sigma_a  A/sigma_A
+        6.0    60.0   120   9.245e-02    0.0322       4.06
+        6.0    60.0   500   4.887e-02    0.0172       7.68
+        6.0    60.0  2000   2.489e-02    0.0088      15.09
+        6.0    20.0   120   5.088e-02    0.0179       7.38
+        6.0    20.0   500   2.538e-02    0.0090      14.80
+        6.0    20.0  2000   1.274e-02    0.0045      29.47
+        4.0    12.0   120   1.129e-02    0.0040      33.27
+        4.0    12.0   500   5.631e-03    0.0020      66.70
+        4.0    12.0  2000   2.827e-03    0.0010     132.83
+        3.2     9.0   120   4.036e-03    0.0014      93.05
+        3.2     9.0   500   2.027e-03    0.0007     185.27
+        3.2     9.0  2000   1.020e-03    0.0004     368.36
+        3.1     6.0   120   2.467e-03    0.0009     152.27
+        3.1     6.0   500   1.225e-03    0.0004     306.51
+        3.1     6.0  2000   6.147e-04    0.0002     611.02
+
+[4] AJUSTE REAL de 2 parametros nos dados de treino (r 6..60, N=120, sigma=0.0015):
+    r_s  = 3.000269 +/- 0.005814   (verdade 3.0)
+    alpha= 1.034915 +/- 0.373379   (verdade 1.126702)
+    alpha esta a 0.25 sigma da verdade
+    -> INCERTEZA 0x o valor do proprio alpha
+
+[5] SR DE RESIDUO com peso e faixa corretos:
+    (so os pontos onde SNR>2, residuo normalizado pelo sigma efetivo)
+    r_s base = 2.986366; pontos com SNR>2: 2 de 120
+    faixa usada: r em [14.62, 54.10]
+    pontos insuficientes com SNR>2 -> SR nao e aplicavel nesta faixa
+
+[6] TABELA DE PROJETO: para medir |a|=0.8 a 3 sigma
+      r_max   N necessario   sigma maximo
+        3.5             10      1.634e+00
+        4.0             10      1.249e+00
+        5.0             10      9.097e-01
+        6.0             10      7.462e-01
+        8.0             10      5.783e-01
+       12.0             10      4.306e-01
+       60.0             10      1.716e-01
+
+-> resultados/resultado_02.json
+
+============================================================================
+VEREDITO DO #02
+============================================================================
+  1. O sinal de a e EXATAMENTE irrecuperavel de dtau/dt (g_tt so ve a^2).
+  2. O modulo tambem e praticamente irrecuperavel nos dados do #01:
+     alpha tem incerteza ~33% do proprio valor
+  3. Isso NAO e falha do PySR. E falta de informacao no observavel.
+     A heuristica de 'SR no residuo' tambem falha, e pelo mesmo motivo.

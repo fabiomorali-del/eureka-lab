@@ -1,0 +1,51 @@
+==============================================================================
+EXP #03 — ASSINATURA ANGULAR: Kerr vs curvatura escalar
+==============================================================================
+  5 angulos, 120 pontos por angulo, sigma=0.0015
+  a verdadeiro = 0.8
+
+[CASO 1] Dados gerados com KERR (a=0.8)...
+      theta    cos^2   alpha medido   +-sigma  previsao Kerr
+          0   1.0000       +1.82198   0.01158       +1.92000
+         25   0.8214       +1.50372   0.01055       +1.57708
+         40   0.5868       +1.09181   0.01183       +1.12670
+         60   0.2500       +0.46480   0.00911       +0.48000
+         80   0.0302       +0.04712   0.00751       +0.05790
+
+    H_escalar (alpha=c)   : c=+0.77462  chi2=24211.66  AIC=24213.66
+    H_Kerr   (alpha=Kcos2): K=+1.83222  chi2=4.49  AIC=6.49
+    -> Delta AIC = +24207.18 a favor de KERR
+    -> a recuperado = 0.7815 +- 0.0016  (verdade 0.8)
+    -> teste F aninhado: b0=-0.00139 b1=+1.83408  delta_chi2=24207.22
+
+[CASO 2] CONTROLE NEGATIVO adversarial: curvatura ESCALAR em 1/r^3
+    amplitude calibrada para alpha=1.12670 em TODOS os angulos
+    (identico ao Kerr a 40 graus: um teste de angulo unico nao separa)
+      theta    cos^2   alpha medido   +-sigma
+          0   1.0000       +1.13456   0.01048
+         25   0.8214       +1.12648   0.00986
+         40   0.5868       +1.13011   0.01180
+         60   0.2500       +1.11929   0.01060
+         80   0.0302       +1.11210   0.01037
+
+    H_escalar: c=+1.12429 chi2=2.86 AIC=4.86
+    H_Kerr   : K=+1.43664 chi2=17214.86 AIC=17216.86
+    -> Delta AIC = -17212.01 a favor de ESCALAR
+    -> CORRETO: metodo classificou como ESCALAR
+
+[CASO 3] NULO: Schwarzschild puro (a=0)...
+    alpha medio = -0.00232 +- 0.00744
+    K = +0.00213; vencedor=ESCALAR (esperado: ESCALAR com c~0)
+
+==============================================================================
+VEREDITO
+==============================================================================
+  Kerr detectado como Kerr      : SIM  (Delta AIC +24207.2)
+  Escalar detectado como escalar: SIM  (Delta AIC -17212.0)
+  Nulo da ~0                    : SIM  (c=-0.00232)
+
+  METODO DISCRIMINA: SIM
+
+  a recuperado de Kerr: 0.7815 +- 0.0016 (verdade 0.8)
+
+-> resultados/resultado_03.json
