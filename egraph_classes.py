@@ -120,7 +120,11 @@ def provar_iguais(a, b, regras: Callable[[EGraph], None] = REGRAS_BASICAS,
     ea, eb = _traduzir(a, var, sym), _traduzir(b, var, sym)
     regras(eg)
     try:
-        eg.saturate()
+        # visualize=False e OBRIGATORIO: o default e True, e saturate() serializa
+        # o e-graph a cada passo e chama webbrowser.open(). Esta funcao roda em
+        # loop pareado O(n^2) (classificar), entao o default abria dezenas de abas
+        # no navegador do usuario. Tambem evita o custo de serializacao.
+        eg.saturate(visualize=False)
         eg.check(ea == eb)
         return True
     except Exception:
