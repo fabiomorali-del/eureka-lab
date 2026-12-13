@@ -209,7 +209,7 @@ experimento_08_*.py                 # linha de base exata até o ISCO (Kerr-Newm
 experimento_09_custo_informacao.py  # o teto do #04 era o limiar: lei E[chi²]=1+e² e custo e^-4
 receitas.py                          # receitas PySR 2.x testadas (reuso)
 docs/
-  LICOES.md                          # 35 lições medidas — incluindo os erros cometidos
+  LICOES.md                          # 36 lições medidas — incluindo os erros cometidos
   EXPERIMENTO-02..09.md              # um documento por experimento
   TESTE-NAO-CIRCULAR.md              # desenho: as rotas para sair da circularidade
   ESTADO-DA-ARTE.md                  # varredura arXiv/GitHub: o que muda o roteiro
@@ -224,7 +224,7 @@ resultados/
 
 ## Lições que este repo guarda
 
-`docs/LICOES.md` registra 35 coisas medidas aqui, incluindo erros meus que foram
+`docs/LICOES.md` registra 36 coisas medidas aqui, incluindo erros meus que foram
 corrigidos:
 
 - li `equations_.iloc[-1]` (a equação mais **complexa**) e concluí que a forma era

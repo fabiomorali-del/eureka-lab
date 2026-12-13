@@ -805,3 +805,40 @@ ruido. O criterio de validade e' o decaimento da serie de Laurent.
 **Reabre se:** a familia de ajuste nao for linear nos parametros (a projecao usa
 `lstsq`). Para familia nao-linear, o espaco tangente e' local e a projecao deixa
 de ser exata.
+
+---
+
+## L36. Detectar que o modelo esta errado e' barato; dizer QUAL ordem falta e' caro e fragil
+
+**Medido** na fase 6b do `experimento_09_custo_informacao.py`, 2026-12-13.
+
+O #04 concluiu que "nenhuma validacao radial separa as geometrias". Separei duas
+perguntas que estavam fundidas:
+
+| pergunta | custo (N95) | status |
+|---|---|---|
+| "esta familia esta errada?" (detectar `e`) | 3.7e3 (Hayward) | **resolvido** |
+| "qual ordem m falta?" (identificar) | 8e4 e ainda ambiguo | **parcial** |
+
+Base 2p, adiciona um termo `c_m/r^m`, quem ganha dBIC; sucesso exige o m
+verdadeiro vencer E margem >10:
+
+| fisica | m_true | acertos @N=8e4 | margem mediana | margem MINIMA |
+|---|---|---|---|---|
+| Hayward | 4 | 6/6 | +133.5 | +93.2 |
+| Bardeen | 5 | 5/6 | +34.2 | **-5.8** |
+| Simpson-Visser | 5 | 4/6 | +2.0 | **-6.4** |
+| Gauss-Bonnet 1/r^4 | 4 | 6/6 | +49.2 | +18.4 |
+
+**Regra:** nao aceite "mais dados resolvem" sem separar deteccao de identificacao.
+A primeira tem custo calculavel e escala como `e^-4` (L34). A segunda e mais cara e
+a margem entre modelos candidatos pode ser negativa em semente individual -- o que
+significa que uma unica rodada pode escolher a ordem errada com confianca.
+
+**Consequencia pratica:** reportar sempre a margem MINIMA entre seeds, nao so a
+mediana ou a taxa de acerto. Mediana positiva com margem minima negativa e' um
+detector que funciona em media e falha em casos concretos.
+
+**Reabre se:** alguem achar um funcional que identifique ordem com margem >10 em
+todas as sementes a um custo menor que 8e4. Nao testei familias nao-lineares nos
+parametros, onde a projecao deixa de ser exata.

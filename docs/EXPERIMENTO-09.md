@@ -140,6 +140,30 @@ e = 0.25σ **não** significa "não detectável". Significa 11 mil pontos. Rotul
 isso de "não detecta" usando o corte 1.5 seria cometer exatamente o vício que este
 experimento diagnostica.
 
+## A pergunta mais forte: qual ordem falta? (parcialmente acessível)
+
+Detectar que a família está errada (acima) é mais barato que dizer **qual** termo
+falta. Testei: base 2p, adiciona um termo `c_m/r^m`, quem ganha dBIC. Sucesso =
+`m` verdadeiro vence **e** a margem sobre os outros passa de 10.
+
+| física | m_verdadeiro | N=8×10⁴ acertos | margem mediana | margem mínima | veredito |
+|---|---|---|---|---|---|
+| Hayward | 4 | 6/6 | **133.5** | 93.2 | DECISIVO |
+| Bardeen | 5 | 5/6 | 34.2 | −5.8 | DECISIVO (mediana) |
+| Simpson–Visser | 5 | 4/6 | 2.0 | −6.4 | AMBÍGUO |
+| Gauss-Bonnet | 4 | 6/6 | 49.2 | 18.4 | DECISIVO |
+
+A resposta ao #04 é, portanto, **mais matizada** que "impossível" e mais fraca que
+"resolvido": a ordem é identificável, mas (a) custa mais que a detecção, e (b) em
+sementes individuais o `m` errado vence — a margem mínima é negativa em dois casos.
+Simpson–Visser nunca fica decisivo na faixa testada.
+
+Isso põe um teto honesto na minha própria técnica: **presença de erro é barata,
+identidade do erro é cara.** A generalização de "mais dados resolvem" é falsa como
+está — o que é verdadeiro é "mais dados resolvem a um custo que eu agora sei
+calcular, para detectar; e a um custo maior, e às vezes mal definido, para
+identificar".
+
 ## BIC (protocolo, passo 6)
 
 Alvo Hayward, N=600: 2p → χ²=66.53, BIC=79.32; 3p (+a₅) → χ²=1.08, BIC=20.27.
@@ -155,6 +179,9 @@ geometria — o #05 já mostrou que não identifica. A fase 4 responde outra per
 > calibrado e N dado por `N = 2((z_a+z_b)/e²)²`, Hayward e Bardeen passam a ser
 > detectados a 94–96% com 3.7–5.8 mil pontos; Simpson–Visser exige 1.8×10⁶, um
 > custo real. A técnica nova prediz `e` a priori com erro de 0.4% em quatro casos.
+> Identificar *qual* termo falta custa mais: com N=8×10⁴ a ordem correta ganha em
+> mediana (34–133 de dBIC) em Hayward/Bardeen/Gauss-Bonnet, mas falha em 1 de 6
+> sementes em Bardeen, 2 de 6 em Simpson–Visser, e nunca é decisiva neste último.
 
 **O que NÃO está provado:**
 
