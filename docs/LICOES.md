@@ -184,3 +184,92 @@ não podemos chamar de "51× pior no treino".
 **Regra:** ao dizer "X vezes melhor/pior", diga a métrica e o conjunto de dados.
 Comparar `loss` da PySR com erro absoluto médio é comparar coisas distintas.
 
+
+---
+
+## L6. Onde amostrar decide o que é descobrível (Experimento #02)
+
+**Medido.** Família `y=sqrt(1-rs/r+alpha*(rs/r)^2)`, alpha=0.061858 selado por
+`os.urandom`, sigma=0.0015, 120 pontos.
+
+| desenho | alpha recuperável pelo curve_fit? | sigma_alpha |
+|---|---|---|
+| `linspace(6,60)` | sim, +0.0634 (6.1 sigma) | 0.0101 |
+| `geomspace(3.05,60)` | sim, +0.0638 (41 sigma) | 0.0015 |
+
+O grid linear tinha **94% do sinal de alpha em 9 dos 120 pontos** (r=6–10 km).
+Sensibilidade `dy/dalpha = u²/(2y)`: 0.174 em r=6, 0.0013 em r=60 — fator 134.
+
+**Regra:** amostrar em escala logarítmica de r, concentrando onde a derivada
+parcial do termo novo é grande. Fisher matrix calculada ANTES do experimento
+previu sigma_alpha=0.0105 e a calibração real deu 0.0108 (erro 3%).
+
+**Reabre se:** o fenômeno não for multiplicativo em potências de 1/r.
+
+---
+
+## L7. PySR não "perde" o termo pequeno — ele acha algo mais barato
+
+**Medido.** No dataset do #02, o PySR devolveu `sqrt((r-2.9457)/r)` (alpha=0
+exato) e ignorou o termo quadrático, enquanto um `curve_fit` de 2 parâmetros no
+MESMO dataset recuperava alpha a 6.1 sigma.
+
+Mecanismo: a fronteira continha `cx=7: -1.4587/(r-0.8225)+0.99893`, com **BIC 27
+unidades melhor** que a selecionada, que reproduzia **27 dos 36.4** de Δχ² **sem
+alpha nenhum**. Uma base racional flexível absorve a curvatura a custo menor.
+
+**Regra:** se o termo físico é pequeno, o PySR pode substituí-lo por uma
+aproximação estruturalmente mais barata. Comparar sempre com um ajuste
+paramétrico clássico no mesmo dataset. Se o clássico vê e o PySR não, o problema
+pode ser orçamento/gramática, não dados.
+
+**Verificado depois:** com amostragem log-espaçada, o PySR ACHOU a curvatura,
+mas por forma **algebricamente equivalente e diferente**:
+`sqrt((r-2.80232)/(r+0.20999))`, que reajustada dá alpha=0.0642.
+
+---
+
+## L8. `model_selection="best"` não otimiza BIC
+
+**Medido.** Selecionou cx=6 (BIC −1489.7) e ignorou cx=7 (BIC −1517.2). O custo
+em BIC de um nó a mais nesta escala é ln(120)≈4.8 unidades de chi², mas o score
+interno do PySR conta **nós**, não parâmetros livres.
+
+**Regra:** reportar BIC da fronteira ao lado da escolha do PySR. Divergência é
+sinal de que a seleção "best" não é a melhor aproximação disponível.
+
+---
+
+## L9. Sem controle negativo, "alpha" não significa nada
+
+**Medido** (desenho log-espaçado, todos os controles com a mesma gramática):
+
+| dados gerados por | alpha "lido" pela família |
+|---|---|
+| alpha=0 (nulo) | −0.0000 ✅ |
+| alpha=0.06 | +0.0620 ✅ |
+| **termo u³, beta=0.40** (fora da família) | **+0.3766** ❌ |
+| **1 − 1.5/r** (newtoniano, nem é métrica) | **+0.2489** ❌ |
+
+A leitura de alpha **não é específica**: qualquer curvatura de segunda ordem
+produz um alpha aparente de 0.25–0.38. Reportar "alpha=X" sem os controles ao
+lado é fabricar evidência.
+
+**Regra do pipeline:** todo resultado simbólico passa por 3 controles (nulo,
+termo fora da gramática, lei de ordem inferior) ANTES de qualquer interpretação
+física. Sem isso, o número não é uma medida.
+
+---
+
+## L10. Selar com `os.urandom` funciona, mas cuidado com vazamento por log
+
+**Medido.** `alpha` e `semente` sorteados de `os.urandom(8)`, gravados em
+`alpha_selado_v2.json`, hash SHA-256 do `.npz` registrado. O processo de análise
+nunca leu o JSON até a fase final.
+
+**Falha residual encontrada:** o script imprimiu `r+ = 2.8013 km` ao selar, e
+`r+` determina `alpha` por fórmula fechada. Vazou ~parcialmente qualitativamente
+(alpha>0). Corrigir: imprimir só o hash.
+
+**Regra:** nada derivável do parâmetro secreto pode aparecer em stdout antes da
+revelação — nem quantidades "auxiliares" como horizonte, massa, ou raio.
