@@ -187,7 +187,7 @@ Comparar `loss` da PySR com erro absoluto médio é comparar coisas distintas.
 
 ---
 
-## L6. Onde amostrar decide o que é descobrível (Experimento #02)
+## L12. Onde amostrar decide o que é descobrível (Experimento #02)
 
 **Medido.** Família `y=sqrt(1-rs/r+alpha*(rs/r)^2)`, alpha=0.061858 selado por
 `os.urandom`, sigma=0.0015, 120 pontos.
@@ -208,7 +208,7 @@ previu sigma_alpha=0.0105 e a calibração real deu 0.0108 (erro 3%).
 
 ---
 
-## L7. PySR não "perde" o termo pequeno — ele acha algo mais barato
+## L13. PySR não "perde" o termo pequeno — ele acha algo mais barato
 
 **Medido.** No dataset do #02, o PySR devolveu `sqrt((r-2.9457)/r)` (alpha=0
 exato) e ignorou o termo quadrático, enquanto um `curve_fit` de 2 parâmetros no
@@ -229,7 +229,7 @@ mas por forma **algebricamente equivalente e diferente**:
 
 ---
 
-## L8. `model_selection="best"` não otimiza BIC
+## L14. `model_selection="best"` não otimiza BIC
 
 **Medido.** Selecionou cx=6 (BIC −1489.7) e ignorou cx=7 (BIC −1517.2). O custo
 em BIC de um nó a mais nesta escala é ln(120)≈4.8 unidades de chi², mas o score
@@ -240,7 +240,7 @@ sinal de que a seleção "best" não é a melhor aproximação disponível.
 
 ---
 
-## L9. Sem controle negativo, "alpha" não significa nada
+## L15. Sem controle negativo, "alpha" não significa nada
 
 **Medido** (desenho log-espaçado, todos os controles com a mesma gramática):
 
@@ -261,7 +261,7 @@ física. Sem isso, o número não é uma medida.
 
 ---
 
-## L10. Selar com `os.urandom` funciona, mas cuidado com vazamento por log
+## L16. Selar com `os.urandom` funciona, mas cuidado com vazamento por log
 
 **Medido.** `alpha` e `semente` sorteados de `os.urandom(8)`, gravados em
 `alpha_selado_v2.json`, hash SHA-256 do `.npz` registrado. O processo de análise
@@ -273,3 +273,76 @@ nunca leu o JSON até a fase final.
 
 **Regra:** nada derivável do parâmetro secreto pode aparecer em stdout antes da
 revelação — nem quantidades "auxiliares" como horizonte, massa, ou raio.
+
+---
+
+## L17. A degenerescência não se quebra em `r`, quebra-se em `θ` (Experimento #03)
+
+**Medido.** O #02 mostrou que qualquer curvatura de 2ª ordem é lida como `α`
+(termo `u³` → 0.377, newtoniano `1−1.5/r` → 0.249). Tentar resolver com mais
+amostras ou melhor algoritmo é o caminho errado.
+
+A saída é mudar o que se mede. Em Kerr o coeficiente de segunda ordem é
+
+```
+α(θ) = r_s a² cos²θ
+```
+
+enquanto qualquer alternativa escalar tem `α` constante. A mesma medição, em
+5 ângulos, separa as duas hipóteses:
+
+| caso | ΔAIC |
+|---|---|
+| dados de Kerr | **+24207 a favor de Kerr** |
+| escalar adversarial (α calibrado para ser idêntico a 40°) | **−17212 a favor de escalar** |
+| nulo (Schwarzschild) | escalar, c≈0 |
+
+`a` recuperado 0.7815 ± 0.0016 contra verdade 0.8, em 10/10 seeds (ΔAIC mínimo
+19953).
+
+**Regra:** quando um parâmetro é degenerado com uma família inteira de
+alternativas, a solução raramente é mais dados do mesmo tipo — é um observável
+com uma **assinatura que a alternativa não consegue imitar**. Procure a
+dependência que só a hipótese correta tem (aqui: `cos²θ`) e meça-a.
+
+**Reabre se:** o observável alternativo também tiver modulação angular
+(então a assinatura não é exclusiva).
+
+---
+
+## L18. Truncamento diferente nos dois lados produz viés no parâmetro
+
+**Medido.** Ajustando dados de Kerr exato com um modelo truncado em `1/r³`,
+`a` sai **0.7811** em vez de 0.8 — viés de **−2.4%**, reprodutível em 10 seeds.
+
+O teste que fecha o diagnóstico:
+
+| dados ajustados com modelo truncado | `a` recuperado |
+|---|---|
+| Kerr **truncado** (sem o termo `−2Ma⁴/r⁵`) | **0.8008** (+0.0008) |
+| Kerr **exato** (com o termo) | 0.7818 (−0.0182) |
+
+O viés é o termo ignorado, não o algoritmo. Testar o ângulo de 80° como suspeito
+deu 0.7813 nos dois casos — não era isso.
+
+**Regra:** se você ajusta uma expansão truncada a dados gerados pela forma
+fechada, o parâmetro carrega viés de truncamento. Ou iguale o truncamento dos
+dois lados, ou inclua o termo seguinte e mostre que o valor estabiliza. Nunca
+reporte o valor truncado como se fosse o exato.
+
+---
+
+## L19. Barras de erro do `curve_fit` não são a incerteza real
+
+**Medido.** No #03, o `curve_fit` declara `σ_a ≈ 0.0016` por seed, mas a
+dispersão real entre 10 seeds é 0.0021 e o viés sistemático é 0.019 — **8× a
+barra declarada**. Reportar `a = 0.7815 ± 0.0016` sugere 12σ de desvio da verdade
+quando o número real é um viés de truncamento de −2.4%.
+
+A barra do `curve_fit` cobre só a propagação do ruído assumindo o modelo
+correto. Não cobre erro de modelo, truncamento nem viés.
+
+**Regra:** reporte sempre as duas coisas — a barra estatística **e** a dispersão
+entre sementes/realizações. Se a segunda for maior, é ela que o leitor precisa
+ver. E antes de chamar um desvio de "significativo", verifique se ele é
+viés de modelo em vez de flutuação.
