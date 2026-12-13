@@ -249,11 +249,24 @@ sinal de que a seleção "best" não é a melhor aproximação disponível.
 | alpha=0 (nulo) | −0.0000 ✅ |
 | alpha=0.06 | +0.0620 ✅ |
 | **termo u³, beta=0.40** (fora da família) | **+0.3766** ❌ |
-| **1 − 1.5/r** (newtoniano, nem é métrica) | **+0.2489** ❌ |
+| **1 − 1.5/r** (newtoniano, nem é métrica) | **+0.250000** ❌ |
 
 A leitura de alpha **não é específica**: qualquer curvatura de segunda ordem
 produz um alpha aparente de 0.25–0.38. Reportar "alpha=X" sem os controles ao
 lado é fabricar evidência.
+
+**Adendo (verificado em SymPy, apontado pelo painel IAS):** o caso newtoniano não
+é "parece 1/4", é **identidade exata**:
+
+```
+(1 − 3/(2r))² = 1 − 3/r + (9/4)/r²  =  1 − 3/r + (1/4)·(3/r)²
+```
+
+isto é, `1 − 1.5/r` é a raiz quadrada da família com α = 1/4. Reajustar a família
+a `1 − 1.5/r` devolve α = 0.250000 com diferença 0.0000. Consequência dura: o
+limite de extremalidade `α ≤ 1/4` **não filtra nada** — ele é a fronteira de
+bifurcação da própria parametrização, e a lei newtoniana de primeira ordem cai
+exatamente nela. "Usar o limite físico como filtro" foi **descartado**.
 
 **Regra do pipeline:** todo resultado simbólico passa por 3 controles (nulo,
 termo fora da gramática, lei de ordem inferior) ANTES de qualquer interpretação
