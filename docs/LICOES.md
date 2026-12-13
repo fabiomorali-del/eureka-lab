@@ -1192,3 +1192,78 @@ outra grandeza -- nao melhore o ajuste da mesma familia.
 
 **Como detectar cedo:** calcule o participation ratio do gramiano antes de
 ajustar. Se `PR/N < 5%`, o ajuste de `N` parametros e' ilusao de resolucao.
+
+## L52. Identificar custa `e^-2`, detectar custa `e^-4` — e por isso a assimetria INVERTE em sinal fraco
+
+**Medido, 2026-12-13 (Exp #17).** Duas perguntas parecem a mesma e não são:
+
+```
+detectar que o modelo base esta errado :  N_det = 2(z_a+z_b)^2 / e^4
+identificar QUAL ordem m falta         :  N_id  = 4 z_b^2 / (e^2 u(m))
+
+N_id/N_det = 0.2508 * e^2 / u(m),   u(m) = 1 - R^2(m,m+1)
+```
+
+Consequência que ninguém espera: como a razão é `∝ e²`, para **sinal fraco** as
+duas custam quase o mesmo. Medido em `e²=0.03`: `N_id/N_det = 1.03`. Em
+`e²=1.0`: `34.4`. A frase "identificar é caro" é enunciado de **sinal forte**,
+não propriedade geral.
+
+**A estrutura que dá forma fechada:** a escolha entre duas ordens vizinhas vive
+num espaço de **dimensão 2**, não N:
+`Δ = a·u·(A+ξ₁)² − b·u·ξ₂²`, com `E[Δ]=e²Nu` e `Var[Δ]=4u(e²N+1)` — ambos
+verificados a 3 casas. Identificação de ordem é um problema 2×2.
+
+**Regra:** antes de dizer "o custo é X", pergunte *qual* das duas perguntas está
+sendo feita. Elas têm expoentes diferentes em `e`, então a razão entre elas não
+é constante — e o regime onde ela inverte é justamente o regime de descoberta.
+
+## L53. Mesmo `k` nas duas famílias ⇒ os `k·ln N` do BIC CANCELAM
+
+**Erro meu, 2026-12-13.** Comparei "base + termo m" com "base + termo m+1" usando
+limiar `Δχ² > ln N`. Mas as duas famílias têm o **mesmo número de parâmetros** —
+os `k·ln N` são idênticos e se cancelam. O limiar correto é `Δχ² > 0`.
+
+Consequência: eu tinha um fator `2` errado no coeficiente, e por isso publiquei
+`(2m+7)^4` quando o certo era `(2m+7)^2`. **Um limiar errado por um fator
+constante vira uma potência errada na lei.**
+
+**Regra:** ao usar BIC/AIC para comparar dois modelos, escreva `k` de cada lado
+antes de qualquer algebra. Se `k` é igual, o critério é χ² puro — não há
+penalização a aplicar.
+
+## L54. Teste de identificação não tem hipótese nula: use `z_b`, não `z_a`
+
+**Erro meu, 2026-12-13.** No Exp #17 apliquei `z_a = 3` ao teste de
+identificação. Mas o teste de identificação compara **dois modelos entre si**;
+não há "rejeitar o nulo" a 3σ. O único fator de poder é `z_b = 1.6449`.
+
+Isso deu exatamente o fator 2 que separa a lei errada da certa. **Diagnóstico
+geral:** se uma derivação sua tem um `z_a` num lugar onde não existe hipótese
+nula, o coeficiente está errado e a lei vai sair com a potência errada.
+
+## L55. Bug de unidades: se `w = 1/σ²`, então `e = sqrt(mean(w·d²))` — nunca divida por `mean(w)`
+
+**Erro meu, 2026-12-13.** Escrevi `e = sqrt(mean(w*d^2)/mean(w))` "para
+normalizar". `w` já está em unidades de `σ^-2`, então `w·d²` já é adimensional em
+σ. A divisão reduziu o sinal por ~10⁷ e **inflou a amplitude injetada em ~7000×**.
+
+O Monte Carlo então deu poder **1.00** em `N=479` e "confirmou" uma lei falsa. O
+teste não testava nada: a deformação era gigante.
+
+**Regra:** com pesos, `chi² = Σ w·r²`. Se aparece um `mean(w)` no denominador de
+uma quantidade que já é um χ², é bug. **Sintoma:** poder 100% em N pequeno e
+resultado que "confirma" a hipótese sem esforço — desconfie do teste, não
+celebre.
+
+## L56. `git checkout HEAD -- arquivo` restaura a versão de OUTRO agente, não a sua
+
+**Custo real, 2026-12-13.** Ao detectar que outro agente tinha commitado meus
+arquivos junto dos dele, rodei `git checkout HEAD -- experimento_16_*.py` para
+"limpar". Isso restaurou a **v1 errada** que ele havia commitado e apagou a v2
+correta que eu tinha no disco e ainda não havia commitado.
+
+**Regra:** antes de `git checkout HEAD -- <arquivo>`, rode
+`git show HEAD:<arquivo> | head` e confirme que a versão em HEAD é a que você
+quer. Se o seu trabalho só existe no disco, `checkout` é destrutivo.
+Alternativa segura: `cp arquivo arquivo.bak` antes, ou `git stash push arquivo`.

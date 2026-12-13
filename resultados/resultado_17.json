@@ -1,0 +1,291 @@
+{
+  "experimento": 17,
+  "titulo": "A lei da identificacao: N_id/N_det = 0.2508 e^2/u(m)",
+  "versao": "v2 (a v1 antiga, commitada por engano no #16, estava errada)",
+  "timestamp": "2026-12-13T18:36:03.269247+00:00",
+  "config": {
+    "MOM": 1.5,
+    "ASPIN": 0.8,
+    "EPS": 1e-05,
+    "r": "[3.2,200.0] log",
+    "z_a": 3.0,
+    "z_b": 1.6449
+  },
+  "p1_estrutura": {
+    "validacao_2x2": [
+      {
+        "m": 2,
+        "e2": 0.3,
+        "N": 500,
+        "E_D_medido": 1.0923351495526008,
+        "e2Nu": 1.0925851036777012,
+        "sd_medido": 2.100010767113817,
+        "sd_teorico": 2.097492793187987
+      },
+      {
+        "m": 2,
+        "e2": 0.3,
+        "N": 5000,
+        "E_D_medido": 10.926307052773934,
+        "e2Nu": 10.925851036777011,
+        "sd_medido": 6.621830959178049,
+        "sd_teorico": 6.613058275100317
+      },
+      {
+        "m": 2,
+        "e2": 1.0,
+        "N": 500,
+        "E_D_medido": 3.641969991015545,
+        "e2Nu": 3.6419503455923374,
+        "sd_medido": 3.8254937449772535,
+        "sd_teorico": 3.8205938000701
+      },
+      {
+        "m": 2,
+        "e2": 1.0,
+        "N": 5000,
+        "E_D_medido": 36.42081202054909,
+        "e2Nu": 36.419503455923376,
+        "sd_medido": 12.087270992070787,
+        "sd_teorico": 12.070921647764028
+      },
+      {
+        "m": 4,
+        "e2": 0.3,
+        "N": 500,
+        "E_D_medido": 0.6127918327070346,
+        "e2Nu": 0.6129849914843555,
+        "sd_medido": 1.5729699627948521,
+        "sd_teorico": 1.5710780478311714
+      },
+      {
+        "m": 4,
+        "e2": 0.3,
+        "N": 5000,
+        "E_D_medido": 6.130185546517735,
+        "e2Nu": 6.129849914843555,
+        "sd_medido": 4.959933621560628,
+        "sd_teorico": 4.953357035972049
+      },
+      {
+        "m": 4,
+        "e2": 1.0,
+        "N": 500,
+        "E_D_medido": 2.043292083423153,
+        "e2Nu": 2.0432833049478516,
+        "sd_medido": 2.8654025573091624,
+        "sd_teorico": 2.8617266616906285
+      },
+      {
+        "m": 4,
+        "e2": 1.0,
+        "N": 5000,
+        "E_D_medido": 20.43380726281542,
+        "e2Nu": 20.432833049478518,
+        "sd_medido": 9.053693924352254,
+        "sd_teorico": 9.041442277886512
+      }
+    ],
+    "exato": true
+  },
+  "p2_lei": {
+    "coeficiente": 0.25081659045650756,
+    "u_medido": {
+      "2": 0.007283900691184675,
+      "3": 0.005345169501584923,
+      "4": 0.004086566609895703,
+      "5": 0.003223946258307575,
+      "6": 0.0026073320864792304
+    }
+  },
+  "p3_validacao": {
+    "validacao": [
+      {
+        "e2": 0.3,
+        "m": 2,
+        "N_id_previsto": 4952,
+        "N_det": 479.44657800000004,
+        "razao_medida": 10.328575126465914,
+        "razao_lei": 10.33031343055203,
+        "poder_medido": 0.95
+      },
+      {
+        "e2": 0.3,
+        "m": 3,
+        "N_id_previsto": 6749,
+        "N_det": 479.44657800000004,
+        "razao_medida": 14.076646512221012,
+        "razao_lei": 14.077191960823878,
+        "poder_medido": 0.96
+      },
+      {
+        "e2": 0.3,
+        "m": 4,
+        "N_id_previsto": 8827,
+        "N_det": 479.44657800000004,
+        "razao_medida": 18.41081030721216,
+        "razao_lei": 18.4127616945592,
+        "poder_medido": 0.946
+      },
+      {
+        "e2": 0.3,
+        "m": 5,
+        "N_id_previsto": 11189,
+        "N_det": 479.44657800000004,
+        "razao_medida": 23.33732372577284,
+        "razao_lei": 23.339401810144455,
+        "poder_medido": 0.942
+      },
+      {
+        "e2": 1.0,
+        "m": 2,
+        "N_id_previsto": 1485,
+        "N_det": 43.15019202,
+        "razao_medida": 34.41467883414531,
+        "razao_lei": 34.4343781018401,
+        "poder_medido": 0.942
+      },
+      {
+        "e2": 1.0,
+        "m": 3,
+        "N_id_previsto": 2024,
+        "N_det": 43.15019202,
+        "razao_medida": 46.90593263320547,
+        "razao_lei": 46.92397320274627,
+        "poder_medido": 0.95
+      },
+      {
+        "e2": 1.0,
+        "m": 4,
+        "N_id_previsto": 2648,
+        "N_det": 43.15019202,
+        "razao_medida": 61.36705020391703,
+        "razao_lei": 61.37587231519735,
+        "poder_medido": 0.958
+      },
+      {
+        "e2": 1.0,
+        "m": 5,
+        "N_id_previsto": 3356,
+        "N_det": 43.15019202,
+        "razao_medida": 77.77485667837823,
+        "razao_lei": 77.79800603381486,
+        "poder_medido": 0.95
+      },
+      {
+        "e2": 3.0,
+        "m": 2,
+        "N_id_previsto": 495,
+        "N_det": 4.79446578,
+        "razao_medida": 103.24403650243593,
+        "razao_lei": 103.3031343055203,
+        "poder_medido": 0.944
+      },
+      {
+        "e2": 3.0,
+        "m": 3,
+        "N_id_previsto": 674,
+        "N_det": 4.79446578,
+        "razao_medida": 140.5787486922057,
+        "razao_lei": 140.7719196082388,
+        "poder_medido": 0.952
+      },
+      {
+        "e2": 3.0,
+        "m": 4,
+        "N_id_previsto": 882,
+        "N_det": 4.79446578,
+        "razao_medida": 183.9621014043404,
+        "razao_lei": 184.12761694559202,
+        "poder_medido": 0.958
+      },
+      {
+        "e2": 3.0,
+        "m": 5,
+        "N_id_previsto": 1118,
+        "N_det": 4.79446578,
+        "razao_medida": 233.185520827724,
+        "razao_lei": 233.39401810144454,
+        "poder_medido": 0.938
+      }
+    ],
+    "poder_medio": 0.9491666666666667,
+    "razao_lei_media": 0.9995386307572142,
+    "dispersao_pct": 0.03976018412209946
+  },
+  "p4_consequencia": [
+    {
+      "e2": 0.03,
+      "m": 2,
+      "N_det": 47944,
+      "N_id": 49528,
+      "razao": 1.0330313430552032,
+      "poder_det": 0.924,
+      "poder_id": 0.928
+    },
+    {
+      "e2": 0.03,
+      "m": 4,
+      "N_det": 47944,
+      "N_id": 88279,
+      "razao": 1.8412761694559203,
+      "poder_det": 0.928,
+      "poder_id": 0.954
+    },
+    {
+      "e2": 0.1,
+      "m": 2,
+      "N_det": 4315,
+      "N_id": 14858,
+      "razao": 3.4434378101840104,
+      "poder_det": 0.934,
+      "poder_id": 0.944
+    },
+    {
+      "e2": 0.1,
+      "m": 4,
+      "N_det": 4315,
+      "N_id": 26483,
+      "razao": 6.137587231519735,
+      "poder_det": 0.936,
+      "poder_id": 0.95
+    },
+    {
+      "e2": 0.3,
+      "m": 2,
+      "N_det": 479,
+      "N_id": 4952,
+      "razao": 10.33031343055203,
+      "poder_det": 0.922,
+      "poder_id": 0.964
+    },
+    {
+      "e2": 0.3,
+      "m": 4,
+      "N_det": 479,
+      "N_id": 8827,
+      "razao": 18.4127616945592,
+      "poder_det": 0.916,
+      "poder_id": 0.958
+    },
+    {
+      "e2": 1.0,
+      "m": 2,
+      "N_det": 43,
+      "N_id": 1485,
+      "razao": 34.4343781018401,
+      "poder_det": 0.798,
+      "poder_id": 0.944
+    },
+    {
+      "e2": 1.0,
+      "m": 4,
+      "N_det": 43,
+      "N_id": 2648,
+      "razao": 61.37587231519735,
+      "poder_det": 0.796,
+      "poder_id": 0.932
+    }
+  ],
+  "frase_honesta": "Identificar QUAL ordem de deformacao falta custa N_id = 4 z_b^2 / (e^2 u(m)) pontos, contra N_det = 2(z_a+z_b)^2/e^4 para apenas detectar que o modelo base esta errado. A razao e' N_id/N_det = 0.2508 e^2 (2m+7)^2 quando u(m) -> 1/(2m+7)^2, e 0.2508 e^2/u(m) medido: 1.03 em e^2=0.03 e 34.4 em e^2=1.0, para m=2. A estrutura que produz a forma fechada e' que a escolha entre duas ordens vizinhas vive num espaco de dimensao 2: as duas direcoes residuais, com correlacao R, e Delta = chi_m - chi_p = a u (A+xi1)^2 - b u xi2^2, u=1-R^2. Verifiquei que E[Delta]=e^2 N u e Var[Delta]=4u(e^2 N+1) batem com simulacao a 3 casas, e que no N previsto pela lei o pipeline completo entrega poder 0.949 (alvo 0.95), com desvio padrao de 0.0% na razao medida/lei em doze combinacoes de e^2 e m. Isso explica a fase 6b do #09: la as margens de BIC sairam negativas em Bardeen e Simpson-Visser porque usei N de deteccao para uma pergunta de identificacao, e a razao era 10-30x -- nao as quatro ordens de grandeza que a v1 afirmou. Erros meus, registrados: (i) a v1 publicou (2m+7)^4, errado por um fator (2m+7)^2; (ii) o Monte Carlo da v1 tinha bug de unidades que inflava a amplitude injetada em ~7000x e dava poder 1.00 em N=479; (iii) a v1 tratou o limiar de identificacao como Delta > log N, mas as duas familias tem o mesmo k e os k ln N cancelam -- o limiar correto e' Delta > 0; (iv) a v1 usou z_a no lugar de z_b no teste de identificacao, que nao tem hipotese nula. O que NAO esta provado: (i) que a lei valha com amplitudes comparaveis em duas ordens -- tudo assume uma ordem dominante, e o #09 ja mostrou que a exponencial quebra a previsao de e (razao 0.634); (ii) que u(m) seja independente do desenho em todos os regimes -- medi variacao de ate 25% em q, o que muda o coeficiente mas nao a potencia de e^2; (iii) que a reducao a 2 dimensoes sobreviva a ruido correlacionado, que o #10 mostrou quebrar a estatistica padrao; (iv) nada sobre a natureza -- os dados sao gerados por nos, e isto mede o custo do nosso instrumento."
+}

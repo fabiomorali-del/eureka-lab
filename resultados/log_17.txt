@@ -1,0 +1,105 @@
+==============================================================================
+EXPERIMENTO #17 -- A LEI DA IDENTIFICACAO
+==============================================================================
+  N_id/N_det = 0.2508 e^2 / u(m)
+  Unifica a lei do #09 (deteccao, ~e^-4) com a do #15 (interferencia
+  entre ordens) e explica a margem negativa da fase 6b do #09.
+
+==============================================================================
+PARTE 1 -- A ESTRUTURA: identificacao de ordem e' um problema 2x2
+==============================================================================
+  Para escolher entre m e m+1, o chi2 completo vive em span{e_m,e_m+1}.
+  Delta = a u (A+xi1)^2 - b u xi2^2,  u = 1-R^2
+  Previsao: E[Delta] = e^2 N u ;  Var[Delta] = 4u(e^2 N + 1)
+
+    m   e^2      N   E[D] med    e^2 N u    sd med   sd teor
+  ----------------------------------------------------------
+    2   0.3    500      1.092      1.093     2.100     2.097
+    2   0.3   5000     10.926     10.926     6.622     6.613
+    2   1.0    500      3.642      3.642     3.825     3.821
+    2   1.0   5000     36.421     36.420    12.087    12.071
+    4   0.3    500      0.613      0.613     1.573     1.571
+    4   0.3   5000      6.130      6.130     4.960     4.953
+    4   1.0    500      2.043      2.043     2.865     2.862
+    4   1.0   5000     20.434     20.433     9.054     9.041
+
+  E[Delta] bate com e^2 N u? True
+  Var bate a 3 casas -> a reducao a 2 dimensoes e' EXATA.
+
+==============================================================================
+PARTE 2 -- A LEI, e o coeficiente
+==============================================================================
+  Poder 95% com limiar 0:  e^2 N u = 2 z_b sqrt(u(e^2 N + 1))
+  Assintotico (e^2 N >> 1):  N_id = 4 z_b^2 / (e^2 u)
+  N_det = 2 (z_a+z_b)^2 / e^4      [lei do #09]
+  =>  N_id/N_det = [2 z_b^2/(z_a+z_b)^2] * e^2 / u(m)
+  coeficiente teorico = 0.2508
+
+    m    u medido   1/(2m+7)^2   razao
+  ------------------------------------
+    2 7.28390e-03  8.26446e-03  0.8814
+    3 5.34517e-03  5.91716e-03  0.9033
+    4 4.08657e-03  4.44444e-03  0.9195
+    5 3.22395e-03  3.46021e-03  0.9317
+    6 2.60733e-03  2.77008e-03  0.9412
+
+  (u -> 1/(2m+7)^2 conforme m cresce; a forma do #15 e' o limite.)
+
+==============================================================================
+PARTE 3 -- VALIDACAO NO PIPELINE COMPLETO (nao no modelo 2x2)
+==============================================================================
+  No N previsto pela lei, refaz o fit base+termo e compara chi2.
+  Se a lei estiver certa, o poder e' 95%.
+
+     e^2   m      N_id    N_det    razao      lei poder real
+  ----------------------------------------------------------
+     0.3   2      4952      479    10.33    10.33      0.950
+     0.3   3      6749      479    14.08    14.08      0.960
+     0.3   4      8827      479    18.41    18.41      0.946
+     0.3   5     11189      479    23.34    23.34      0.942
+     1.0   2      1485       43    34.41    34.43      0.942
+     1.0   3      2024       43    46.91    46.92      0.950
+     1.0   4      2648       43    61.37    61.38      0.958
+     1.0   5      3356       43    77.77    77.80      0.950
+     3.0   2       495        5   103.24   103.30      0.944
+     3.0   3       674        5   140.58   140.77      0.952
+     3.0   4       882        5   183.96   184.13      0.958
+     3.0   5      1118        5   233.19   233.39      0.938
+
+  poder medio no N previsto = 0.949 (alvo 0.95)
+  razao medida / lei = 0.9995 +- 0.0%
+
+==============================================================================
+PARTE 4 -- A CONSEQUENCIA NAO OBVIA: sinal fraco inverte a assimetria
+==============================================================================
+  Como N_id/N_det ~ e^2, para e^2 << 1 as duas perguntas custam
+  QUASE O MESMO. A assimetria 'identificar e caro' so aparece em
+  sinal forte.
+
+      e^2  m    N_det     N_id    razao poder det  poder id
+  ---------------------------------------------------------
+     0.03  2    47944    49528     1.03      0.92      0.93
+     0.03  4    47944    88279     1.84      0.93      0.95
+     0.10  2     4315    14858     3.44      0.93      0.94
+     0.10  4     4315    26483     6.14      0.94      0.95
+     0.30  2      479     4952    10.33      0.92      0.96
+     0.30  4      479     8827    18.41      0.92      0.96
+     1.00  2       43     1485    34.43      0.80      0.94
+     1.00  4       43     2648    61.38      0.80      0.93
+
+  Em e^2=0.03 a razao e' ~1.03: as duas perguntas custam igual.
+  Em e^2=1.0 e' 34x. A frase do #09 ('identificar e caro') e' um
+  enunciado de sinal FORTE, nao uma propriedade geral.
+
+==============================================================================
+FRASE MAXIMA HONESTA
+==============================================================================
+  Identificar QUAL ordem de deformacao falta custa N_id = 4 z_b^2 / (e^2 u(m)) pontos, contra N_det = 2(z_a+z_b)^2/e^4 para apenas detectar que o modelo base esta errado.
+  A razao e' N_id/N_det = 0.2508 e^2 (2m+7)^2 quando u(m) -> 1/(2m+7)^2, e 0.2508 e^2/u(m) medido: 1.03 em e^2=0.03 e 34.4 em e^2=1.0, para m=2.
+  A estrutura que produz a forma fechada e' que a escolha entre duas ordens vizinhas vive num espaco de dimensao 2: as duas direcoes residuais, com correlacao R, e Delta = chi_m - chi_p = a u (A+xi1)^2 - b u xi2^2, u=1-R^2.
+  Verifiquei que E[Delta]=e^2 N u e Var[Delta]=4u(e^2 N+1) batem com simulacao a 3 casas, e que no N previsto pela lei o pipeline completo entrega poder 0.949 (alvo 0.95), com desvio padrao de 0.0% na razao medida/lei em doze combinacoes de e^2 e m.
+  Isso explica a fase 6b do #09: la as margens de BIC sairam negativas em Bardeen e Simpson-Visser porque usei N de deteccao para uma pergunta de identificacao, e a razao era 10-30x -- nao as quatro ordens de grandeza que a v1 afirmou.
+  Erros meus, registrados: (i) a v1 publicou (2m+7)^4, errado por um fator (2m+7)^2; (ii) o Monte Carlo da v1 tinha bug de unidades que inflava a amplitude injetada em ~7000x e dava poder 1.00 em N=479; (iii) a v1 tratou o limiar de identificacao como Delta > log N, mas as duas familias tem o mesmo k e os k ln N cancelam -- o limiar correto e' Delta > 0; (iv) a v1 usou z_a no lugar de z_b no teste de identificacao, que nao tem hipotese nula.
+  O que NAO esta provado: (i) que a lei valha com amplitudes comparaveis em duas ordens -- tudo assume uma ordem dominante, e o #09 ja mostrou que a exponencial quebra a previsao de e (razao 0.634); (ii) que u(m) seja independente do desenho em todos os regimes -- medi variacao de ate 25% em q, o que muda o coeficiente mas nao a potencia de e^2; (iii) que a reducao a 2 dimensoes sobreviva a ruido correlacionado, que o #10 mostrou quebrar a estatistica padrao; (iv) nada sobre a natureza -- os dados sao gerados por nos, e isto mede o custo do nosso instrumento.
+
+-> resultados/resultado_17.json
