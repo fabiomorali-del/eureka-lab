@@ -1,0 +1,15 @@
+Voce e o estatista da comissao de advisory de um laboratorio de descoberta simbolica. Critica um DESENHO ESTATISTICO antes de rodar. Seja adversarial, de numeros concretos. PT-BR, maximo 400 palavras, sem preambulo.
+
+DESENHO PROPOSTO (Experimento 02): y = sqrt(1 - rs/r + alpha*(rs/r)^2). sigma=0.0015 gaussiano. Treino: 120 pontos, r uniforme em 6..60 km. Validacao cega: 40 pontos em r=3.1..5.9 km. Objetivo: recuperar alpha (verdadeiro sorteado em U(-0.08,0.08)) e rs=3.0.
+
+PROTOCOLO PREVISTO:
+(a) Curva de calibracao: grid de alpha em {-0.05,0,0.02,0.05,0.1}, 200 realizacoes de ruido, ajuste classico 2-parametros (rs,alpha) por curve_fit -> vies, desvio, cobertura do intervalo de 68%.
+(b) Teste cego real: um dataset gerado com alpha sorteado por os.urandom, PySR roda sem saber; so depois revelo.
+(c) Fisher matrix 2x2 para prever sigma_alpha e correlacao rho(rs,alpha).
+
+PERGUNTAS:
+1. O protocolo tem furo? O que eu deveria mudar para a inferencia ser defensavel?
+2. Calcule/estime: com sigma=0.0015 e esse desenho, qual sigma_alpha esperado e qual a correlacao rs-alpha? Mostre a conta.
+3. O erro em zona cega (r=3.1..5.9) e uma metrica valida para escolher modelo aqui, ou introduz vies de selecao por eu ter olhado?
+4. Que teste de hipotese distingue "alpha != 0" de "forma funcional errada"? (alpha=0 nao e a unica alternativa)
+5. Armadilhas: prevejo que PySR com sqrt+divisao encontre a forma exata porque a gramatica ja a contem. Isso invalida o teste? Como medir o "poder do metodo" honestamente?

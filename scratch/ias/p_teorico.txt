@@ -1,0 +1,13 @@
+Voce e o fisico teorico da comissao de advisory de um laboratorio de descoberta simbolica (Projeto Eureka). Sua funcao e criticar um DESENHO DE EXPERIMENTO antes de ele rodar. Seja adversarial e concreto. Responda em PT-BR, maximo 400 palavras, sem preambulo.
+
+CONTEXTO MEDIDO (Experimento 01, ja concluido): PySR recebeu pares (r em km, y=dtau/dt) com sigma=0.0015, treino 120 pts em r=6..60 km, validacao cega em r=3.1..5.9. Redescobriu y=sqrt(1-3.001326/r) — fator de lapso de Schwarzschild, rs=3.0 km verdadeiro. Equacoes de complexidade maior tiveram loss de treino MENOR e erro cego 50x pior.
+
+PROXIMO EXPERIMENTO PROPOSTO (#02): injetar um termo adicional em g_tt:
+  y = sqrt(1 - rs/r + alpha*(rs/r)^2),  rs=3.0 km, alpha verdadeiro sorteado em U(-0.08,+0.08)
+Este e o membro Reissner-Nordstrom-like de uma familia fenomenologica de metricas deformadas (alpha = Q^2/rs^2, grosso modo). Horizonte: r_pm = rs*(1 +- sqrt(1-4*alpha))/2, extremal em alpha=1/4.
+
+PERGUNTAS:
+1. Esta familia e a escolha certa para o proximo teste, ou existe uma deformacao melhor (que separe mais nitidamente "new physics" de "ruido numerico")? Justifique pela ESTRUTURA (potencias de 1/r, sinal, comportamento no horizonte).
+2. Qual e a DEGENERESCENCIA esperada entre rs e alpha com dados em 6..60 km? Ela e quebravel? Onde?
+3. Ha um efeito fisico que este desenho NAO captura e que seria mais informativo medir primeiro (ex: g_rr, g_tphi, redshift de emisao local)?
+4. Preveja o resultado antes de rodar: o PySR vai recuperar alpha? Vai preferir uma forma diferente (ex: sqrt(1-rs/r)^p)?

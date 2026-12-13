@@ -1,0 +1,75 @@
+{
+  "cegueira_sinal": {
+    "max_diferenca_absoluta": 0.0,
+    "identicas": true,
+    "interpretacao": "Os dois sentidos de rotacao produzem telemetria identica. Nenhum metodo pode recuperar o sinal de a a partir de dtau/dt."
+  },
+  "truncamento": {
+    "erro_expansao_treino": 3.2652282074265476e-06,
+    "erro_expansao_zona_cega": 0.001222452332775241,
+    "razao_vs_ruido": 0.8149682218501606
+  },
+  "descoberta": {
+    "equacao": "sqrt((r - 2.9772322)/r)",
+    "erro_treino": 0.0010233450162826258,
+    "erro_zona_cega": 0.02276727878745379,
+    "r_s_recuperado": 2.977464133752207,
+    "alpha_recuperado": 0.03920006891873361,
+    "a_modulo_recuperado": 0.11474140036118685
+  },
+  "fronteira": [
+    {
+      "complexidade": 1,
+      "loss": 0.0028976155,
+      "erro_zona_cega": 0.36455810132708893,
+      "equacao": "0.9318103"
+    },
+    {
+      "complexidade": 5,
+      "loss": 5.4891007e-06,
+      "erro_zona_cega": 0.049416908598657446,
+      "equacao": "(-1.683479 / r) + 1.0042995"
+    },
+    {
+      "complexidade": 6,
+      "loss": 1.6534061e-06,
+      "erro_zona_cega": 0.02276727878745379,
+      "equacao": "sqrt((r + -2.9772322) / r)"
+    },
+    {
+      "complexidade": 7,
+      "loss": 1.3845176e-06,
+      "erro_zona_cega": 0.009069512676044594,
+      "equacao": "(r + -2.2693672) / (r + -0.7707263)"
+    },
+    {
+      "complexidade": 8,
+      "loss": 1.378928e-06,
+      "erro_zona_cega": 0.010019624234821688,
+      "equacao": "sqrt((r + -2.8917024) / (r + 0.12342491))"
+    },
+    {
+      "complexidade": 9,
+      "loss": 1.3474394e-06,
+      "erro_zona_cega": 0.007612699831024569,
+      "equacao": "((r * 0.9996183) + -2.290175) / (r + -0.80213314)"
+    },
+    {
+      "complexidade": 14,
+      "loss": 1.3231955e-06,
+      "erro_zona_cega": 0.009296178657541176,
+      "equacao": "sqrt(((r + r) + -4.119807) / (r + (1.1472863 / r))) + -0.4152087"
+    },
+    {
+      "complexidade": 16,
+      "loss": 1.3196511e-06,
+      "erro_zona_cega": 0.011998650401093592,
+      "equacao": "sqrt(((r + r) + -4.070294) / ((1.614932 / (r + 1.2174783)) + r)) + -0.41546783"
+    }
+  ],
+  "controle": {
+    "n_candidatas": 8,
+    "n_com_erro_cego_abaixo_de_0.01": 3,
+    "gramatica_minima_que_funciona_cx": 7
+  }
+}

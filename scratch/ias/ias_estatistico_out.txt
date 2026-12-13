@@ -1,0 +1,13 @@
+[0m
+> build · deepseek/deepseek-v4-pro-0813
+**1. Furos.** (a) A zona de treino (6–60 km) é exatamente onde α menos aparece: ∂y/∂α = u²/(2y), com u=3/r, vale ~0.18 em r=6 e ~0.001 em r=60. Toda a informação sobre α vem dos ~5 pontos perto de r=6 — frágil. (b) Calibração assimétrica/grossa ({-0.05,0,0.02,0.05,0.1} — sem ±0.08) e 200 runs: erro Monte Carlo da cobertura é ±3.3 p.p., não resolve nada. (c) Blind com N=1 é anedótico; use ≥100 realizações cegas. (d) **Defeito fatal para α<0:** y=√(1−u+αu²) tem argumento negativo quando u>u*=(1−√(1−4α))/(2α). Para α=−0.08, u*=0.931 → r*=3.22 km. A validação em 3.1–5.9 amostra o regime NaN/imag. Filtre por domínio ou restringa r>3.2.
+
+**2. Conta.** ∂y/∂α=u²/(2y), ∂y/∂rs=(−1+2αu)/(2yr). Integrando de u=0.05 a 0.5, com 120 pts/54 km e σ=0.0015:
+I_αα≈5.0×10⁴, I_ss≈5.3×10⁴, I_sα≈4.7×10⁴.
+Var(α)=I_ss/(I_ssI_αα−I_sα²)=5.3×10⁴/4.2×10⁸=1.25×10⁻⁴ ⇒ **σ_α≈0.011**, σ_rs≈0.011, **ρ=−I_sα/√(I_ssI_αα)=−0.92**. Consequência: só distingues α≠0 quando |α|≳0.022; U(−0.08,0.08) gera ~31% de casos abaixo disso (cegos a α).
+
+**3.** Dupla falha. É viés de seleção clássico: se olhas o cego e escolhes modelo, ele vira validação; mantém um terceiro conjunto intocado ou agrega por seeds. E a métrica é dominada pela região **singular** perto de rs (∂y/∂rs diverge); errar pouco em 3.1–5.9 não implica forma correta em 20–40 km.
+
+**4.** α=0 é hipótese aninhada na *mesma* família; um LR/F-test só testa isso. Para "forma errada": goodness-of-fit nos resíduos (χ²/dof≈1, Anderson-Darling/runs — estrutura sistemática acusa forma errada) ou inclui termo estranho βu³ e testa β=0. Termo ausente confunde-se com α≠0.
+
+**5.** Sim: y=√(c₀+c₁/r+c₂/r²) está literalmente na gramática (sqrt, /, potência). Mediste "achou a agulha na caixa", não descoberta. Poder honesto: (i) score com penalidade de complexidade (BIC/MDL); (ii) taxa de recuperação da estrutura exata vs. formas substitutas (√(a+b/r+c/r²)) numa grade α×rs sobre muitas seeds; (iii) gerar dados fora da gramática (termo βu³) e ver se o método se agarra à forma errada com confiança falsa.

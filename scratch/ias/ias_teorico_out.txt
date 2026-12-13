@@ -1,0 +1,29 @@
+[0m
+> build · anthropic/claude-sonnet-5.5
+**Bug de desenho antes de tudo:** em α<−0,0345 o horizonte r₊ passa de 3,1 km, e r₊=3,22 km em α=−0,08. Cerca de 28% dos sorteios deixam parte da validação cega dentro do horizonte, e o radicando fica negativo. Além disso, α<0 não é Reissner-Nordström (Q²<0). É a "carga de maré" de braneworld, então o rótulo da família está errado para metade do prior.
+
+**1. A família é a certa?**
+- Ela é limpa, mas fraca como discriminador. Em x=rs/r, y≈1−x/2+(α/2−1/8)x². O termo de α está na mesma potência que a correção pós-newtoniana de Schwarzschild (x²), sem ordem nova.
+- Com |α|~0,04, o sinal em r=6 é ≈0,007, ou seja, ~5σ. Em r>12 ele fica abaixo de 1σ.
+- Prefiro prior em ±0,3, que cobre o extremal (α=¼) e o caso sem horizonte (α>¼, radicando sempre positivo). Esse caso é um teste estrutural nítido.
+- Inclua ~20% de controles nulos (α=0) para calibrar o falso positivo.
+- Como segunda família, use um termo x³ ou x⁴ (tipo Hayward/Bardeen). Ele não tem degenerescência com rs a O(x²).
+
+**2. Degenerescência rs–α**
+- Em 6..60 km, a correlação de 1/r com 1/r² é ρ≈0,9 (estimativa de bolso). Isso dá σ_α≈0,01 marginalizado, contra ~0,004 com rs fixo.
+- Há uma degenerescência pior. Qualquer forma de 2 parâmetros, como (1−rs′/r)^(p/2), casa com a família até O(x²) se p=1/(1−2α) e rs′=rs/p.
+- Ela só se quebra em O(x³), isto é, perto do horizonte. Lá y~(r−r₊)^½ força p=1. Por isso a validação deve ser em unidades de r₊ (r/r₊=1,02..2), não em km fixos.
+
+**3. O que o desenho não captura**
+- g_rr=1/g_tt em RN, então não há informação nova. Uma família com g_tt·g_rr≠−1 (parâmetro γ pós-newtoniano, atraso de Shapiro, deflexão) testa algo independente.
+- Raio da esfera de fótons e ISCO são mais informativos que o lapso estático. Essas escalas dependem de f′.
+- A pergunta "o que y mede" está em aberto. Para observador em órbita circular, dτ/dt=√(1−3x/2+2αx²), e o coeficiente de rs muda. Observador estático dentro da ergosfera não existe, e o spin entra de forma diferente.
+
+**4. Previsão**
+- Para |α|≲0,03, o PySR escolhe o Schwarzschild de menor complexidade, e a penalização de complexidade rejeita o termo quadrático. O rs ajustado fica enviesado: rs′≈3−1,1α, ou seja ~1,5% para α=0,04. Isso é muito pior que os 0,04% do Exp. 01.
+- Esse viés será detectável só na validação cega. Em r=3,1 o erro seria ~30σ.
+- O forma (1−a/r)^p pode ganhar por ser mais barata que o polinômio. Ela falha perto do horizonte, que é onde a validação a pega.
+- Pelo Δχ²≈(α/σ_α)², α=0,04 dá ~16 (marginal) e α=0,02 dá ~4 (indetectável).
+- Prevejo recuperação de α em |α|>0,05 em minoria das seeds, e viés sistemático em rs nas demais.
+
+**Recomendação:** registre a previsão antes de rodar. Corrija a validação para r₊-relativa. Inclua nulos e α>¼.

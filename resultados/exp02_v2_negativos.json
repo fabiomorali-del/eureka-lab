@@ -1,0 +1,87 @@
+[
+  {
+    "controle": "nulo_alpha0",
+    "equacao": "sqrt((r - 3.0071201)/r)",
+    "alpha_lido": -5.480642105434588e-08,
+    "erro_cego_vs_verdade": 0.0016513093592375953,
+    "leitura": {
+      "familia": {
+        "rs": 3.0071200495587793,
+        "alpha": -5.480642105434588e-08,
+        "sigma_alpha": 0.004087053922648412
+      },
+      "alternativa": {
+        "rs_linha": 3.0071200999999976,
+        "p": 0.5000000000000004
+      }
+    }
+  },
+  {
+    "controle": "super_extremal_a0.30",
+    "equacao": "-1*(-0.9990399) - 1.4640793/r",
+    "alpha_lido": 0.2811591834077481,
+    "erro_cego_vs_verdade": 0.011456320649307248,
+    "leitura": {
+      "familia": {
+        "rs": 2.98896602236716,
+        "alpha": 0.2811591834077481,
+        "sigma_alpha": 0.009049729688735117
+      },
+      "alternativa": {
+        "rs_linha": 1.2499095585218767,
+        "p": 1.197453149905445
+      }
+    }
+  },
+  {
+    "controle": "termo_u3_beta0.40",
+    "equacao": "1.0011711 - 1.5777842/r",
+    "alpha_lido": 0.21505948352440496,
+    "erro_cego_vs_verdade": 0.032948811691851695,
+    "leitura": {
+      "familia": {
+        "rs": 3.0818538170283136,
+        "alpha": 0.21505948352440496,
+        "sigma_alpha": 0.008754895126348488
+      },
+      "alternativa": {
+        "rs_linha": 1.8048339413892802,
+        "p": 0.8527429407313887
+      }
+    }
+  },
+  {
+    "controle": "termo_u3_beta-0.10",
+    "equacao": "sqrt(1.0017782 - 3.0653365/r)",
+    "alpha_lido": -0.037012735401432864,
+    "erro_cego_vs_verdade": 0.03256926836282949,
+    "leitura": {
+      "familia": {
+        "rs": 3.0069628402887094,
+        "alpha": -0.037012735401432864,
+        "sigma_alpha": 0.010643410326029402
+      },
+      "alternativa": {
+        "rs_linha": 3.1750147321121522,
+        "p": 0.4742599836275095
+      }
+    }
+  },
+  {
+    "controle": "newton_1a_ordem",
+    "equacao": "1.0000483 - 1.5050852/r",
+    "alpha_lido": 0.2484625169955504,
+    "erro_cego_vs_verdade": 0.0011058531091261842,
+    "leitura": {
+      "familia": {
+        "rs": 3.0071176221422333,
+        "alpha": 0.2484625169955504,
+        "sigma_alpha": 0.00909533713050427
+      },
+      "alternativa": {
+        "rs_linha": 1.5152652884656879,
+        "p": 0.992212525055746
+      }
+    }
+  }
+]

@@ -1,0 +1,27 @@
+Voce e o estatista da comissao de advisory. Diagnostique um RESULTADO ja obtido. PT-BR, maximo 350 palavras, sem preambulo. Seja concreto e adversarial.
+
+RESULTADO MEDIDO (Experimento 02, Projeto Eureka). Familia geradora: y = sqrt(1 - rs/r + alpha*(rs/r)^2), rs=3.0, sigma=0.0015, treino 120 pts em r=6..60 km. alpha verdadeiro SORTEADO e SELADO antes = +0.061858.
+
+CONTROLE CLASSICO (scipy curve_fit, 2 parametros, no MESMO dataset):
+  rs = 3.00491 +- 0.01069, alpha = +0.06343 +- 0.01011  (0.16 sigma do verdadeiro)
+  chi2(alpha=0, rs livre) = 170.4 ; chi2(2 params) = 134.1 ; delta chi2 = 36.4 -> 6.1 sigma
+  Fit com alpha=0 forcado da rs = 2.94574 (vies de -1.8%)
+
+RESULTADO PySR (mesmos dados, gramatica: +,-,*,/,sqrt,square, maxsize=17, 60 iteracoes):
+  equacao selecionada: sqrt((r - 2.9457457)/r)
+  -> leu alpha = +2.4e-08 (+- 0.0027), ou seja ZERO
+  A fronteira de Pareto tinha cx=7: (-1.4587/(r-0.8225)) + 0.99893 (BIC melhor, -1517 vs -1490)
+  A cx=6 selecionada tem erro cego = NaN (radicando negativo na zona cega r+*[1.04,1.97] com r+=2.8013)
+
+CONTROLES NEGATIVOS (dados que NAO sao desta familia):
+  nulo (alpha=0):       leu alpha=-0.0000  (correto)
+  super-extremal a=0.30: leu alpha=+0.2812  (aproximado, forma errada)
+  termo u^3 beta=0.40:   leu alpha=+0.2151  (FALSO POSITIVO - u^3 nao esta na familia)
+  termo u^3 beta=-0.10:  leu alpha=-0.0370  (FALSO POSITIVO)
+  newton 1a ordem:       leu alpha=+0.2485  (FALSO POSITIVO grosseiro)
+
+PERGUNTAS:
+1. O PySR falhou em recuperar alpha que o curve_fit recupera a 6.1 sigma. Isso e falha do metodo ou do MEU desenho de leitura? Note: eu leio alpha REAJUSTANDO a familia na equacao que o PySR devolveu. A equacao devolvida e sqrt((r-2.9457)/r), que e alpha=0 exato. Entao o PySR de fato nao incluiu o termo quadratico.
+2. POR QUE o PySR rejeitou o termo quadratico? A penalidade de complexidade (maxsize=17, model_selection="best") e a explicacao? delta chi2=36.4 deveria valer ~2 unidades de complexidade. O que isso revela sobre o criterio "best" do PySR?
+3. A fronteira tem cx=7 com BIC MELHOR (-1517) que a selecionada (-1490). Isso significa que model_selection="best" escolheu mal? Qual seria o criterio correto (BIC? validacao cega?).
+4. Como eu deveria reportar isso honestamente? O resultado principal e "o metodo falhou" ou "o estimador classico funciona e o PySR nao adiciona nada"? Escreva a frase de conclusao.

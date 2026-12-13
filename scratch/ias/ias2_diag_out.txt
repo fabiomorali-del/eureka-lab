@@ -1,0 +1,11 @@
+[0m
+> build · deepseek/deepseek-v4-pro-0813
+**1. Método ou desenho?** Sua leitura está correta e não é o problema: o PySR devolveu exatamente a forma Schwarzschild α=0, e o reajuste leu α≈0 — ele de fato não inseriu o termo. O erro é de *categoria*, não de leitura: PySR descobre *forma*, não estima *parâmetro* de família fechada. E há um mecanismo mais profundo: o ajuste cx=7 `(-1.4587/(r-0.8225))+0.99893` tem BIC 27 unidades melhor e recupera ~27 dos 36,4 de Δχ² **sem α** — uma base racional flexível "suga" a curvatura que o curve_fit atribui a α. PySR não precisa do termo quando encontra outro jeito estruturalmente mais barato.
+
+**2. Por que rejeitou o termo quadrático.** O efeito de α é RMS≈0,0008 em y (~0,1% do sinal; ΔMSE≈7e-7). Em árvore, `α·(rs/r)²` custa vários nós (divide, square, constante). A pontuação com parsimônia precifica mais estrutura do que 7e-7 de loss. Sua conta "Δχ²=36,4 = 2 unidades de complexidade" confunde escalas: em BIC, *1 parâmetro* = ln(120)≈4,8 χ², então 36,4 valeria ~7,6 parâmetros — mas PySR cobra em *nós*, não parâmetros, e já seguiu por outra parametrização.
+
+**3. Sim, o "best" escolheu mal.** Devolveu cx=6 (BIC −1490) ignorando cx=7 (BIC −1517): erro de 27 unidades de BIC por +1 nó. "Best" otimiza score com parsimônia, não BIC. Critério correto: BIC ou validação cega. Atenção: nem o cx=7 "correto" contém α — BIC resgataria a melhor *aproximação*, não a *identificação* de α.
+
+**4. Como reportar.** Não diga "o método falhou" (PySR cumpriu sua função, achar forma de baixo loss) nem "α=0" — os controles negativos provam que sua leitura não tem especificidade: u³→α=0,215, newton→0,249; qualquer curvatura contamina α.
+
+**Conclusão:** *"O estimador clássico recupera α = +0,0634 ± 0,0101 (6,1 σ) nos mesmos dados; o PySR, com esta gramática e model_selection='best', não recupera α nem discrimina α>0 de má especificação — não adiciona evidência à inferência do parâmetro."*
