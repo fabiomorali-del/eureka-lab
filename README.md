@@ -127,6 +127,48 @@ do desenho**, não a natureza. Não diz nada sobre Kerr (que exige `g_tφ`, e cu
 Detalhe completo em `docs/EXPERIMENTO-02.md`; lições novas em `docs/LICOES.md`
 (L12–L16).
 
+## Experimento #03 — A assinatura angular quebra a degenerescência
+
+O #02 mostrou que `α` não é específico. Dois consultores IAS independentes
+convergiram no mesmo mecanismo: em Kerr, `α(θ) = r_s a² cos²θ`; qualquer
+alternativa escalar tem `α` constante. Medindo em 5 ângulos, as hipóteses fazem
+predições diferentes.
+
+| caso | ΔAIC | veredito |
+|---|---|---|
+| dados de Kerr | **+24207** | KERR correto |
+| escalar adversarial (idêntico a 40°) | **−17212** | ESCALAR correto |
+| nulo (Schwarzschild) | — | c = −0.0023, correto |
+
+`a = 0.7815 ± 0.0016` contra verdade 0.8, em 10/10 seeds. O viés de −2.4% foi
+diagnosticado como **truncamento** (termo `−2Ma⁴/r⁵` ignorado): com dados
+igualmente truncados recupera 0.8008.
+
+## Experimento #04 — Taxa de falso positivo: o resultado negativo
+
+Todos os anteriores geraram dados de uma física que **estava** na família. O #04
+gera dados de física que **não está** e mede se o pipeline recusa.
+
+| física (fora da família) | χ²_red (2p) | veredito |
+|---|---|---|
+| Hayward (regular BH) | 1.07 | **aceitou** |
+| Bardeen (núcleo de vácuo) | 1.03 | **aceitou** |
+| Simpson–Visser (bounce) | 0.96 | **aceitou** |
+| Exponencial | 3.42 | recusou (correto) |
+
+**75% de falso positivo** com 2 parâmetros; **100%** com um termo `β/r⁵` a mais.
+`χ²_red ≈ 1` não valida nada — as três geometrias diferem do controle por 49–180σ
+em r=3.1 km e passam do mesmo jeito.
+
+## Experimento #05 — Extrapolação não salva
+
+O painel IAS sugeriu validar por extrapolação (treinar em `[8,20]`, prever em
+`[3.1,7]`), já que a família é truncamento de Laurent. Testado: **1 de 4**
+separadas com 2 parâmetros, **0 de 4** com 3.
+
+O achado maior: acrescentar `β/r⁵` degrada a extrapolação do modelo **correto**
+de 4.3σ para **54.4σ**. Mais flexibilidade compra ajuste às custas da física.
+
 ## Protocolo obrigatório do pipeline
 
 Todo resultado simbólico passa por estas etapas **antes** de qualquer
@@ -155,42 +197,61 @@ interpretação física. Ordem não é negociável.
 ## Estrutura
 
 ```
-experimento_01_interestelar.py   # gera telemetria, roda PySR, testa cego, plota
-experimento_02_alpha.py          # deformação α: Fisher, selo os.urandom, controles
-receitas.py                      # receitas PySR 2.x testadas (reuso entre experimentos)
+experimento_01_interestelar.py      # telemetria, PySR, teste cego, gráfico
+experimento_02_alpha.py             # deformação α: Fisher, selo os.urandom, controles
+experimento_02_kerr.py              # cegueira ao spin: 3 versões, limite de Fisher
+experimento_03_angular.py           # assinatura cos²θ: Kerr vs escalar, controle adversarial
+experimento_04_falsos_positivos.py  # taxa de falso positivo contra física fora da família
+experimento_05_extrapolacao.py      # validação por extrapolação: quantos termos, não qual física
+receitas.py                          # receitas PySR 2.x testadas (reuso)
 docs/
-  LICOES.md                      # 10 lições medidas — com os erros cometidos
-  EXPERIMENTO-02.md              # desenho, previsão Fisher, resultado cego, controles
-  ESTADO-DA-ARTE.md              # varredura arXiv/GitHub: o que muda o roteiro
-  TRILHA.md                      # comandos verificados nesta máquina
+  LICOES.md                          # 23 lições medidas — incluindo os erros cometidos
+  EXPERIMENTO-02..05.md              # um documento por experimento
+  TESTE-NAO-CIRCULAR.md              # desenho: as rotas para sair da circularidade
+  ESTADO-DA-ARTE.md                  # varredura arXiv/GitHub: o que muda o roteiro
+  TRILHA.md                          # comandos verificados nesta máquina
+  referencias-verificadas.json       # 22 refs de agente, checadas na API do arXiv
 resultados/
-  resultado_01.json              # fronteira de Pareto completa + erros
-  experimento_01.png             # lei descoberta vs verdade oculta
-  parecer_thorne.md              # parecer do físico teórico (agente LLM)
-  prompt_thorne.txt              # prompt autocontido enviado ao agente
-  run.log                        # saída bruta da execução
+  resultado_01..05.json              # fronteiras, Fisher, vereditos
+  experimento_01.png                 # lei descoberta vs verdade oculta
+  parecer_thorne.md                  # parecer do físico teórico (agente LLM)
+  ias/CONSOLIDADO.md                 # painel IAS: convergências, dissent, o que falhou
 ```
 
 ## Lições que este repo guarda
 
-`docs/LICOES.md` registra dez coisas medidas aqui, incluindo um erro meu que foi
-corrigido: eu havia lido `equations_.iloc[-1]` (a equação mais **complexa**) e
-concluído que a forma descoberta era instável entre seeds. Lendo o modelo
-**selecionado**, a forma é `sqrt(1 - C/r)` em 5 de 5 seeds e a dispersão em `r_s`
-cai para 0.0027 km. Como consequência, `receitas.py` nunca expõe `iloc[-1]`.
+`docs/LICOES.md` registra 23 coisas medidas aqui, incluindo erros meus que foram
+corrigidos:
 
-## Roteiro (de `docs/ESTADO-DA-ARTE.md`)
+- li `equations_.iloc[-1]` (a equação mais **complexa**) e concluí que a forma era
+  instável entre seeds; lendo o modelo **selecionado** ela é estável em 5/5 e a
+  dispersão cai para 0.0027 km. Por isso `receitas.py` nunca expõe `iloc[-1]`.
+- no #02 usei `1 − 2Mr/(r² + a²)` no equador, que é fisicamente errado — `Σ = r² +
+  a²cos²θ` faz o spin desaparecer no equador. Medi antes de perceber.
+- no #04 vi três `χ²_red = 0.76` idênticos e suspeitei de bug; não era bug, era a
+  família de 3 parâmetros ajustando bem demais. Investigar salvou o experimento.
 
-- **#02 Kerr** — `dτ/dt` só sonda `g_tt` e é cego ao sinal do spin; o discriminador
-  é arrasto de referenciais (Ω prógrada vs retrógrada, raio do ISCO).
-- **#03 LLM no loop** — o estado da arte (LLM-SR, SR-Scientist) usa o LLM para
-  propor a *forma*, não só para interpretar. Nosso #01 usou o LLM só no fim.
-- **#04 Restrição estrutural** — impor `G_μν = 8πG T_μν` como restrição; sem isso
-  a "métrica descoberta" é ajuste de curva.
+## Roteiro
+
+**Feito:** #01 Schwarzschild (Schwarzschild via PySR) · #02 cegueira ao spin ·
+#03 assinatura angular · #04 taxa de falso positivo · #05 extrapolação.
+
+**Próximo — `g_tφ`:** o único caminho para o **sinal** do spin. `g_tt` carrega
+`a²` (par, cego ao sinal, máximo fora do equador); `g_tφ = −2Mar sin²θ/Σ` carrega
+`a¹` (ímpar, máximo **no** equador). Observável concreto: separação ΔΩ entre
+órbitas prógradas e retrógradas. Ver `docs/EXPERIMENTO-03.md` e a nota
+"Proximo: g_tphi" no canvas.
+
+**Depois:** LLM dentro do loop de busca (LLM-SR, SR-Scientist) — o estado da arte
+usa o LLM para propor a *forma*, não para interpretar no fim.
 
 Lacuna verificada no arXiv (dez/2026): `abs:"symbolic regression" AND
 abs:Schwarzschild` devolve **0 resultados**. Não há literatura aplicando SR para
 descobrir métrica — é espaço aberto.
+
+**Ressalva que os #04/#05 impõem:** SR radial distingue **classe funcional**,
+não geometria. Qualquer resultado futuro precisa de um controle adversarial fora
+da família, e do número de parâmetros declarado ao lado do χ².
 
 ## Reproduzir
 
