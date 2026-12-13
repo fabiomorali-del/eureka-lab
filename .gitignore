@@ -1,0 +1,5 @@
+.venv/
+outputs/
+__pycache__/
+*.pyc
+resultados/prompt_fisica_teorica.txt

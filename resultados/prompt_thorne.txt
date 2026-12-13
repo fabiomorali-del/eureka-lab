@@ -1,0 +1,29 @@
+EXPERIMENTO 01 - PROJETO EUREKA. Todos os numeros abaixo foram MEDIDOS, nao estimados.
+
+CENARIO: uma sonda perto de um objeto compacto mede r (km) e a taxa de passagem do tempo propria dtau/dt. O motor de regressao simbolica (PySR) recebeu APENAS pares (r, y) com ruido gaussiano sigma=0.0015. Treino restrito a r entre 6 e 60 km (120 pontos). Nenhuma formula foi fornecida ao motor.
+
+FRONTEIRA DE PARETO (complexidade | equacao | erro treino | erro em zona cega r=3.1..5.9 km):
+1  | 0.931488                                    | 2.98e-03 | 0.392687
+5  | 1.0050206 - 1.7077558/r                     | 7.45e-06 | 0.072999
+6  | sqrt((r - 3.001326)/r)                      | 1.38e-06 | 0.000336
+7  | 0.9991511 - 1.4647137/(r - 0.98695534)      | 1.33e-06 | 0.017574
+9  | 0.9991054 - 2.9258301/((r-1.9884012)+r)     | 1.32e-06 | 0.017054
+11 | ((r-1.9761555)/(r-1.6126144))^4 * 0.9988945 | 1.33e-06 | 0.020888
+
+EQUACAO VENCEDORA (criterio de parcimonia): y = sqrt((r - 3.001326)/r)
+
+CONTROLES:
+- Ajuste classico de 1 parametro nos mesmos dados: r_s = 3.001333 +/- 0.003336 km
+- Monte Carlo com 500 ruidos independentes: media 3.000023, desvio 0.004141 km
+- Repeticao com 3 seeds: r_s = 2.99865 / 3.00133 / 2.99870, mesma forma funcional
+- O desvio da equacao descoberta em relacao a verdade oculta e 0.40 sigma do ajuste classico
+
+PERGUNTAS (responda em prosa, PT-BR, sem codigo, sem ler arquivos):
+1. Que lei fisica essa forma funcional e? Justifique pela ESTRUTURA da expressao, nao pelo valor da constante.
+2. O que a constante 3.001326 km representa fisicamente? Ela e mensuravel por uma sonda que so mede cinematica local?
+3. O que acontece com y quando r -> 3.001326 e quando r < 3.001326? Separe o que e artefato do modelo ajustado do que e fisica real do espaco-tempo.
+4. As equacoes de complexidade 7 e 9 tiveram MENOR erro de treino e erraram cerca de 50x mais na extrapolacao. O que isso demonstra sobre selecao de modelos e sobre o papel da validacao fora da distribuicao?
+5. Que medida adicional a sonda deveria fazer para distinguir um objeto de Schwarzschild de um de Kerr? Seja concreto sobre a grandeza e o efeito observavel.
+6. O que este experimento NAO prova? Seja explicito sobre os limites da inferencia: quantos parametros foram assumidos, o que a forma funcional pressupoe, e por que isso nao e uma derivacao da equacao de Einstein.
+
+Seja rigoroso e conciso. Nao invente numeros que nao estao acima. Se algo nao for determinado pelos dados, diga.

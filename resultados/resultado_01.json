@@ -1,0 +1,57 @@
+{
+  "equacao": "sqrt((r - 3.001326)/r)",
+  "erro_treino": 0.0009657915662824525,
+  "erro_extrapolacao": 0.00033565535070540913,
+  "raio_oculto_km": 3.0,
+  "raio_deduzido_km": 3.001326,
+  "fronteira_pareto": [
+    {
+      "complexidade": 1,
+      "loss_treino": 0.002983592,
+      "eq": "0.931488",
+      "erro_zona_cega": 0.39268693689802636
+    },
+    {
+      "complexidade": 5,
+      "loss_treino": 7.4450145e-06,
+      "eq": "(-1.7077558 / r) + 1.0050206",
+      "erro_zona_cega": 0.07299927609390786
+    },
+    {
+      "complexidade": 6,
+      "loss_treino": 1.3809046e-06,
+      "eq": "sqrt((r + -3.001326) / r)",
+      "erro_zona_cega": 0.00033565535070540913
+    },
+    {
+      "complexidade": 7,
+      "loss_treino": 1.323726e-06,
+      "eq": "(-1.4647137 / (r + -0.98695534)) + 0.9991511",
+      "erro_zona_cega": 0.017573738658445737
+    },
+    {
+      "complexidade": 9,
+      "loss_treino": 1.3237163e-06,
+      "eq": "square(sqrt((-1.4647137 / (r + -0.98695534)) + 0.9991511))",
+      "erro_zona_cega": 0.017573738658445737
+    },
+    {
+      "complexidade": 11,
+      "loss_treino": 1.3228289e-06,
+      "eq": "square(square((r + -1.9761555) / (r + -1.6126144))) * 0.9988945",
+      "erro_zona_cega": 0.020887861660806355
+    },
+    {
+      "complexidade": 12,
+      "loss_treino": 1.3216081e-06,
+      "eq": "square(square(square((r + -1.882773) / (r + -1.7008961))) * 0.9994451)",
+      "erro_zona_cega": 0.021555881974773893
+    },
+    {
+      "complexidade": 14,
+      "loss_treino": 1.3215706e-06,
+      "eq": "square(square(square(square(sqrt((r + -1.8826319) / (r + -1.7007504))))) * 0.9994455)",
+      "erro_zona_cega": 0.021567339781469803
+    }
+  ]
+}
