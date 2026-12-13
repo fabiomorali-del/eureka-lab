@@ -1,0 +1,38 @@
+Voce e um fisico teorico e metodologo. Analise criticamente um experimento de inferencia de leis fisicas. Seja adversarial: procure o erro, nao elogie.
+
+CONTEXTO DO PROJETO
+Inferimos a metrica de um buraco negro a partir de telemetria de orbitas (dtau/dt), com regressao simbolica e validacao cega. O Experimento #04 mediu a taxa de falso positivo: a familia de ajuste y^2 = 1 - rs/r + alpha/r^3 aceitou 3 de 4 geometrias exoticas (Hayward, Bardeen, Simpson-Visser), chi2_red ~ 1. Com um termo a mais, 100%. Diagnostico registrado: chi2_red mede qualidade de ajuste, nao identidade de modelo.
+
+EXPERIMENTO #06 (o que acabamos de fazer)
+O roteiro previa estudar g_tphi porque "carrega a^1 (impar)". Medimos e o roteiro estava errado para o OBSERVAVEL proposto: a separacao prograde-retrograde
+  dOmega = Omega_pro - Omega_ret = 2 sqrt(M) r^1.5/(r^3 - a^2 M)
+depende de a^2. Medido: max|dOmega(a=+0.8) - dOmega(a=-0.8)| = 0 exatamente.
+
+O que carrega o sinal: expondo Omega em potencias de r,
+  Omega = A r^-1.5 + B r^-3 + C r^-4.5 + ...
+  A = sqrt(M) (par), B = -aM (IMPAR), C = a^2 M^1.5 (par)
+e Kerr impoe a relacao de consistencia exata  C*A/B^2 = 1.
+
+PROTOCOLO
+1. Formula de Omega conferida contra a condicao geodesica (rel diff 3.3e-16).
+2. Geometria deformada de controle: Omega_def = sqrt(M)/(r^1.5 + a sqrt(M)(1 + k (r0/r)^2)), r0=10, k=0 devolve Kerr exato.
+3. Estatistica: z = (C - B^2/A)/sigma, com sigma por propagacao completa da covariancia 3x3 do lstsq.
+
+RESULTADOS MEDIDOS
+(a) Vies de truncamento: com Kerr EXATO e ruido zero, nterm=3 da z = -94.31. Adicionando um termo (nterm=4), z vai a -0.59 em sigma=1e-6. Com nterm=5 a sd de z explode de 1.5 para 6.3.
+(b) Fronteira de sensibilidade (120 realizacoes por celula):
+    sigma=1e-5, nterm=3 -> FP 100%
+    sigma=1e-5, nterm=4 -> FP 9%, poder 68% em k=0.005, 98% em k=0.01
+    sigma=1e-4, nterm=3 -> FP 26%, poder 82% em k=0.005, 99% em k=0.01
+    sigma=1e-4, nterm=4 -> FP 9%, poder 17% em k=0.005, 24% em k=0.01
+(c) Veredito em sigma=1e-5, nterm=4, 400 realizacoes: Kerr aceito 178/200, deformado k=0.02 rejeitado 200/200, falso positivo 0/200, acuracia 94.5%.
+(d) Sinal do spin: B = -1.198004 +- 7.1e-3 para a=+0.8; B = +1.197920 +- 7.9e-3 para a=-0.8. a recuperado +-0.7987.
+
+PERGUNTAS QUE QUERO QUE VOCE ATACQUE
+1. A relacao C*A/B^2 = 1 e mesmo independente da relacao que ja usamos (a expansao de Omega)? Ou estamos so reescrevendo a mesma informacao com outro nome e chamando de teste novo?
+2. O piso de truncamento de z=-94 com ruido zero: isso invalida o teste em algum regime que eu nao percebi? Existe uma forma de calibrar sigma que eu deveria usar em vez de s2 do lstsq?
+3. O controle com k na deformacao e honesto? Ele testa uma deformacao aditiva no acoplamento do spin, mas eu nao testei deformacoes que mudem A (a massa). Um teste que so ve B e C pode ser cego a algo importante?
+4. FP=0 em 200 e estatisticamente distinguivel de FP=0.5%? Quantas realizacoes eu precisaria para afirmar "abaixo de 1%" com confianca?
+5. Onde voce acha que este teste vai quebrar quando aplicado a dados reais (nao sinteticos), e o que devo medir antes de publicar?
+
+Responda em portugues, direto, no maximo 40 linhas. Sem elogios genericos. Se algo estiver errado, diga exatamente onde.

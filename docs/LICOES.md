@@ -533,3 +533,58 @@ caminho de código citado ao lado dela não era.
 de overflow** (`ESCALA = 1e6`, dobra de constantes chega a `1e12` e satura além
 de `2^63`). Corrigir exige baixar `ESCALA` ou trocar a dobra de `i64` para
 racional — é outra decisão, não um bugfix.
+
+## L26. O teto de falso positivo nao era do problema, era da pergunta
+
+**Medido** em `experimento_06_assinatura_coeficientes.py`, 2026-12-13.
+
+O #04 mediu 75% de falso positivo com `chi2_red` (2 parametros) e 100% com 3.
+Parecia um teto: a familia de ajuste absorve qualquer geometria regular. Nao e.
+
+O mesmo problema, com outra pergunta:
+
+| teste | falso positivo |
+|---|---|
+| `chi2_red`, 2 parametros | 75% |
+| `chi2_red`, 3 parametros | 100% |
+| consistencia algebrica `C*A/B^2 = 1` | **0%** |
+
+`chi2_red` pergunta "o ajuste ficou bom?". A consistencia algebrica pergunta "os
+coeficientes sao mutuamente compativeis com Kerr?" — uma relacao que Kerr impoe
+entre tres coeficientes que um ajuste livre trata como independentes.
+
+**Nao foi mais dado nem melhor otimizador. Foi a pergunta.**
+
+**Regra:** antes de aceitar um teto medido, verifique se ele e do fenomeno ou do
+funcional que voce escolheu. Um limite de 75% em `chi2_red` nao diz nada sobre
+outros funcionais dos mesmos dados.
+
+**Reabre se:** alguem mostrar um funcional que va abaixo de 0% de FP — ou seja,
+que nao seja possivel. Atualmente nao ha falso positivo a eliminar neste regime.
+
+## L27. Todo teste de consistencia tem um piso de truncamento, e ele mente bonito
+
+**Medido** no mesmo experimento.
+
+Testar `C` contra `B^2/A` com Kerr EXATO (ruido zero) deu **z = -94.31**. Nao ha
+ruido: o residuo e 100% truncamento da serie, e `s2` (que mede residuo) tambem
+encolhe. O vies e declarado "significante" por um erro-padrao minusculo.
+
+Tabela medida (Kerr exato, z deveria ser ~N(0,1)):
+
+| nterm | sigma_rel | z mediano | veredito |
+|---|---|---|---|
+| 3 | 0 | -94.31 | truncamento puro |
+| 3 | 1e-5 | -11.16 | ainda truncamento |
+| 3 | 1e-4 | -1.12 | limpo |
+| 4 | 0 | -49.95 | truncamento |
+| 4 | 1e-6 | -0.59 | limpo |
+| 5 | 1e-6 | 0.83 | limpo, mas sd=7.4 |
+
+**Regras:**
+1. Antes de chamar um desvio de descoberta, rode o teste com ruido ZERO. Se o
+   desvio nao desaparecer, e truncamento, nao sinal.
+2. Adicionar termos limpa o vies mas explode a variancia (nterm=5: sd 1.5 -> 6.3).
+   Existe um numero de termos por nivel de ruido, e ele NAO e universal.
+3. Nao existe `nterm` otimo global: com sigma<=1e-5, 4 termos; com sigma>=1e-4,
+   3 termos. Medido na fronteira do #06.
