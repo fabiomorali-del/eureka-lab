@@ -69,10 +69,46 @@ equador — o oposto.
   incapaz de determinar o sinal do spin e apresenta degenerescência com
   curvaturas espúrias de segunda ordem."*
 
+## Dissent registrado: `flint-v1.1-free` votou NO-GO
+
+O terceiro consultor chegou depois (0 bytes na primeira leitura, 3591 B no fim) e
+deu parecer **contrário** aos outros dois. Vale registrar porque a discordância é
+estruturalmente correta e ainda assim errada na conclusão.
+
+Argumento dele:
+
+> *"a dependência em theta da forma exata da métrica … **não se encontra no mesmo
+> espaço de dados**: estender o experimento para vários valores de theta e usar
+> componentes como g_tphi seria outro alvo, não um teste desta projeção. Logo o
+> eixo morre para este alvo."*
+
+Escolha: **(d) abandonar o eixo**, apoiado em `A/σ_A = 611` (melhor caso) não
+separar a família da degenerada.
+
+**Onde ele acerta:** dentro da projeção radial (`α` único, um ângulo), ele tem
+razão — nenhum critério de seleção resolve, e o Pareto nunca contém a família
+correta. O raciocínio sobre a projeção colapsar a degenerescência é exato.
+
+**Onde ele erra:** ele afirma que medir em vários θ "seria outro alvo, não um
+teste". É a mesma pergunta com outro desenho. O #03 mediu em 5 ângulos e separou
+Kerr de escalar com ΔAIC ~2×10⁴, incluindo um controle negativo adversarial
+calibrado para ser idêntico a 40°. A premissa de que a degenerescência é
+intransponível era **falsificável e foi falsificada**.
+
+**Lição de método:** um NO-GO baseado em "isso não é testável" precisa vir com o
+teste que ele consideraria decisivo. Se o teste é barato, faça o teste em vez de
+aceitar o NO-GO. Este custou ~40 linhas de `curve_fit`.
+
+---
+
 ## Falhas do painel
 
-- `opencode/flint-v1.1-free` → **0 bytes**. Modelo grátis não completou. Registrar
-  como dead-end para prompts longos deste tamanho (o skill já avisa).
-- Nenhum dos dois consultores apontou o viés de truncamento (`−2Ma⁴/r⁵`) que
-  nós encontramos depois, ajustando dados de Kerr. O painel foi útil para
-  **o mecanismo** (assinatura angular), não para **a calibração**.
+- `opencode/flint-v1.1-free` → **0 bytes** na primeira leitura; completou depois.
+  Modelo grátis é lento neste tamanho de prompt — não ler cedo demais como
+  dead-end.
+- Nenhum dos três consultores apontou o viés de truncamento (`−2Ma⁴/r⁵`) que
+  encontramos depois. O painel foi útil para **o mecanismo** (assinatura
+  angular), não para **a calibração**.
+- Placar útil: 2 convergiram no mecanismo correto e no próximo passo; 1 deu NO-GO
+  com premissa refutável. Consenso não é verdade — mas convergência
+  independente no mesmo mecanismo foi o melhor sinal que o painel deu.
