@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-12-13T15:45:13.457752+00:00",
+  "sha256_do_blob": "b832c2fa42fd66c2919f09ac0fdf8749d156e73a4dc4186f63bb2fa449db7248",
+  "n_valores": 4,
+  "faixa": [
+    0.6,
+    1.6
+  ],
+  "nota": "valores NAO gravados em claro; apenas o hash e a faixa."
+}

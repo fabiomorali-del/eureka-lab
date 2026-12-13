@@ -1,0 +1,253 @@
+{
+  "experimento": 8,
+  "titulo": "O custo de informacao: o teto do #04 era o limiar",
+  "timestamp": "2026-12-13T16:20:44.944983+00:00",
+  "config": {
+    "RS": 3.0,
+    "SIGMA": 0.0015,
+    "r": "geomspace(3.05,60.0)",
+    "alpha_sig": 0.0027,
+    "z_a": 2.9999769927033935,
+    "z_b": 1.6448536269514729
+  },
+  "selo": {
+    "timestamp": "2026-12-13T15:45:13.457752+00:00",
+    "sha256_do_blob": "b832c2fa42fd66c2919f09ac0fdf8749d156e73a4dc4186f63bb2fa449db7248",
+    "n_valores": 4,
+    "faixa": [
+      0.6,
+      1.6
+    ],
+    "nota": "valores NAO gravados em claro; apenas o hash e a faixa."
+  },
+  "p1_lei": [
+    {
+      "fisica": "Hayward",
+      "e": 0.32883303554027843,
+      "1_mais_e2": 1.108131165262634,
+      "chi2_red_medido": 1.1164699287733861,
+      "sd": 0.05718430407959444,
+      "z": 0.9222630575961969,
+      "n_amostras": 40
+    },
+    {
+      "fisica": "Bardeen",
+      "e": 0.29422602033476103,
+      "1_mais_e2": 1.086568951042031,
+      "chi2_red_medido": 1.0929595457204615,
+      "sd": 0.04658027153237694,
+      "z": 0.8676993122611852,
+      "n_amostras": 40
+    },
+    {
+      "fisica": "SimpVisser",
+      "e": 0.07026956027167462,
+      "1_mais_e2": 1.0049378111007745,
+      "chi2_red_medido": 1.0106983171995356,
+      "sd": 0.04592684314984088,
+      "z": 0.7932755006889287,
+      "n_amostras": 40
+    },
+    {
+      "fisica": "Exponencial",
+      "e": 1.6089015205772803,
+      "1_mais_e2": 3.5885641029158846,
+      "chi2_red_medido": 3.61033420545467,
+      "sd": 0.11473661885306878,
+      "z": 1.200019829870298,
+      "n_amostras": 40
+    },
+    {
+      "fisica": "Schwarzschild (NULL)",
+      "e": 1.4270969567082706e-07,
+      "1_mais_e2": 1.0000000000000204,
+      "chi2_red_medido": 1.0059363391696217,
+      "sd": 0.04669619104828642,
+      "z": 0.804020727078183,
+      "n_amostras": 40
+    }
+  ],
+  "p2_limiar": [
+    {
+      "N": 200,
+      "e_min_corte_fixo": 0.7035623639735145,
+      "e_min_calibrado": 0.547101562032624,
+      "ganho": 1.2859812744083532
+    },
+    {
+      "N": 500,
+      "e_min_corte_fixo": 0.705691150575094,
+      "e_min_calibrado": 0.42965550411524356,
+      "ganho": 1.6424580712128183
+    },
+    {
+      "N": 2000,
+      "e_min_corte_fixo": 0.7067531393633848,
+      "e_min_calibrado": 0.3003059344401535,
+      "ganho": 2.353443799507166
+    },
+    {
+      "N": 6000,
+      "e_min_corte_fixo": 0.7069889202337851,
+      "e_min_calibrado": 0.2270146835731566,
+      "ganho": 3.1142871866521995
+    },
+    {
+      "N": 20000,
+      "e_min_corte_fixo": 0.7070714249635606,
+      "e_min_calibrado": 0.16746595676847564,
+      "ganho": 4.222180069356413
+    },
+    {
+      "N": 100000,
+      "e_min_corte_fixo": 0.7070997100833799,
+      "e_min_calibrado": 0.11174511803968594,
+      "ganho": 6.3277906228731675
+    }
+  ],
+  "p3_poder": [
+    {
+      "fisica": "Hayward",
+      "e": 0.32883303554027843,
+      "N50_previsto": 1539,
+      "poder_medido_N50": 0.55,
+      "N95_previsto": 3690,
+      "poder_medido_N95": 0.935,
+      "veredito": "OK"
+    },
+    {
+      "fisica": "Bardeen",
+      "e": 0.29422602033476103,
+      "N50_previsto": 2401,
+      "poder_medido_N50": 0.535,
+      "N95_previsto": 5757,
+      "poder_medido_N95": 0.935,
+      "veredito": "OK"
+    },
+    {
+      "fisica": "SimpVisser",
+      "e": 0.07026956027167462,
+      "N50_previsto": 738238,
+      "poder_medido_N50": 0.59,
+      "N95_previsto": 1769704,
+      "poder_medido_N95": 0.955,
+      "veredito": "OK"
+    },
+    {
+      "fisica": "Exponencial",
+      "e": 1.6089015205772803,
+      "N50_previsto": 12,
+      "poder_medido_N50": 0.97,
+      "N95_previsto": 20,
+      "poder_medido_N95": 0.995,
+      "veredito": "OK"
+    }
+  ],
+  "p4_previsao": [
+    {
+      "fisica": "Hayward",
+      "termos": [
+        4,
+        7
+      ],
+      "e_pred": 0.3269139417013845,
+      "e_med": 0.32883303554027843,
+      "razao": 1.0058703334244672
+    },
+    {
+      "fisica": "Bardeen",
+      "termos": [
+        5,
+        7,
+        9
+      ],
+      "e_pred": 0.29553258228381724,
+      "e_med": 0.29422602033476103,
+      "razao": 0.9955789580324466
+    },
+    {
+      "fisica": "SimpVisser",
+      "termos": [
+        5,
+        7,
+        9
+      ],
+      "e_pred": 0.0704146439840926,
+      "e_med": 0.07026956027167462,
+      "razao": 0.9979395804024692
+    },
+    {
+      "fisica": "Exponencial",
+      "termos": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "e_pred": 2.5363430296472336,
+      "e_med": 1.6089015205772803,
+      "razao": 0.6343390865395103
+    }
+  ],
+  "p5_controles": {
+    "e_nulo": 1.4270969567082706e-07,
+    "e_gauss_bonnet": 0.2496116284801933,
+    "e_newtoniano": 1.9614710403674787,
+    "fpr_nulo_N500": 0.005
+  },
+  "p5b_retro_04": {
+    "N": 200,
+    "corte": 1.5,
+    "z_efetivo": 4.9749371855331,
+    "e_requerido": 0.7035623639735145,
+    "limiar_exato_3sigma": 1.302343554725795,
+    "fisicas": [
+      {
+        "fisica": "Hayward",
+        "e": 0.32883303554027843,
+        "poder_N200_z3": 0.027860081981225367,
+        "N95": 3690.353695028144
+      },
+      {
+        "fisica": "Bardeen",
+        "e": 0.29422602033476103,
+        "poder_N200_z3": 0.01658884928747246,
+        "N95": 5757.65247958495
+      },
+      {
+        "fisica": "SimpVisser",
+        "e": 0.07026956027167462,
+        "poder_N200_z3": 0.0015870700154822547,
+        "N95": 1769704.7443909205
+      },
+      {
+        "fisica": "Exponencial",
+        "e": 1.6089015205772803,
+        "poder_N200_z3": 1.0,
+        "N95": 6.439496478354727
+      }
+    ]
+  },
+  "p6_bic": [
+    {
+      "modelo": "2p (rs,a3)",
+      "chi2": 66.52701950034793,
+      "k": 2,
+      "bic": 79.32087881078023
+    },
+    {
+      "modelo": "3p (+a5)",
+      "chi2": 1.0801020779220862,
+      "k": 3,
+      "bic": 20.270891043570522
+    }
+  ],
+  "p7_revelacao": {
+    "sha256": "b832c2fa42fd66c2919f09ac0fdf8749d156e73a4dc4186f63bb2fa449db7248",
+    "valores_em_claro": "nao gravados (por desenho)"
+  },
+  "frase_honesta": "O teto de 75-100% de falso positivo do #04 nao era do fenomeno nem do funcional: era o corte fixo chi2_red>1.5, que com N=200 fica a 4.97 sigma do nulo e equivale a exigir residuo sistematico acima de 0.70 sigma, em qualquer N. Reauditado: com 200 pontos e limiar honesto a 3 sigma, o poder para Hayward/Bardeen/Simpson-Visser e' de 0.2-2.8% (a Exponencial, e=1.61, e' 100% e nao depende de N). O #04 nao mediu especificidade -- mediu poder, e rotulou falta de poder como excesso de aceitacao. Com limiar calibrado e N dado pela lei N=2((z_a+z_b)/e^2)^2, as mesmas geometrias passam a ser detectadas a 94-100%: Hayward com ~3.7e3 pontos, Bardeen com ~5.8e3, Simpson-Visser com ~1.8e6. Esse ultimo numero e' um custo de informacao real (primeiro termo ausente 1/r^5, coeficiente -1.125), nao um vicio do metodo. A tecnica nova e' preditiva: `e` e' calculavel a priori por projecao ortogonal do termo ausente da serie sobre o espaco tangente do modelo, com razao e_pred/e_med de 0.996 a 1.006 em Hayward, Bardeen, Simpson-Visser e no controle Gauss-Bonnet 1/r^4. O que NAO esta provado: (i) que E[chi2_red]=1+e^2 se mantenha com ruido correlacionado, nao-gaussiano ou heterocedastico, como em telemetria real -- todo o teste assume ruido branco gaussiano de variancia conhecida; (ii) que a previsao de `e` sobreviva quando a serie tem infinitos termos de magnitude comparavel (a exponencial falha com razao 0.634); (iii) que esses N sejam alcancaveis num instrumento real -- 1.8e6 pontos com sigma=0.0015 e' um enunciado de missao, nao uma medicao; (iv) qualquer coisa sobre a natureza: os dados sao gerados por nos, e o que se mediu foi o custo de informacao do DESENHO, nao uma propriedade do espaco-tempo."
+}

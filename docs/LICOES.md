@@ -647,3 +647,64 @@ Mas erro ADITIVO destroi:
    faixa". Se for algebrica, vale em 10x, 100x, sem degradar.
 2. Toda invariancia tem um grupo. Escala nao e offset. Saber QUAL erro e
    absorvido e o que permite dizer qual calibracao importa.
+
+## L30. Todo codigo de metrica precisa reproduzir um caso conhecido antes de gerar resultado
+
+**Medido** em `experimento_08_isco_kerr_newman.py`, 2026-12-13.
+
+Tentei tres vezes antes de acertar as componentes de Kerr-Newman:
+
+| tentativa | erro | sintoma |
+|---|---|---|
+| 1 | `g_tt` polar (`Sigma=r^2+a^2`) num problema equatorial (`Sigma=r^2`) | desvio 6.5e-2 |
+| 2 | `g_tphi = -a(2Mr-Q^2)/r` (potencia errada, devia ser `/r^2`) | desvio 1.3e-1, `a_rec` NEGATIVO |
+| 3 | `g_tphi = -a(2Mr-Q^2)/r^2` | 3.6e-16 vs Kerr |
+
+O segundo erro produziu `a_rec = -0.0116` numa faixa onde o valor verdadeiro e
++0.8. Foi pego porque existia o portao `Q=0 -> comparar com a forma fechada de
+Kerr`.
+
+**Regra:** antes de olhar qualquer resultado, o codigo de metrica tem de
+reproduzir um caso conhecido a <=1e-12. Sem esse portao, "a linearizacao
+quebra perto do ISCO" seria a conclusao, e a causa seria um digito.
+
+## L31. Sinal enorme sem ruido nao garante detector utilizavel
+
+**Medido** no mesmo experimento.
+
+O residuo da reta para Kerr-Newman vs Kerr:
+
+| caso | RSS |
+|---|---|
+| Kerr exato | 1.09e-24 |
+| KN Q=0.05 | 6.30e-05 |
+| Kerr + ruido 1e-8 | 2.04e-03 |
+| Kerr + ruido 1e-7 | 2.04e-01 |
+
+O sinal de Q=0.05 e **33x MENOR** que o ruido de sigma=1e-8. Precisao exigida:
+eps_rel ~3e-8 em Omega. Nenhuma telemetria real chega perto.
+
+Poder medido (limiar calibrado por sigma, N=300):
+  sigma=1e-9 -> Q=0.05 detectado em 80% ; Q=0.1 em 100%
+  sigma=1e-8 -> Q=0.1 detectado em 1%   ; Q=0.2 em 100%
+  sigma>=1e-7 -> nada e detectado
+
+**Regra:** compare a escala do sinal com a do ruido ANTES de calibrar limiar.
+Um fator de 1e19 entre modos exatos diz o comportamento assintotico, nao a
+utilidade pratica. E o numero que importa e o do ponto de operacao.
+
+## L32. Bug de escopo em calibracao de limiar produz conclusao errada na direcao "segura"
+
+**Medido** no mesmo experimento (primeira rodada, descartada).
+
+`limiar` era um dict indexado so pela faixa de `r`, reescrito dentro do loop de
+`sigma`. A funcao de poder lia o ultimo valor escrito (sigma=1e-5, o maior), e o
+criterio ficava frouxo. O poder saiu 0-2% em Q=0.05 -- parecia "o teste nao
+funciona", que era a conclusao esperada.
+
+Corrigido (limiar calibrado dentro de cada sigma), o poder em sigma=1e-9 subiu
+a 80%. **A conclusao final sobreviveu** (o teste segue inutilizavel), mas por um
+fator de 1e8 de precisao, nao por um bug.
+
+**Regra:** bug que empurra o resultado na direcao da sua hipotese e o mais
+perigoso. Calibre limiares no escopo do parametro que voce esta varrendo.
