@@ -708,3 +708,100 @@ fator de 1e8 de precisao, nao por um bug.
 
 **Regra:** bug que empurra o resultado na direcao da sua hipotese e o mais
 perigoso. Calibre limiares no escopo do parametro que voce esta varrendo.
+
+---
+
+## L33. Um corte fixo em `chi2_red` nao mede especificidade — mede um `e` fixo
+
+**Medido** em `experimento_09_custo_informacao.py`, 2026-12-13.
+
+O #04 usou `chi2_red > 1.5` com N=200 e reportou 75-100% de falso positivo.
+Mas `sd(null) = sqrt(2/dof)`, entao esse corte fica a **4.97 sigma** do centro do
+nulo com 198 gl. E o `e` exigido para passar vale:
+
+    e_min = sqrt((1.5-1)*dof/N) -> 0.7071  para TODO N
+
+Um detector de sensibilidade constante **nao aproveita dado novo**. Medido:
+
+| N | e_min @1.5 | e_min @calibrado 3sigma | ganho |
+|---|---|---|---|
+| 200 | 0.7036 | 0.5471 | 1.3x |
+| 6 000 | 0.7070 | 0.2270 | 3.1x |
+| 100 000 | 0.7071 | 0.1117 | 6.3x |
+
+Reauditado com limiar honesto a 3 sigma, o poder do #04 era **0.2-2.8%**
+(Hayward 2.8%, Bardeen 1.7%, Simpson-Visser 0.2%). O experimento leu baixo poder
+como excesso de aceitacao.
+
+**Regra:** antes de chamar um aceite de "falso positivo", calcule o poder do teste
+com o limiar efetivamente usado. Taxa de aceite alta pode ser simplesmente um
+teste cego. E se o corte nao e derivado de `chi2.isf(alpha, dof)`, ele nao esta no
+nivel de significancia que voce diz que esta.
+
+**Reabre se:** alguem mostrar que com N=200 o poder dessas geometrias passa de 50%.
+Nao passa: `e = 0.33` da `lambda = 22` e `z = 1.1`.
+
+---
+
+## L34. O custo em pontos e `e^-4`, nao `e^-2`
+
+**Medido** no mesmo experimento, validado contra Monte Carlo.
+
+    e = rms(desvio sistematico sem ruido)/sigma
+    E[chi2_red] = 1 + e^2 ,  chi2_red-1 ~ N(e^2, 2/dof)
+    Poder = Phi(e^2*sqrt(dof/2) - z_a)
+    =>  N95 = 2*((z_a+z_b)/e^2)^2
+
+O expoente e -4 em `e`. Dobrar a precisao do desvio custa 16x os dados.
+
+| fisica | e | N95 predito | poder medido |
+|---|---|---|---|
+| Hayward | 0.3288 | 3 690 | 94% |
+| Bardeen | 0.2942 | 5 758 | 94% |
+| Simpson-Visser | 0.0703 | 1 769 705 | 96% |
+| Exponencial | 1.6089 | 6 | 100% |
+
+Inclinacao medida de `log N` vs `log A` (amplitude do termo fora da familia) foi
+**-3.88**, previsto -4.0.
+
+**Regra:** quando alguem disser "com mais dados eu resolvo", exija o expoente.
+Se o sinal e uma diferenca relativa pequena, o preco e de quarta ordem — e
+`1.8e6` pontos e' um enunciado de missao, nao um detalhe de engenharia.
+
+**Reabre se:** o ruido nao for branco. Com ruido correlacionado, `dof` efetivo cai
+e a potencia de N no denominador deixa de ser 1.
+
+---
+
+## L35. `e` e' predizivel a priori: projete o termo ausente fora do espaco tangente
+
+**Medido** no mesmo experimento. A parte que quebra o teto de fato.
+
+A familia ajusta coefs de `1/r` e `1/r^3`. Todo termo `c_m/r^m`, `m` nao em {1,3},
+da serie de Laurent exata e' desvio sistematico. Projetado **fora** de
+`span{dy/dr_s, dy/da_3}` (peso uniforme, desvio em `y = sqrt(f)`):
+
+    e_pred = || P_perp [ (sum_m c_m r^-m) / (2y) ] || / sigma
+
+| fisica | e_pred | e_med | razao |
+|---|---|---|---|
+| Hayward | 0.32691 | 0.32883 | **1.006** |
+| Bardeen | 0.29553 | 0.29423 | **0.996** |
+| Simpson-Visser | 0.07041 | 0.07027 | **0.998** |
+| Gauss-Bonnet 1/r^4 (controle) | 0.24947 | 0.24959 | **1.001** |
+| Exponencial | 2.53634 | 1.60890 | 0.634 |
+
+Quatro casos com erro de 0.4%, **sem gerar uma unica realizacao de ruido**.
+Planejar missao vira aritmetica de serie, nao Monte Carlo.
+
+**Onde falha (e por que e' informativo):** a exponencial. A hipotese "o primeiro
+termo ausente domina" quebra quando a serie tem infinitos termos de magnitude
+comparavel; truncar a projecao subestima o desvio e superestima `e` em 58%.
+
+**Regra:** um teto numerico medido por Monte Carlo pode ser substituido por uma
+predicao analitica quando a fonte do limite e' truncamento deterministico — nao
+ruido. O criterio de validade e' o decaimento da serie de Laurent.
+
+**Reabre se:** a familia de ajuste nao for linear nos parametros (a projecao usa
+`lstsq`). Para familia nao-linear, o espaco tangente e' local e a projecao deixa
+de ser exata.

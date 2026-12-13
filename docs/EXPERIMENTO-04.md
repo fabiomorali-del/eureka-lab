@@ -108,3 +108,32 @@ relatório sobre o bug que não existia.
 > exóticas de buraco negro com χ²_reduzido ≈ 1; com um terceiro termo em `1/r⁵`
 > aceita as 4. O que o pipeline consegue distinguir é a **classe funcional**
 > (potência vs. exponencial), não a geometria.
+
+---
+
+## CORREÇÃO (2026-12-13, Experimento #09) — o número deste documento mede poder, não especificidade
+
+Mantido o texto acima intacto, porque o erro é o resultado. O que foi medido aqui
+não é "75-100% de falso positivo": é **poder desprezível** com o limiar usado.
+
+O corte `χ²_red > 1.5` com N=200, 198 gl:
+
+- fica a **4.97σ** do centro do nulo (`sd = sqrt(2/198) = 0.1005`);
+- exige `e = rms(desvio sistemático)/σ > 0.7036`, **independente de N**;
+- o limiar exato a 3σ seria **1.3023**, não 1.5.
+
+Com limiar honesto a 3σ, o poder deste desenho era:
+
+| física | e | poder @N=200 | N95 exigido |
+|---|---|---|---|
+| Hayward | 0.3288 | **2.8%** | 3 690 |
+| Bardeen | 0.2942 | **1.7%** | 5 758 |
+| Simpson–Visser | 0.0703 | **0.2%** | 1 769 705 |
+| Exponencial | 1.6089 | 100% | 6 |
+
+Aceitar 3 de 4 não era o pipeline sendo permissivo: era o pipeline **cego** por
+falta de dados. Com N dado por `N = 2((z_a+z_b)/e²)²`, Hayward e Bardeen são
+detectados a 94–96%. A conclusão sobre "classe funcional" segue de pé; a
+atribuição a "flexibilidade da família" não.
+
+Detalhe em `docs/EXPERIMENTO-09.md` e lições L33–L35.

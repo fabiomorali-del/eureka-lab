@@ -203,16 +203,20 @@ experimento_02_kerr.py              # cegueira ao spin: 3 versões, limite de Fi
 experimento_03_angular.py           # assinatura cos²θ: Kerr vs escalar, controle adversarial
 experimento_04_falsos_positivos.py  # taxa de falso positivo contra física fora da família
 experimento_05_extrapolacao.py      # validação por extrapolação: quantos termos, não qual física
+experimento_06_assinatura_coeficientes.py  # sinal do spin por consistência algébrica
+experimento_07_linearizacao.py      # a lei é exata na coordenada 1/Ω
+experimento_08_*.py                 # linha de base exata até o ISCO (Kerr-Newman)
+experimento_09_custo_informacao.py  # o teto do #04 era o limiar: lei E[chi²]=1+e² e custo e^-4
 receitas.py                          # receitas PySR 2.x testadas (reuso)
 docs/
-  LICOES.md                          # 23 lições medidas — incluindo os erros cometidos
-  EXPERIMENTO-02..05.md              # um documento por experimento
+  LICOES.md                          # 35 lições medidas — incluindo os erros cometidos
+  EXPERIMENTO-02..09.md              # um documento por experimento
   TESTE-NAO-CIRCULAR.md              # desenho: as rotas para sair da circularidade
   ESTADO-DA-ARTE.md                  # varredura arXiv/GitHub: o que muda o roteiro
   TRILHA.md                          # comandos verificados nesta máquina
   referencias-verificadas.json       # 22 refs de agente, checadas na API do arXiv
 resultados/
-  resultado_01..05.json              # fronteiras, Fisher, vereditos
+  resultado_01..09.json              # fronteiras, Fisher, vereditos
   experimento_01.png                 # lei descoberta vs verdade oculta
   parecer_thorne.md                  # parecer do físico teórico (agente LLM)
   ias/CONSOLIDADO.md                 # painel IAS: convergências, dissent, o que falhou
@@ -220,7 +224,7 @@ resultados/
 
 ## Lições que este repo guarda
 
-`docs/LICOES.md` registra 23 coisas medidas aqui, incluindo erros meus que foram
+`docs/LICOES.md` registra 35 coisas medidas aqui, incluindo erros meus que foram
 corrigidos:
 
 - li `equations_.iloc[-1]` (a equação mais **complexa**) e concluí que a forma era
@@ -234,7 +238,9 @@ corrigidos:
 ## Roteiro
 
 **Feito:** #01 Schwarzschild (Schwarzschild via PySR) · #02 cegueira ao spin ·
-#03 assinatura angular · #04 taxa de falso positivo · #05 extrapolação.
+#03 assinatura angular · #04 taxa de falso positivo · #05 extrapolação ·
+#06 sinal do spin por consistência algébrica · #07 linearização exata ·
+#08 Kerr-Newman até o ISCO · #09 custo de informação (corrige o #04).
 
 **Próximo — `g_tφ`:** o único caminho para o **sinal** do spin. `g_tt` carrega
 `a²` (par, cego ao sinal, máximo fora do equador); `g_tφ = −2Mar sin²θ/Σ` carrega

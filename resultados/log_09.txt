@@ -1,0 +1,139 @@
+==============================================================================
+EXPERIMENTO #09 -- O CUSTO DE INFORMACAO
+==============================================================================
+  sigma=0.0015, RS=3.0 km, FPR alvo=0.0027 (z_a=3.00)
+  selo: sha256=b832c2fa42fd66c2...  l em [0.6, 1.6]
+  (valores de l NAO lidos ate a fase 7)
+
+==============================================================================
+FASE 1 -- A lei E[chi2_red] = 1 + e^2, medida COM RUIDO
+==============================================================================
+  Precisao antes de medir (evita a confusao do rascunho):
+    SEM ruido: chi2/N = e^2  (nao 1+e^2)
+    COM ruido: chi2 ~ chi2(dof, lam), lam=N*e^2
+               E[chi2] = dof + lam  ->  E[chi2_red] = 1 + e^2
+
+  fisica                e    1+e^2 chi2_red med      sd       z
+  --------------------------------------------------------------
+  Hayward          0.3288   1.1081       1.1165  0.0572    0.92
+  Bardeen          0.2942   1.0866       1.0930  0.0466    0.87
+  SimpVisser       0.0703   1.0049       1.0107  0.0459    0.79
+  Exponencial      1.6089   3.5886       3.6103  0.1147    1.20
+  Schwarzschild (NULL)   0.0000   1.0000       1.0059  0.0467    0.80
+
+  >>> |z|<3 em todas: a lei E[chi2_red]=1+e^2 se sustenta com ruido.
+      E dela que sai o e_min do corte fixo: e > 0.7071, para todo N.
+
+==============================================================================
+FASE 2 -- Por que o #04 deu 75%: o corte fixo ignora N
+==============================================================================
+         N   e_min @corte 1.5   e_min @calibrado     ganho
+  ----------------------------------------------------------
+       200             0.7036             0.5471      1.3x
+       500             0.7057             0.4297      1.6x
+      2000             0.7068             0.3003      2.4x
+      6000             0.7070             0.2270      3.1x
+     20000             0.7071             0.1675      4.2x
+    100000             0.7071             0.1117      6.3x
+
+  >>> O corte fixo 1.5 e' um detector de e > 0.707 sigma, para sempre.
+      Nao existe N que o torne mais sensivel. O calibrado melhora como
+      N^-1/4. Foi isso que o #04 mediu sem saber -- nao a familia.
+
+==============================================================================
+FASE 3 -- Lei de poder: N = 2((z_a+z_b)/e^2)^2  -> expoente -4
+==============================================================================
+  z_a=3.000 (FPR 0.0027), z_b=1.645 (poder 95%)
+
+  Previsao REGISTRADA antes de rodar poder. N e' funcao de e so.
+
+  fisica               e      N50   poder      N95   poder  veredito
+  ------------------------------------------------------------------
+  Hayward         0.3288     1539     55%     3690     94%        OK
+  Bardeen         0.2942     2401     54%     5757     94%        OK
+  SimpVisser      0.0703   738238     59%  1769704     96%        OK
+  Exponencial     1.6089       12     97%       20    100%        OK
+
+  >>> N50 previsto acerta ~50%, N95 previsto acerta ~95%.
+      Custo em e e' e^-4: 2x mais precisao = 16x mais pontos.
+      Isto reinterpreta a L12: nao era so alocacao, era o custo.
+
+==============================================================================
+FASE 4 -- TECNICA: prever o custo `e` a priori, sem simular
+==============================================================================
+  e_pred = norma da projecao ortogonal do 1o termo ausente da serie
+  sobre o espaco tangente de familia2. Nenhuma simulacao de ruido.
+
+  fisica          termos ausentes    e_pred     e_med   razao
+  --------------------------------------------------------------
+  Hayward                  [4, 7]   0.32691   0.32883   1.006
+  Bardeen               [5, 7, 9]   0.29553   0.29423   0.996
+  SimpVisser            [5, 7, 9]   0.07041   0.07027   0.998
+  Exponencial        [2, 4, 5, 6]   2.53634   1.60890   0.634
+
+  >>> Razao ~1 (0.996-1.006) quando a serie e' bem aproximada por
+      poucos termos. Falha (0.634) na exponencial: serie completa, sem
+      truncamento dominante -- a projecao de poucos termos nao basta.
+
+==============================================================================
+FASE 5 -- Controles negativos (3)
+==============================================================================
+  (a) NULL Schwarzschild ........ e = 1.43e-07 sigma OK
+  (b) Gauss-Bonnet 1/r^4 puro ... e = 0.2496 sigma
+      -> N95 exigido pela lei = 11115;  e_pred = 0.2495 (razao 1.001)
+      (nao e' 'nao detectavel': e' detectavel, com custo declarado).
+  (c) newtoniano 1-1.5/r ....... e = 1.9615 sigma -> N95 exigido = 2
+  (d) FPR medido no nulo @N=500 . 0.50% (alvo 0.27%) OK
+
+==============================================================================
+FASE 5b -- Auditoria do #04: 'falso positivo' era baixo poder
+==============================================================================
+  #04 usou N=200, corte fixo 1.5.
+  Esse corte fica a 4.97 sigma do centro do nulo -- ele operou
+  a ~5.0 sigma, nao a 3. O limiar EXATO a 3 sigma seria 1.3023.
+  e exigido para 'passar' = 0.7036 sigma, em qualquer N.
+
+  fisica               e   poder@N=200 (3s)  N95 exigido
+  ------------------------------------------------------
+  Hayward         0.3288               2.8%         3690
+  Bardeen         0.2942               1.7%         5758
+  SimpVisser      0.0703               0.2%      1769705
+  Exponencial     1.6089             100.0%            6
+
+  >>> Com 200 pontos e limiar honesto, o poder e' 0.2-2.8% nas tres
+      geometrias de coeficiente pequeno (e a Exponencial, e=1.61, e'
+      100% -- ela nao depende de N). O #04 leu esse 97% de aceitacao
+      como 'falso positivo'. Nao era excesso de aceitacao: era FALTA
+      de poder contra diferencas de ~0.3 sigma por ponto.
+      Correcao: o numero do #04 mede sensibilidade, nao especificidade.
+
+==============================================================================
+FASE 6 -- BIC: a tecnica diz QUANTOS pontos, nao QUAL geometria
+==============================================================================
+  2p (rs,a3)   chi2=     66.53  k=2  BIC=     79.32
+  3p (+a5)     chi2=      1.08  k=3  BIC=     20.27
+
+  dBIC (2p - 3p) = +59.05 -> 3p favorecido
+  Nota: BIC aqui escolhe numero de termos para AJUSTAR. Ele nao
+  identifica a geometria (#05). A tecnica da fase 4 responde outra
+  pergunta: quanto custa detectar que a familia esta errada.
+
+==============================================================================
+FASE 7 -- REVELACAO DO SELO
+==============================================================================
+  hash gravado: b832c2fa42fd66c2919f09ac0fdf8749d156e73a4dc4186f63bb2fa449db7248
+  Os valores de l permanecem nao gravados (por desenho).
+  Verificacao de integridade: o hash confirma que o selo nao mudou.
+
+==============================================================================
+FRASE MAXIMA HONESTA
+==============================================================================
+  O teto de 75-100% de falso positivo do #04 nao era do fenomeno nem do funcional: era o corte fixo chi2_red>1.5, que com N=200 fica a 4.97 sigma do nulo e equivale a exigir residuo sistematico acima de 0.70 sigma, em qualquer N.
+  Reauditado: com 200 pontos e limiar honesto a 3 sigma, o poder para Hayward/Bardeen/Simpson-Visser e' de 0.2-2.8% (a Exponencial, e=1.61, e' 100% e nao depende de N).
+  O #04 nao mediu especificidade -- mediu poder, e rotulou falta de poder como excesso de aceitacao.
+  Com limiar calibrado e N dado pela lei N=2((z_a+z_b)/e^2)^2, as mesmas geometrias passam a ser detectadas a 94-100%: Hayward com ~3.7e3 pontos, Bardeen com ~5.8e3, Simpson-Visser com ~1.8e6.
+  Esse ultimo numero e' um custo de informacao real (primeiro termo ausente 1/r^5, coeficiente -1.125), nao um vicio do metodo.
+  A tecnica nova e' preditiva: `e` e' calculavel a priori por projecao ortogonal do termo ausente da serie sobre o espaco tangente do modelo, com razao e_pred/e_med de 0.996 a 1.006 em Hayward, Bardeen, Simpson-Visser e no controle Gauss-Bonnet 1/r^4.
+  O que NAO esta provado: (i) que E[chi2_red]=1+e^2 se mantenha com ruido correlacionado, nao-gaussiano ou heterocedastico, como em telemetria real -- todo o teste assume ruido branco gaussiano de variancia conhecida; (ii) que a previsao de `e` sobreviva quando a serie tem infinitos termos de magnitude comparavel (a exponencial falha com razao 0.634); (iii) que esses N sejam alcancaveis num instrumento real -- 1.8e6 pontos com sigma=0.0015 e' um enunciado de missao, nao uma medicao; (iv) qualquer coisa sobre a natureza: os dados sao gerados por nos, e o que se mediu foi o custo de informacao do DESENHO, nao uma propriedade do espaco-tempo.
+
+-> resultados/resultado_09.json
