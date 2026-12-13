@@ -588,3 +588,62 @@ Tabela medida (Kerr exato, z deveria ser ~N(0,1)):
    Existe um numero de termos por nivel de ruido, e ele NAO e universal.
 3. Nao existe `nterm` otimo global: com sigma<=1e-5, 4 termos; com sigma>=1e-4,
    3 termos. Medido na fronteira do #06.
+
+## L28. Antes de aceitar um piso de precisao, procure a coordenada em que a lei e exata
+
+**Medido** em `experimento_07_linearizacao.py`, 2026-12-13.
+
+O #06 mediu um piso: `z = -94` com ruido zero, e precisava de 4 termos para
+funcionar em sigma <= 1e-5. Parecia limite de precisao do metodo.
+
+Nao era. A mesma lei, invertida, e exata:
+
+    Omega = sqrt(M)/(r^1.5 + a sqrt(M))     <- serie infinita em r
+    1/Omega = r^1.5/sqrt(M) + a             <- RETA, residuo 1.1e-14
+
+| | #06 (serie) | #07 (linearizado) |
+|---|---|---|
+| termos | 4 | **2** |
+| residuo com ruido zero | z = -94 sigma | **1.1e-14** |
+| sinal correto ate | 1e-5 | **3e-5** |
+| piso de truncamento | sim | **nao existe** |
+
+**Regra:** serie truncada e sintoma de base mal escolhida, nao de limite fisico.
+Antes de reportar um piso, teste se existe transformacao (inversao, log, mudanca
+de variavel) que torne a lei exata. Se existir, o piso era da coordenada.
+
+**Cuidado:** a transformacao pode trocar um problema por outro. Aqui a base
+linearizada tornou `gamma` (o termo de deformacao) fracamente identificavel —
+`sd(gamma) = 7.8` com ruido `1e-6`. O que sobreviveu robusto foi o intercepto,
+nao o teste de deformacao.
+
+## L29. Invariancia algebrica e mais forte que robustez numerica, e mais estreita
+
+**Medido** no mesmo experimento.
+
+O aviso da comissao IAS era: "o mapeamento de r gera degenerescencia entre r e a".
+Testado, e falso para erro MULTIPLICATIVO:
+
+| escala de r | a recuperado | desvio |
+|---|---|---|
+| 1.0 | 0.800000000000 | 1.8e-14 |
+| 0.9 | 0.800000000000 | 2.1e-14 |
+| 2.0 | 0.800000000000 | -1.8e-14 |
+| **10.0** | **0.800000000000** | **-1.8e-14** |
+
+Erro de escala de 10x em r nao move `a`. Nao e robustez numerica: e exatidao
+algebrica (`x = r^1.5 -> s^1.5 x` e absorvido pela inclinacao).
+
+Mas erro ADITIVO destroi:
+
+| offset em r | a recuperado |
+|---|---|
+| 0 | 0.8000 |
+| -0.5 | 3.1907 |
+| +0.5 | -1.6087 |
+
+**Regras:**
+1. Uma invariancia medidas com ordem de grandeza, nao so "funcionou na minha
+   faixa". Se for algebrica, vale em 10x, 100x, sem degradar.
+2. Toda invariancia tem um grupo. Escala nao e offset. Saber QUAL erro e
+   absorvido e o que permite dizer qual calibracao importa.

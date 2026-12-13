@@ -1,0 +1,25 @@
+[0m
+> build · deepseek/deepseek-v4-pro-0813
+#Q1 — Não é independente. É a mesma informação reembalada
+`C·A/B²=1` é uma identidade algébrica: com `A=√M, B=−aM, C=a²M^{1.5}`, vale `C·A/B² = a²M²/a²M² = 1`. A, B, C **são** os coeficientes da expansão que você já usa; o "novo teste" é só um funcional deles — um invariante adimensional que cancela a escala de M. Nenhum observável novo foi medido. Além disso: com 2 parâmetros (M,a) e 3 coeficientes, *sempre* existe 1 vínculo; você só escolheu expressá-lo. O teste é **necessário mas não suficiente**: qualquer família 2-parâmetros com o mesmo escalonamento em a e correções só em O(r⁻⁵)+ passa. E é cego à direção degenerada `B→B(1+δ), C→C(1+δ)²` (isto é, renormalização de a). "Teste novo" é overclaim.
+
+#Q2 — O piso z=−94 é viés sistemático puro, e invalida o teste
+A ruído zero não existe estatística: z=−94 é o termo r⁻⁶ omitido vazando em C. A covariância do lstsq modela **só ruído**; com σ→0 ela colapsa e z diverge. Regimes em que o teste está quebrado, que você não percebeu:
+- nterm=3 em σ=1e-5 já dá FP 100% — essa linha não mede falso positivo, mede **viés de truncamento**. Você misturou duas fontes de falha e chamou de FP.
+- Em σ=1e-6 **não existe nterm que funcione**: nterm=4 já tem z=−0.59 (viés de 0.6σ) e nterm=5 explode a variância (1.5→6.3, colinearidade). Sua precisão é limitada *por cima e por baixo* — red flag.
+
+Calibração correta: `σ_total² = σ_stat² + σ_trunc²`, com σ_trunc estimado do termo seguinte (ajuste nterm=5) ou por extrapolação de Richardson nterm=3→4. Não use s2 puro do lstsq quando o modelo é mal-especificado (e série truncada em range finito é sempre mal-especificada).
+
+#Q3 — O controle `k` não é honesto, e nem deforma o que você diz
+Expanda o denominador: `r^1.5 + a√M + a√M·k·r0²·r⁻²`. A correção k primeiro aparece em `O(r⁻⁵)`. Logo **A, B e C (até r⁻⁴·⁵) ficam inalterados em leading order**. k não deforma o acoplamento de spin B — injeta um termo r⁻⁵. A detecção só acontece por *aliasing*: r⁻⁵ cai entre r⁻⁴·⁵ e r⁻⁶ e projeta em C/D pela não-ortogonalidade no grid finito. Portanto o "poder 68%" é **artefato do design de regressão** (depende do grid e dos pesos), não sensibilidade física — no limite contínuo, com base ortogonal, o poder seria ~0. E você nunca tocou A (massa): deformações que separam massa kepleriana de massa de frame-dragging (comum em métricas efetivas) são invisíveis.
+
+#Q4 — Não, 0/200 não distingue de 0.5%
+Limite superior de 95% (Clopper-Pearson / regra de três): `3/n = 3/200 = 1.5%`. 0.5% **não** está excluído. Para afirmar "<1%" a 95% CL: 0 FP em ≈300 realizações; "<0.5%": ≈600. Ademais, seu FP é um **ponto** (uma geometria, uma σ), não uma taxa — não transfere para dados reais. E z é não-gaussiano em baixa SNR (`B²/A` é estimador viesado), então os limiares gaussianos dos testes de poder estão errados exatamente lá.
+
+#Q5 — Onde quebra em dados reais, e o que medir antes de publicar
+1. Ruído real é correlato/não-gaussiano (astrometria, relógios, forças não-gravitacionais): viola iid ⇒ s2 subestima ⇒ rejeições espúrias.
+2. Convergência da série no r físico: órbitas reais têm range finito e o pseudo-Newtoniano converge mal perto do ISCO.
+3. dOmega é par e morreu para o sinal de a; o fit real usa Ω único, que **reacopla a calibração absoluta de M** — anulando a blindagem de massa que z promete.
+4. Excentricidade, inclinação, precessão nodal (Lense-Thirring) e janela finita vazam no fit.
+
+Meça antes de publicar: (i) taxa de rejeição do Kerr **verdadeiro** vs. significância nominal numa grade (σ, nterm) — hoje a nterm=3 mostra que você não controla o erro tipo I; (ii) a FP como função de σ, não uma célula só; (iii) controles A-puro, B-puro, C-puro e o termo O(r⁻⁵), para mapear a manifold de detecção (onde o teste é cego); (iv) não-gaussianidade de z em baixa SNR.
