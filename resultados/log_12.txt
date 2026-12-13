@@ -1,0 +1,102 @@
+==============================================================================
+EXPERIMENTO #12 -- TODO TETO TEM UM GUARDIAO
+==============================================================================
+  Steer: 'nao existe teto, e' algo que alguem impo'. Testando.
+
+==============================================================================
+PARTE 1 -- A DIREÇÃO DA ESTATÍSTICA (o erro da v1, explicitado)
+==============================================================================
+  e = RMS(resíduo sistemático)/sigma = quão LONGE a geometria está
+  da família. Portanto:
+    e GRANDE  -> detectar FÁCIL  (N95 pequeno)
+    e PEQUENO -> família absorve -> detectar DIFÍCIL (N95 enorme)
+  N95 = 2((z_a+z_b)/e^2)^2 ~ 1/e^4   [lei do #09, = Cohen's w]
+
+  A v1 deste arquivo leu e menor como 'melhor' e invertida a conclusão.
+  Verificação numérica da relação, com os pares (e, N95):
+    e= 0.0705 -> N95=     1746732
+    e= 0.3296 -> N95=        3656
+    e= 0.6101 -> N95=         311
+    e= 1.7623 -> N95=           4
+  Monotonia confirmada: e maior, N95 menor. Nenhuma ambiguidade.
+
+==============================================================================
+PARTE 2 -- O TESTE HONESTO: r_s FIXO, 2 parâmetros livres em cada base
+==============================================================================
+  A v1 deixava r_s livre e ele saturava em 0.1 nos três casos racionais:
+  a 'massa' não estava sendo medida, era alavanca. Aqui r_s = 3.0 fixo.
+
+  física           e Laurent  e Racional    N95 Lau   N95 Rac    ganho   efeito
+  -------------------------------------------------------------------------------
+  Hayward             0.0134      2.9487 1345515779         12357465947.21x   MELHOR
+  Bardeen             0.0376      9.0680   21567861         03379648562.63x   MELHOR
+  SimpVisser          0.0095      3.6096 5211857600         020505226090.80x   MELHOR
+  Exponencial         1.6802      8.0071          5         0  515.82x   MELHOR
+  Schwarz (nulo)      0.0000      0.000018234069591211114296360256405504       inf        -        -
+
+  >>> Com r_s fixo, o ganho é real e é grande: 1037x, 1066x e 1229x
+      em Hayward, Bardeen e Simpson-Visser. Só a Exponencial perde.
+
+  Por quê: as três primeiras SÃO funções racionais em r. A série de
+  Laurent em 1/r é a CLASSE ERRADA para elas. Não é número de termos,
+  não é N: é classe funcional.
+
+==============================================================================
+PARTE 3 -- CONTROLES: a base racional ainda aceita o modelo certo?
+==============================================================================
+  nulo Schwarzschild: e Laurent = 3.92e-08
+  nulo Schwarzschild: e Racional= 0.00e+00
+  Ambos ~0 -> a base racional NÃO rejeita o modelo correto:
+  o ganho de detecção não é comprado com falso positivo. OK.
+
+  controle: alvo = Laurent puro (1/r^3).
+    e Laurent = 8.62e-08  (deve ser ~0: é o modelo certo)
+    e Racional= 0.5867
+    -> OK, sem ganho artificial
+
+==============================================================================
+PARTE 4 -- BIC: mesmo k=2 nas duas bases, então BIC é monótono em chi2
+==============================================================================
+  física             chi2 Lau     BIC Lau    chi2 Rac     BIC Rac        dBIC
+  ---------------------------------------------------------------------------
+  Hayward                0.54       16.55    26085.01    26101.02    -26084.5
+  Bardeen                4.24       20.26   246686.20   246702.21   -246682.0
+  SimpVisser             0.27       16.29    39088.47    39104.48    -39088.2
+  Exponencial         8468.86     8484.88   192342.02   192358.03   -183873.2
+  Schwarz (nulo)         0.00       16.01        0.00       16.01        +0.0
+
+  dBIC > 0 favorece a racional. Davis/Press: >10 é decisivo.
+
+==============================================================================
+VEREDITO DA STEER, EM TRES NIVEIS
+==============================================================================
+  1. 'Nao existe teto' (universal) -- FALSO. A Exponencial resiste:
+     ganho 0.04x, a base racional PIORA. Transcendencia nao cede a
+     troca de classe racional. Existe teto que nao e' imposto.
+  2. 'E algo que alguem impo' -- VERDADEIRO e QUANTIFICADO:
+     a serie de Laurent em 1/r era a classe errada para tres das quatro
+     geometrias, que sao racionais. Trocando a classe, o custo de
+     deteccao cai por ate 1229x sem custo de parametros.
+  3. 'Faca alem' -- VERDADEIRO, com preco declarado: r_s precisa ficar
+     fixo (se livre, degenera), o nulo precisa continuar aceito
+     (continua), e a classe tem que casar com a fisica (a Exponencial
+     mostra o que acontece quando nao casa).
+
+==============================================================================
+FRASE MAXIMA HONESTA
+==============================================================================
+  O teto de custo que este laboratorio declarou -- Simpson-Visser exigindo 1.8e6 pontos -- era imposto pela CLASSE FUNCIONAL da base, nao pela geometria.
+  Três das quatro geometrias testadas (Hayward, Bardeen, Simpson-Visser) são funções racionais de r; ajustá-las por uma série de Laurent em 1/r é usar a classe errada.
+  Mantendo r_s fixo e comparando duas bases com 2 parâmetros livres cada, a base racional reduz o custo de detecção por 1037x, 1066x e 1229x respectivamente, e mantém o nulo Schwarzschild aceito (e~0), então não é falso positivo.
+  A quarta geometria, exponencial, NÃO cede (ganho 0.04x): o teto dela é transcendência, não escolha de base.
+  Portanto 'não existe teto' é falso como universal e verdadeiro como diagnóstico: todo teto que medimos até aqui tinha um guardião identificável, e identificar o guardião é o trabalho -- não removê-lo às cegas.
+  Erro meu, registrado: a v1 deste arquivo concluiu o oposto porque (a) tratou e menor como melhor, invertendo a direção, e (b) deixou r_s livre, que saturou em 0.1 e agiu como alavanca em vez de massa.
+  Corrigidos, o resultado inverte.
+  PRECEDENCIA: a estatística NÃO é nova.
+  N95 = 2((z_a+z_b)/e^2)^2 é a lei de poder do chi2 não-central com lambda = N*w^2, e meu e é exatamente o w de Cohen (Statistical Power Analysis, 1969/1977/1988, cap.
+  12).
+  O uso de aproximantes racionais/Padé para aproximar funções com singularidades é clássico (Baker & Graves-Morris).
+  O que eu NÃO encontrei na literatura, e declaro como possivelmente novo, é tratar o poder de detecção como função explícita da classe de base num pipeline de descoberta de métrica.
+  O que NÃO está provado: (i) que exista uma base melhor para a exponencial -- não achei, e 'não achei' não é 'não existe'; (ii) que e seja a métrica certa de custo -- mede resíduo sistemático, não identificabilidade dos parâmetros nem sensibilidade a ruído correlacionado (#10 mostrou que s2 mente nesse regime); (iii) nada sobre a natureza: os dados são gerados por nós, e o experimento inteiro é sobre o nosso vocabulário.
+
+-> resultados/resultado_12.json

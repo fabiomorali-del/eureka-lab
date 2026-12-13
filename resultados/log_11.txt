@@ -1,0 +1,96 @@
+==============================================================================
+EXPERIMENTO #11 -- alpha: interpretacao e dependencia de base
+==============================================================================
+
+==============================================================================
+PARTE A -- O que e' alpha, e por que os tres experimentos nao falavam
+          da mesma coisa
+==============================================================================
+  exp02 (#02): f = alpha*r_s**2/r**2 + 1 - r_s/r
+  exp04 (#04): f = alpha/r**3 + 1 - r_s/r
+
+  Razao dos termos: (alpha/r^3) / (alpha*rs^2/r^2) = 1/(r*r_s**2)
+  => alpha_1/r3 = alpha_02 * rs^2 * r     (depende de r!)
+  Um 'alpha' sem a base declarada nao e' uma grandeza. E' um numero.
+
+  Reissner-Nordstrom: f = 1 - rs/r + Q^2/r^2
+  Identificando: Q^2 = alpha*rs^2  ->  Q = sqrt(alpha)*rs
+
+  Com alpha selado = 0.061858, rs = 3.0 km:
+    Q^2 = 0.556724 km^2
+    Q   = 0.746139 km
+    Q/M = 2Q/rs = 0.497426   (G=c=1)
+  Interpretacao: alpha = (Q/M)^2/4. E' carga ao quadrado, nao deformacao.
+
+  r+ = (rs/2)(1 + sqrt(1-4*alpha)).  Regimes:
+    alpha= -0.03450  r+=  3.1002  r-= -0.1002  1 horizonte, r+ > rs (Q^2<0: nao e' RN)
+    alpha= -0.03000  r+=  3.0875  r-= -0.0875  1 horizonte, r+ > rs (Q^2<0: nao e' RN)
+    alpha=  0.00000  r+=  3.0000  r-=  0.0000  Schwarzschild
+    alpha=  0.06186  r+=  2.8013  r-=  0.1987  2 horizontes (RN nao-extremo)
+    alpha=  0.20000  r+=  2.1708  r-=  0.8292  2 horizontes (RN nao-extremo)
+    alpha=  0.25000  r+=  1.5000  r-=  1.5000  EXTREMAL
+    alpha=  0.30000  r+=     nan  r-=     nan  SEM horizonte (singularidade nua)
+
+  >>> O prior do #02 (U(-0.03,+0.12)) corresponde a r+ >= 3.0875 km,
+      isto e', ao horizonte FORA da janela de validacao [3.1,60].
+      Correto. E' o limite de validade do modelo, nao um numero escolhido.
+
+==============================================================================
+PARTE B -- O custo depende da BASE, e o ranking INVERTE
+==============================================================================
+  e = rms(residuo sistematico)/sigma, SEM ruido, N=20000.
+  Se e depende da base, 'esta geometria e dificil' nao e' propriedade
+  da geometria.
+
+  fisica              1/r^2        1/r^3  1/r^2,1/r^4  1/r^3,1/r^5  1/r^2,1/r^3
+  -----------------------------------------------------------------------------
+  Hayward            0.8091       0.3288       0.0131       0.0419       0.0896
+  Bardeen            1.3216       0.2942       0.2776       0.0089       0.1084
+  SimpVisser         0.5496       0.0703       0.0951       0.0015       0.0259
+  Exponencial        0.1872       1.6089       0.0273       0.6386       0.0030
+
+  N95 = 2((z_a+z_b)/e^2)^2, por base:
+  fisica              1/r^2        1/r^3  1/r^2,1/r^4  1/r^3,1/r^5  1/r^2,1/r^3
+  -----------------------------------------------------------------------------
+  Hayward               101         3690   1477386127     14049416       670935
+  Bardeen                14         5758         7271   6939180458       312030
+  SimpVisser            473      1769758       5282208272309802948     95777619
+  Exponencial         35130            6     77481387          259 562075398551
+
+  ORDEM de dificuldade (facil -> dificil) por base:
+  (facil = e GRANDE; dificil = e pequeno. Ordenado por e decrescente.)
+    1/r^2 (RN, fisica)       Bardeen < Hayward < SimpVisser < Exponencial
+    1/r^3 (a do #04)         Exponencial < Hayward < Bardeen < SimpVisser
+    1/r^2,1/r^4              Bardeen < SimpVisser < Exponencial < Hayward
+    1/r^3,1/r^5              Exponencial < Hayward < Bardeen < SimpVisser
+    1/r^2,1/r^3              Bardeen < Hayward < SimpVisser < Exponencial
+
+  >>> A ORDEM INVERTE. Dois exemplos:
+      base 1/r^2: Bardeen e' a MAIS FACIL (1.3216, N=14)
+      base 1/r^3: Bardeen e' 3a de 4 (0.2942, N=5758)
+      base 1/r^2: Exponencial e' a MAIS DIFICIL (0.1872, N=35130)
+      base 1/r^3: Exponencial e' a MAIS FACIL (1.6089, N=6)
+
+  Confirma-se o #09 na BASE DELE: em 1/r^3, Simpson-Visser e' a mais
+  dificil (e=0.0703, N=1.77e6). O que nao sobrevive e' ler esse numero
+  como fato sobre a geometria: em 1/r^2 ela e' 3a de 4 com N=473.
+
+==============================================================================
+PARTE C -- Teste de regressao (falha se alguem reintroduzir o erro)
+==============================================================================
+  max|f_1/r^2(alpha=0.06) - f_1/r^3(alpha=0.06)| = 0.050903
+  Nao sao a mesma funcao. Se alguem escrever 'a familia do #02' como
+  alpha/r^3, este teste detecta.
+  OK: as duas bases permanecem distintas.
+
+==============================================================================
+FRASE MAXIMA HONESTA
+==============================================================================
+  Na base 1/r^2 que o #02 de fato usou, alpha e' (Q/M)^2/4 -- o quadrado da razao carga/massa em Reissner-Nordstrom, com Q=0.7461 km para o alpha selado -- e o limite de validade e' alpha=1/4 (horizonte extremo), acima do qual nao ha horizonte.
+  O #04 e o #09, porem, mediram um coeficiente de 1/r^3 e o chamaram de 'a familia do #02'; sao grandezas de dimensoes diferentes (alpha_1/r3 = alpha_02*rs^2*r), e todos os numeros daqueles dois experimentos descrevem um problema estatistico distinto do #02.
+  Medido agora: o custo de informacao nao e' propriedade da geometria, e' propriedade da geometria x base.
+  Com 1/r^2 (a do #02), Hayward/Bardeen/Simpson-Visser custam 101/14/473 pontos e a Exponencial 35130; com 1/r^3 (a do #04), a ordem praticamente inverte: a Exponencial passa a ser a mais facil (6 pontos) e Simpson-Visser a mais dificil (1.77e6).
+  A frase 'Simpson-Visser exige 1.8e6 pontos', do #09, esta correta na base dele e NAO deve ser lida como fato sobre a geometria: em 1/r^2 ela custa 473.
+  O que NAO esta provado: (i) que alguma dessas bases seja a fisicamente correta para uma metrica qualquer -- todas sao aproximadores de Laurent, e escolher a que minimiza e^2 e' uma forma de sobreajuste de base que eu nao quantifiquei aqui; (ii) que a interpretacao de alpha como carga sobreviva a correcoes de ordem superior (na base 1/r^3 ele nao e' carga); (iii) nada sobre a natureza -- os dados sao gerados por nos, e o que se mediu foi a consistencia interna do nosso vocabulario e do nosso custo, nao uma propriedade do espaco-tempo.
+
+-> resultados/resultado_11.json

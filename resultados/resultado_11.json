@@ -1,0 +1,160 @@
+{
+  "experimento": 11,
+  "titulo": "O que e' alpha, e de quem e' o custo (base, nao geometria)",
+  "timestamp": "2026-12-13T17:47:02.311316+00:00",
+  "config": {
+    "RS": 3.0,
+    "SIGMA": 0.0015,
+    "alpha_selado": 0.06185823479810308,
+    "r": "geomspace(3.05,60.0)"
+  },
+  "a_interpretacao": {
+    "termo_exp02": "alpha*r_s**2/r**2 + 1 - r_s/r",
+    "termo_exp04": "alpha/r**3 + 1 - r_s/r",
+    "Q": 0.7461394730095223,
+    "Q2": 0.5567241131829277,
+    "QM": 0.49742631533968157,
+    "horizontes": [
+      {
+        "alpha": -0.0345,
+        "r+": 3.1001562423713507,
+        "r-": -0.10015624237135046,
+        "regime": "1 horizonte, r+ > rs (Q^2<0: nao e' RN)"
+      },
+      {
+        "alpha": -0.03,
+        "r+": 3.087450786638754,
+        "r-": -0.0874507866387545,
+        "regime": "1 horizonte, r+ > rs (Q^2<0: nao e' RN)"
+      },
+      {
+        "alpha": 0.0,
+        "r+": 3.0,
+        "r-": 0.0,
+        "regime": "Schwarzschild"
+      },
+      {
+        "alpha": 0.06185823479810308,
+        "r+": 2.8012593464859616,
+        "r-": 0.19874065351403825,
+        "regime": "2 horizontes (RN nao-extremo)"
+      },
+      {
+        "alpha": 0.2,
+        "r+": 2.1708203932499366,
+        "r-": 0.8291796067500632,
+        "regime": "2 horizontes (RN nao-extremo)"
+      },
+      {
+        "alpha": 0.25,
+        "r+": 1.5,
+        "r-": 1.5,
+        "regime": "EXTREMAL"
+      },
+      {
+        "alpha": 0.3,
+        "r+": NaN,
+        "r-": NaN,
+        "regime": "SEM horizonte (singularidade nua)"
+      }
+    ]
+  },
+  "b_base": {
+    "e_por_base": {
+      "Hayward": {
+        "1/r^2 (RN, fisica)": 0.8091002606242536,
+        "1/r^3 (a do #04)": 0.32883303554025933,
+        "1/r^2,1/r^4": 0.01307290722163449,
+        "1/r^3,1/r^5": 0.04186307361820335,
+        "1/r^2,1/r^3": 0.08955206366621503
+      },
+      "Bardeen": {
+        "1/r^2 (RN, fisica)": 1.3216020294118853,
+        "1/r^3 (a do #04)": 0.29422602033476064,
+        "1/r^2,1/r^4": 0.2775532751978864,
+        "1/r^3,1/r^5": 0.008880115974960901,
+        "1/r^2,1/r^3": 0.1084417962544918
+      },
+      "SimpVisser": {
+        "1/r^2 (RN, fisica)": 0.5496231161464473,
+        "1/r^3 (a do #04)": 0.07026956027167455,
+        "1/r^2,1/r^4": 0.09506967441339852,
+        "1/r^3,1/r^5": 0.0015112592967568017,
+        "1/r^2,1/r^3": 0.025907748576944983
+      },
+      "Exponencial": {
+        "1/r^2 (RN, fisica)": 0.1872088286218052,
+        "1/r^3 (a do #04)": 1.6089015205773007,
+        "1/r^2,1/r^4": 0.027317838695213363,
+        "1/r^3,1/r^5": 0.6385832843895779,
+        "1/r^2,1/r^3": 0.002960036312909829
+      }
+    },
+    "N95_por_base": {
+      "Hayward": {
+        "1/r^2 (RN, fisica)": 100.68699242037607,
+        "1/r^3 (a do #04)": 3690.463942289331,
+        "1/r^2,1/r^4": 1477386127.29395,
+        "1/r^3,1/r^5": 14049416.486315725,
+        "1/r^2,1/r^3": 670934.8324185843
+      },
+      "Bardeen": {
+        "1/r^2 (RN, fisica)": 14.144250694166521,
+        "1/r^3 (a do #04)": 5757.824486244577,
+        "1/r^2,1/r^4": 7271.052940597777,
+        "1/r^3,1/r^5": 6939180457.93636,
+        "1/r^2,1/r^3": 312029.6915627127
+      },
+      "SimpVisser": {
+        "1/r^2 (RN, fisica)": 472.8493239030062,
+        "1/r^3 (a do #04)": 1769757.6133340658,
+        "1/r^2,1/r^4": 528219.836403836,
+        "1/r^3,1/r^5": 8272309802947.852,
+        "1/r^2,1/r^3": 95777619.26045053
+      },
+      "Exponencial": {
+        "1/r^2 (RN, fisica)": 35129.94171078473,
+        "1/r^3 (a do #04)": 6.439688854723528,
+        "1/r^2,1/r^4": 77481387.18164128,
+        "1/r^3,1/r^5": 259.48517330657563,
+        "1/r^2,1/r^3": 562075398550.6039
+      }
+    },
+    "ordens": {
+      "1/r^2 (RN, fisica)": [
+        "Bardeen",
+        "Hayward",
+        "SimpVisser",
+        "Exponencial"
+      ],
+      "1/r^3 (a do #04)": [
+        "Exponencial",
+        "Hayward",
+        "Bardeen",
+        "SimpVisser"
+      ],
+      "1/r^2,1/r^4": [
+        "Bardeen",
+        "SimpVisser",
+        "Exponencial",
+        "Hayward"
+      ],
+      "1/r^3,1/r^5": [
+        "Exponencial",
+        "Hayward",
+        "Bardeen",
+        "SimpVisser"
+      ],
+      "1/r^2,1/r^3": [
+        "Bardeen",
+        "Hayward",
+        "SimpVisser",
+        "Exponencial"
+      ]
+    }
+  },
+  "c_regressao": {
+    "divergencia_max": 0.0509033203125
+  },
+  "frase_honesta": "Na base 1/r^2 que o #02 de fato usou, alpha e' (Q/M)^2/4 -- o quadrado da razao carga/massa em Reissner-Nordstrom, com Q=0.7461 km para o alpha selado -- e o limite de validade e' alpha=1/4 (horizonte extremo), acima do qual nao ha horizonte. O #04 e o #09, porem, mediram um coeficiente de 1/r^3 e o chamaram de 'a familia do #02'; sao grandezas de dimensoes diferentes (alpha_1/r3 = alpha_02*rs^2*r), e todos os numeros daqueles dois experimentos descrevem um problema estatistico distinto do #02. Medido agora: o custo de informacao nao e' propriedade da geometria, e' propriedade da geometria x base. Com 1/r^2 (a do #02), Hayward/Bardeen/Simpson-Visser custam 101/14/473 pontos e a Exponencial 35130; com 1/r^3 (a do #04), a ordem praticamente inverte: a Exponencial passa a ser a mais facil (6 pontos) e Simpson-Visser a mais dificil (1.77e6). A frase 'Simpson-Visser exige 1.8e6 pontos', do #09, esta correta na base dele e NAO deve ser lida como fato sobre a geometria: em 1/r^2 ela custa 473. O que NAO esta provado: (i) que alguma dessas bases seja a fisicamente correta para uma metrica qualquer -- todas sao aproximadores de Laurent, e escolher a que minimiza e^2 e' uma forma de sobreajuste de base que eu nao quantifiquei aqui; (ii) que a interpretacao de alpha como carga sobreviva a correcoes de ordem superior (na base 1/r^3 ele nao e' carga); (iii) nada sobre a natureza -- os dados sao gerados por nos, e o que se mediu foi a consistencia interna do nosso vocabulario e do nosso custo, nao uma propriedade do espaco-tempo."
+}

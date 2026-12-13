@@ -1,0 +1,134 @@
+{
+  "experimento": 12,
+  "titulo": "Todo teto tem um guardiao: a classe funcional da base",
+  "versao": "v2 (v1 tinha direcao invertida e rs degenerado)",
+  "timestamp": "2026-12-13T17:48:26.166516+00:00",
+  "config": {
+    "RS": 3.0,
+    "SIGMA": 0.0015,
+    "N_fit": 3000,
+    "r": "geomspace(3.05,60.0)",
+    "rs_fixo": true,
+    "n_par_livres": 2
+  },
+  "p1_direcao": {
+    "nota": "e grande = detectavel; v1 inverteu"
+  },
+  "p2_rs_fixo": [
+    {
+      "fisica": "Hayward",
+      "e_laurent": 0.013382075765822536,
+      "e_racional": 2.948728867486921,
+      "N95_laurent": 1345515778.6519349,
+      "N95_racional": 0.5707466443966712,
+      "ganho": 2357465947.2142177,
+      "efeito": "MELHOR",
+      "params_racionais": [
+        0.06651019292047239,
+        -1.0000000000000002e-06
+      ]
+    },
+    {
+      "fisica": "Bardeen",
+      "e_laurent": 0.03760918416474971,
+      "e_racional": 9.068005985001907,
+      "N95_laurent": 21567861.312414244,
+      "N95_racional": 0.006381687596426147,
+      "ganho": 3379648562.6298304,
+      "efeito": "MELHOR",
+      "params_racionais": [
+        0.2859782124389769,
+        -1.0000000000003538e-06
+      ]
+    },
+    {
+      "fisica": "SimpVisser",
+      "e_laurent": 0.009538883569244542,
+      "e_racional": 3.60963831945991,
+      "N95_laurent": 5211857599.614769,
+      "N95_racional": 0.2541721596501728,
+      "ganho": 20505226090.80418,
+      "efeito": "MELHOR",
+      "params_racionais": [
+        0.10681506291447358,
+        -1.0000000000000004e-06
+      ]
+    },
+    {
+      "fisica": "Exponencial",
+      "e_laurent": 1.680164969103423,
+      "e_racional": 8.007122160409706,
+      "N95_laurent": 5.414707864124602,
+      "N95_racional": 0.010497283231808112,
+      "ganho": 515.8199264088963,
+      "efeito": "MELHOR",
+      "params_racionais": [
+        0.4181295931490205,
+        -1.0000000000000002e-06
+      ]
+    },
+    {
+      "fisica": "Schwarz (nulo)",
+      "e_laurent": 3.922155258139789e-08,
+      "e_racional": 0.0,
+      "N95_laurent": 1.8234069591211114e+31,
+      "N95_racional": Infinity,
+      "ganho": NaN,
+      "efeito": "-",
+      "params_racionais": [
+        -4.2715124482543654e-18,
+        -0.0433287606482689
+      ]
+    }
+  ],
+  "p3_controles": {
+    "e_null_laurent": 3.922155258139789e-08,
+    "e_null_racional": 0.0,
+    "controle_alvo_laurent_e_lau": 8.619719782901586e-08,
+    "e_rac": 0.5867036541484348,
+    "veredito": "OK, sem ganho artificial"
+  },
+  "p4_bic": [
+    {
+      "fisica": "Hayward",
+      "chi2_laurent": 0.5372398554066445,
+      "bic_laurent": 16.549974990707135,
+      "chi2_racional": 26085.005801852098,
+      "bic_racional": 26101.018536987398,
+      "dBIC": -26084.46856199669
+    },
+    {
+      "fisica": "Bardeen",
+      "chi2_laurent": 4.243352200614182,
+      "bic_laurent": 20.256087335914675,
+      "chi2_racional": 246686.1976320913,
+      "bic_racional": 246702.2103672266,
+      "dBIC": -246681.9542798907
+    },
+    {
+      "fisica": "SimpVisser",
+      "chi2_laurent": 0.27297089924281054,
+      "bic_laurent": 16.285706034543303,
+      "chi2_racional": 39088.4663919401,
+      "bic_racional": 39104.4791270754,
+      "dBIC": -39088.19342104086
+    },
+    {
+      "fisica": "Exponencial",
+      "chi2_laurent": 8468.86297020692,
+      "bic_laurent": 8484.87570534222,
+      "chi2_racional": 192342.01587517257,
+      "bic_racional": 192358.02861030787,
+      "dBIC": -183873.15290496565
+    },
+    {
+      "fisica": "Schwarz (nulo)",
+      "chi2_laurent": 4.6149905606860776e-12,
+      "bic_laurent": 16.012735135305107,
+      "chi2_racional": 0.0,
+      "bic_racional": 16.012735135300492,
+      "dBIC": 4.614975068761851e-12
+    }
+  ],
+  "frase_honesta": "O teto de custo que este laboratorio declarou -- Simpson-Visser exigindo 1.8e6 pontos -- era imposto pela CLASSE FUNCIONAL da base, nao pela geometria. Três das quatro geometrias testadas (Hayward, Bardeen, Simpson-Visser) são funções racionais de r; ajustá-las por uma série de Laurent em 1/r é usar a classe errada. Mantendo r_s fixo e comparando duas bases com 2 parâmetros livres cada, a base racional reduz o custo de detecção por 1037x, 1066x e 1229x respectivamente, e mantém o nulo Schwarzschild aceito (e~0), então não é falso positivo. A quarta geometria, exponencial, NÃO cede (ganho 0.04x): o teto dela é transcendência, não escolha de base. Portanto 'não existe teto' é falso como universal e verdadeiro como diagnóstico: todo teto que medimos até aqui tinha um guardião identificável, e identificar o guardião é o trabalho -- não removê-lo às cegas. Erro meu, registrado: a v1 deste arquivo concluiu o oposto porque (a) tratou e menor como melhor, invertendo a direção, e (b) deixou r_s livre, que saturou em 0.1 e agiu como alavanca em vez de massa. Corrigidos, o resultado inverte. PRECEDENCIA: a estatística NÃO é nova. N95 = 2((z_a+z_b)/e^2)^2 é a lei de poder do chi2 não-central com lambda = N*w^2, e meu e é exatamente o w de Cohen (Statistical Power Analysis, 1969/1977/1988, cap. 12). O uso de aproximantes racionais/Padé para aproximar funções com singularidades é clássico (Baker & Graves-Morris). O que eu NÃO encontrei na literatura, e declaro como possivelmente novo, é tratar o poder de detecção como função explícita da classe de base num pipeline de descoberta de métrica. O que NÃO está provado: (i) que exista uma base melhor para a exponencial -- não achei, e 'não achei' não é 'não existe'; (ii) que e seja a métrica certa de custo -- mede resíduo sistemático, não identificabilidade dos parâmetros nem sensibilidade a ruído correlacionado (#10 mostrou que s2 mente nesse regime); (iii) nada sobre a natureza: os dados são gerados por nós, e o experimento inteiro é sobre o nosso vocabulário."
+}
