@@ -92,9 +92,32 @@ EUREKA_ALLOW_BROWSER=1 python script.py
 | `EUREKA_ALLOW_BROWSER=1` | `webbrowser.open` volta ao original |
 | Chrome real aberto durante os testes | **nenhum** |
 
+## Correções aplicadas por outro ângulo (commit `43c1da0`, agente Thorne)
+
+A verificação cruzada deste documento expôs que `egraph_classes.py` tinha **três
+bugs simultâneos**, e o primeiro mascarava os outros dois. Corrigidos em
+`43c1da0`:
+
+| bug | sintoma | correção |
+|---|---|---|
+| **BUG-1** `:75` `E(i64(i + j))` | `AssertionError` no registro de `REGRAS_BASICAS` — morria no `@eg.register`, não em runtime | `E(i + j)`; `i, j` já são `i64` |
+| **BUG-2** `check(ea == eb)` sem `let` | falhava **sempre**, inclusive com os dois lados idênticos: as expressões não pertenciam a e-graph nenhum | `ea = eg.let("ea", ea)` antes do `saturate` |
+| **BUG-3** falta `a*(b/c) → (a*b)/c` | `(r-k)/r == 1-k/r` não prova | **não corrigido, documentado**: a regra dispara panic de overflow `i64` (`ESCALA=1e6`, dobra de constantes chega a 1e12 e estoura 2^63) |
+
+**Verificado por mim, independentemente:** `python test_egraph_classes.py` passa
+com 4/4 dentro da gramática (`2+r==r+2`, `2*(r+3)==2*r+6`, e dois negativos
+corretamente recusados).
+
+**O limite do BUG-3 é o que importa para o Eureka:** testei `1+1/r` vs `(r+1)/r`
+e `1/r+1/r` vs `2/r` — ambos dão `False`. Não é regressão, é a gramática. A
+tradução de `(r+1)/r` vira `E1000000/r * (E1000000 + r)`, e sem
+`a*(b/c) → (a*b)/c` não há como fechar. Ou seja: **qualquer identidade racional
+do tipo `1 - k/r` só é provável se for escrita na forma já distribuída**.
+
 ## A lição
 
 Dois níveis, e os dois são necessários:
+
 
 1. **Na origem:** nunca confiar em default de biblioteca que tenha efeito
    externo. `visualize=True` num loop O(n²) é 91 abas.
