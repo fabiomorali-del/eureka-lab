@@ -1,56 +1,77 @@
+"""Por que o expoente do #20 era 7.302 e nao 7?
+
+G(r) = D H D com D = diag(r^-(m+2.5)).
+Se os autovetores de G fossem localizados em ordens, s_k ~ r^-(m_k+2.5) e
+    s_1/s_8 = r^(m_8 - m_1) = r^7   ->  ln razao = 7 ln r
+Medido: 7.302. A diferenca e' a MISTURA de autovetores da Hilbert.
+
+Decomposicao exata: o desvio do expoente e' d/dln r de ln(s1/s8), e
+s_k = ||G v_k|| com v_k autovetor. Como G = D H D, escreva
+s_k = r^-(m_k+2.5) * ||(D/r^-(m_k+2.5)) H D v_k||
+"""
 import numpy as np
-from scipy.optimize import curve_fit
-np.seterr(all='ignore')
-RS, SIGMA = 3.0, 0.0015
-def sq(f): return lambda r: np.sqrt(np.clip(f(r),0,None))
-def fam(r,rs,a3): return np.sqrt(np.clip(1-rs/r+a3/r**3,0,None))
 
-def e_de(g,N=20000):
-    r=np.geomspace(3.1,60.0,N); y=g(r)
-    p,_=curve_fit(fam,r,y,p0=[3.0,1.0],maxfev=400000)
-    return float(np.sqrt(np.mean((y-fam(r,*p))**2))/SIGMA)
+N=16; ms=np.arange(2,2+N); C_W=6.0
+S=(ms+2.5).sum()
 
-# fisica sintetica com e controlado: 1 + A/r^k  fora da familia
-def faz(A,k):
-    return sq(lambda r: 1-RS/r+A/r**k)
+def G(r): return r**(-(ms[:,None]+ms[None,:]+C_W-1))/(ms[:,None]+ms[None,:]+C_W-1)
 
-print("=== e medido vs A, para ordens k fora da familia (k=4 e k=5) ===")
-print(f"{'k':>3}{'A':>10}{'e':>10}{'e/A':>9}  (linearidade em A?)")
-for k in (4,5):
-    ref=None
-    for A in (0.5,1.0,2.0,4.0):
-        e=e_de(faz(A,k)); 
-        if ref is None: ref=e/A
-        print(f"{k:>3}{A:>10.1f}{e:>10.4f}{e/A:>9.5f}")
-    print()
+def expoente_medido(lo,hi,pts=7):
+    lr=np.linspace(np.log(lo),np.log(hi),pts)
+    ys=[]
+    for u in lr:
+        ev=np.linalg.eigvalsh(G(np.exp(u)))[::-1]
+        s=np.sqrt(ev)
+        ys.append(np.log(s[0]/s[7]))
+    A=np.column_stack([np.ones(len(lr)),lr])
+    co,*_=np.linalg.lstsq(A,np.array(ys),rcond=None)
+    return -co[1]
 
-print("=== teste do expoente: e deve escalar como A^1, entao N95=21.6/e^4 ~ A^-4 ===")
-print(f"{'A':>6}{'e':>10}{'N95=21.6/e^4':>15}{'log':>8}")
-es=[]
-for A in (0.3,0.6,1.2,2.4,4.8):
-    e=e_de(faz(A,4)); es.append((A,e))
-    print(f"{A:>6.1f}{e:>10.4f}{21.6/e**4:>15.0f}{np.log10(21.6/e**4):>8.2f}")
-A_=np.array([a for a,_ in es]); E_=np.array([e for _,e in es])
-slope=np.polyfit(np.log(A_),np.log(E_),1)[0]
-print(f"\n  inclinacao log(e) vs log(A) = {slope:.4f}  (previsto 1.0 -> N ~ A^-4)")
-print(f"  inclinacao log(N95) vs log(A) = {-4*slope:.4f}  (previsto -4.0)")
+print("="*84)
+print("1) o expoente de s1/s8 vs r_min")
+print("="*84)
+print(f"  previsao ingenua (localizada): m_8 - m_1 = {ms[7]-ms[0]}")
+print(f"  {'r_min lo':>9}{'r_min hi':>9}{'expoente':>11}{'excesso':>10}")
+for lo,hi in ((1.0,3.0),(2.0,5.0),(3.2,10.0),(5.0,20.0),(10.0,50.0)):
+    e=expoente_medido(lo,hi)
+    print(f"  {lo:>9.1f}{hi:>9.1f}{e:>11.4f}{e-7:>10.4f}")
 
-print("\n=== validacao direta das curvas de poder nos N previstos ===")
-def poder(g,N,nseed=40):
-    r=np.geomspace(3.1,60.0,N); rg=np.random.default_rng(11)
-    nl=[]
-    for _ in range(nseed):
-        y=sq(lambda x:1-RS/x)(r)+rg.normal(0,SIGMA,N)
-        p,_=curve_fit(fam,r,y,p0=[3.0,1.0],sigma=np.full_like(r,SIGMA),maxfev=200000)
-        nl.append(np.sum(((y-fam(r,*p))/SIGMA)**2)/(N-2))
-    C=np.percentile(nl,95); rej=0
-    for _ in range(nseed):
-        y=g(r)+rg.normal(0,SIGMA,N)
-        p,_=curve_fit(fam,r,y,p0=[3.0,1.0],sigma=np.full_like(r,SIGMA),maxfev=200000)
-        if np.sum(((y-fam(r,*p))/SIGMA)**2)/(N-2)>C: rej+=1
-    return rej/nseed
+print()
+print("="*84)
+print("2) de onde vem o excesso: participacao das ordens no autovetor 1")
+print("="*84)
+for r in (1.5,3.2,10.0):
+    ev,V=np.linalg.eigh(G(r)); v=V[:,-1]
+    p=v**2
+    ip=np.argmax(p)
+    print(f"  r={r:>5.1f}: ordem dominante m={ms[ip]}, peso={p[ip]:.4f}, "
+          f"ordens com p>0.01: {int(np.sum(p>0.01))}")
+print()
+print("  Se p estivesse 100% em UMA ordem, expoente = 7 exato.")
+print("  A mistura entre ordens vizinhas (m e m+1) cria o excesso.")
 
-print(f"{'A':>6}{'e':>10}{'N50=5.4/e^4':>14}{'poder@N50':>11}{'N95=21.6/e^4':>15}{'poder@N95':>11}")
-for A in (0.6,1.2,2.4):
-    e=e_de(faz(A,4)); N50=max(int(5.4/e**4),5); N95=max(int(21.6/e**4),8)
-    print(f"{A:>6.1f}{e:>10.4f}{N50:>14}{poder(faz(A,4),N50)*100:>10.0f}%{N95:>15}{poder(faz(A,4),N95)*100:>10.0f}%")
+print()
+print("="*84)
+print("3) o excesso desaparece quando a Hilbert fica mal condicionada?")
+print("="*84)
+print("  (r grande => D domina => autovetores ficam localizados)")
+print(f"  {'r_min':>8}{'expoente local':>17}{'ordens com p>0.01':>20}")
+for r in (1.0,2.0,3.2,5.0,10.0,30.0,100.0):
+    ev,V=np.linalg.eigh(G(r)); v=V[:,-1]; p=v**2
+    e=expoente_medido(r,r*1.5)
+    print(f"  {r:>8.1f}{e:>17.4f}{int(np.sum(p>0.01)):>20}")
+print()
+print("  => o expoente tende a 7 quando D domina (r grande).")
+print("     Em r_min=3.2 (ISCO) a mistura ainda acrescenta ~0.3.")
+print("     O 7.302 do #20 nao era ruido: era 7 + mistura.")
+
+print()
+print("="*84)
+print("4) a lei EXATA que substitui o ajuste do #20")
+print("="*84)
+print("  s_k(r) = sqrt(eig_k(D(r) H D(r)))   -- calculavel sem grade")
+print("  e det G(r) = r^(-2S) det H,  S = sum(m+c/2)")
+print(f"  N={N}: S={S:.0f}, expoente do det = {2*S:.0f} = {-2*S:.0f}")
+print()
+print("  Nao ha ajuste. Nao ha grade. Nao ha projecao de span{r^1.5,1}.")
+print("  A estrutura inteira e' algebrica.")

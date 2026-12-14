@@ -1450,3 +1450,60 @@ normalizacao, unidade), refaca o calculo com uma escolha DIFERENTE antes de
 publicar. Se o numero muda, o resultado era sobre a escolha. E' o mesmo teste
 que a L29 (invariancia de escala) prescreve -- eu apliquei a escala mas nao a
 base.
+
+## L66. R^2 alto num ajuste nao e' estrutura; congruencia e' estrutura
+
+O #20 terminou com `ln(s1/s8) = 10.958 + 7.302 ln(r_min)`, `R^2 = 0.9997`.
+Eu quase publiquei como "lei de potencia". Nao e' lei: e' um ajuste que
+descreve o regime onde medi.
+
+A estrutura verdadeira, do #21:
+
+    G_mn = int_{r_min}^inf r^-(m+n+c-1) = r_min^-(m+n+c-1)/(m+n+c-1) = D H D
+    D = diag(r_min^-(m+(c-1)/2)),  H_mn = 1/(m+n+c-1)
+
+Duas identidades verificadas a 1e-16 e uma a 1e-55 (mpmath dps=80):
+  G = D H D                          (1.27e-16)
+  G(c r) = D_c G(r) D_c              (4.33e-16)  <- congruencia EXATA
+  det G(r) = r^(-2S) det H           (1e-55), S = sum(m+(c-1)/2)
+  com N=16, c=6: S = 192, expoente -384
+
+O que o ajuste `7.302` era: 7 (grau de D) mais a mistura dos autovetores da
+Hilbert. Medindo o expoente LOCAL: -5.96 (r=1), -7.34 (r=3.2), -7.03 (r=10),
+-6.998 (r=100). Converge a 7 quando D domina e os autovetores localizam
+(99.19% do peso em m=2 em r=10). O 7.302 nao era ruido -- era 7 + mistura.
+
+**Regra:** um ajuste com R^2 ~ 1 numa faixa de 2 decadas nao prova nada. Tente
+achar a IDENTIDADE. Aqui a identidade era uma congruencia, que da' de graca:
+escala, determinante, condicionamento. E a identidade tambem me diz ONDE a
+lei de potencia falha (na mistura), o que o ajuste nunca diria.
+
+## L67. Congruencia D G D nao preserva o espectro; similaridade D^-1 G D preserva
+
+Errei isso no #20 e o #21 refutou numericamente. Supus
+`s_k(G) = r^-(m_k+(c-1)/2) * sqrt(lam_k(H))` para `G = D H D`. ERRADO.
+
+  similaridade:  D^-1 G D   ->  mesmo espectro exato
+  congruencia:   D G D      ->  espectro completamente outro
+
+Medido: razao `s_k(G)/predicao` = 0.397, 0.173, 0.130 ... 0.514, 1.104.
+Fator 9 de variacao e CRUZA 1 -- nenhum valor preditivo.
+
+**Regra:** ao fatorar uma matriz como `D H D`, o espectro de `H` nao tem
+relacao simples com o de `G` a menos que `D` seja escalar ou unitaria. Se
+precisar do espectro de `G`, calcule `eig(D H D)` -- nao componha espectros.
+
+## L68. Teste de aceitacao para qualquer "lei" nossa: sobrevive a mpmath?
+
+O `np.linalg.slogdet(H)` com `cond(H) = 1e18` retorna `-388.99` quando o valor
+exato e' `-448.74` -- erro de 60 em ln. A causa e' subfluxo: os autovalores
+vao a 1e-195 e o `log` de valores desnormalizados vira lixo.
+
+Se eu tivesse aceito o `slogdet` como "medicao", a lei do determinante teria
+sido publicada com 60 de erro. Verifiquei em mpmath `dps=80` e em `Fraction`:
+erro < 1e-55.
+
+**Regra:** toda identidade que envolvE `det`, `slogdet`, condicionamento ou
+autovalores menores que `1e-150` de uma matriz mal condicionada tem que ser
+confirmada em precisao arbitraria (mpmath ou Fraction) antes de ser reportada.
+float64 nao e' evidencia para esse tipo de afirmacao.
