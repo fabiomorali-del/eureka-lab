@@ -1620,3 +1620,56 @@ Duas previsoes minhas morreram no caminho (`rho -> 1/r^2` e `rho -> C/r`).
 vem do espectro de `H` composto com `D` (L67). Vem de reler `D H D` como o
 MESMO problema num dominio reescalonado. Procure a releitura geometrica antes
 de tentar algebra espectral.
+
+## L74. A constante de Widom depende do DESLOCAMENTO dos expoentes
+
+No #23 eu escrevi `rho_inf ~ min(1/(4r), (sqrt2-1)^2)` e o segundo termo estava
+errado: `(sqrt2-1)^2 = 0.171573` e' a constante para expoentes `0..n-1`. Nossa
+familia e' `2..n+1`. Medido:
+
+    a (deslocamento)    rho em r=1
+    0.0                 0.550003
+    1.0                 0.424731
+    2.0                 0.367333      <- o nosso caso
+    3.0                 0.329840
+
+**Regra:** antes de citar uma constante assintotica da literatura, confira que
+a FAMILIA e' a mesma -- deslocamento de indice, peso, dominio. `(sqrt2-1)^n`
+decorado e' uma armadilha: vale para Hilbert `1/(i+j-1)`, nao para `1/(i+j+5)`.
+
+## L75. rho * r_min -> 1/4: a taxa e' a CAPACIDADE do intervalo
+
+Depois de derrubar o #23, o invariante que sobrou e' mais simples:
+
+    rho * r_min -> 1/4 = Cap([0,1])
+
+    r_min   rho*r      desvio de 0.25
+    1.00    0.3124413   +0.0624413
+    2.00    0.2587383   +0.0087383
+    3.20    0.2512095   +0.0012095
+    10.00   0.2476685   -0.0023315
+    25.00   0.2475717   -0.0024283
+
+Desvio <=5% em r in [1,40]. Positivo para r<~3.5, negativo depois.
+
+Caveat que impede chamar de lei: `rho*r` DEPENDE DE n (janela de ordens):
+r=2.0 -> n=20: 0.2386, n=30: 0.2527, n=40: 0.2587, n=50: 0.2618. Variacao 3%.
+Entao e' "valor + correcao de janela", nao limite puro.
+
+**Regra:** antes de declarar `X -> constante`, varia TODOS os parametros que nao
+estao na formula. Eu quase reportei 1/4 como limite tendo variado so' `r_min`;
+ao variar `n` o valor move 3%.
+
+## L76. Auto-corrigi uma conclusao errada DENTRO do mesmo experimento
+
+Na primeira versao do #24 eu escrevi "n_max ~ 4 r_min log(1/tol), LINEAR em
+r_min". Esta errado: como `rho = 1/(4r)`, a formula e' `n_max =
+log(1/tol)/log(4 r_min)` -- `r_min` aparece no DENOMINADOR logaritmico, e
+`n_max` DECRESCE com `r_min`.
+
+A checagem que expos o erro: ir de r=2.0 para r=10.0 (fator 5 no intervalo)
+muda n_max de 8.86 para 4.99 -- fator 1.8, nao 5. Se fosse linear daria 5x.
+
+**Regra:** toda vez que eu escrever "linear em X" numa conclusao, faca uma
+conta de fator com dois pontos da tabela. Linear significa que dobrar X dobra
+Y. Se nao dobra, nao e' linear -- e eu tinha a tabela na frente.
