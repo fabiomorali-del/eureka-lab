@@ -1326,3 +1326,57 @@ isto e', com `x=2m+6`: K=3 pede `m ~ 1.5e4`, K=5 pede `m ~ 4.4e7`, K=6 pede
 **Regra:** antes de concluir "a natureza tem posto baixo", verifique se o
 espacamento da sua grade nao esta amontoando. Calcule o span em variavel de
 log e compare `span/4` com `N`. Se `span/4 << N`, o posto baixo e' seu desenho.
+
+## L60. Szego em duas linhas da a lei de conservacao do desenho
+
+**Medido** em `experimento_19_conservacao.py`. Para base com overlap
+`rho(u_m-u_n)`, com `I1=int rho` e `I2=int rho^2`:
+
+    CONTINUA:  lambda_1 * PR = N * I1/I2       (span e du CANCELAM)
+    FINITA:    lambda_1 ~= n * mean(R)          (base esparsa)
+
+Derivacao: `phi(0)=sum_k rho(k du) ~ I1/du`, e `(1/N)sum lam^2 ~ I2/du`, e
+`sum lam = N` (traco). Produto: `(I1/du)*(N du/I2) = N*I1/I2`. `du` cancela.
+
+Para `sech(t/2)`: `I1=2pi`, `I2=4`, `K=pi/2`.
+
+**A parte informativa:** `sech(t/2)` e `sech(t)` dao o MESMO `K=pi/2`. A
+largura cancela em `I1/I2` porque ambos escalam linearmente com ela. Logo
+`K` mede a FORMA relativa ao proprio decaimento, nao a largura:
+  exponencial `pi/2`, gaussiana `sqrt2`, triangular `3/2` (indep. de `a`).
+
+**Regra:** nao tente ajustar a LARGURA do kernel para mudar a razao
+sinal/modos -- ela cancela. So' trocando a CLASSE da funcao (exponencial ->
+triangular -> gaussiana) o `K` muda.
+
+## L61. A lei finita e' Rayleigh (minorante), nao Gershgorin (majorante)
+
+Confundi os dois e quase publiquei a desigualdade invertida.
+`n*mean(R) = (1'R1)/n` e' o quociente de Rayleigh do vetor de uns, logo e'
+**minorante** de `lambda_1`. Igualdade sse o vetor de uns for o autovetor
+dominante.
+
+Gershgorin da um limite diferente e mais frouxo: `lambda_1 <= max soma de
+linha`. Na base fisica: `max soma = 9.871` contra `lambda_1 = 9.752` --
+util mas nao o que eu uso.
+
+Medido: `n*mean(R)/lambda_1 = 0.999852` na base fisica (10 ordens). O desvio
+`1-razao = 8.8e-5` e' **independente de n** (10 a 640), so' depende do span.
+E' cauda de Szego, nao erro de amostragem.
+
+## L62. Antes de chamar de novo, leia o artigo que a busca achou
+
+**Custo real.** Eu ia publicar "participation ratio como metrica de projeto com
+trade-off sinal x modos" como descoberta nossa. A busca retornou arXiv:2611.25156
+(Madhav, Optics Letters 2026). **Li o artigo** e ele diz, explicitamente,
+"Equation (4) is a design rule", com `sigma_P ~ M_eff^(-1/2)` contra throughput
+`~ M_eff`, incluindo o caso invertido (speckle spectrometers querem `M_eff`
+pequeno). **Ja' estava publicado com revisao por pares.**
+
+Sobrou nosso apenas: a identidade `lambda_1*PR = N*I1/I2`, o `K` por classe
+(`pi/2`, `sqrt2`, `3/2`) e o crossover `K~12` medido. Muito mais estreito.
+
+**Regra:** quando a busca retorna um paper com o termo exato do seu resultado,
+LEIA antes de reivindicar. Snippet de busca nao basta -- o resumo do meu
+resultado estava no corpo, nao no abstract. Reivindicar novidade sobre coisa
+publicada custa mais credibilidade que a descoberta rende.
