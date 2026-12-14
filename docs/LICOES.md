@@ -1507,3 +1507,45 @@ erro < 1e-55.
 autovalores menores que `1e-150` de uma matriz mal condicionada tem que ser
 confirmada em precisao arbitraria (mpmath ou Fraction) antes de ser reportada.
 float64 nao e' evidencia para esse tipo de afirmacao.
+
+## L69. Congruencia D G D preserva a DIAGONAL e destrói o espectro
+
+Desfaz a impressao pessimista da L67. Para `G = D H D` com `D` diagonal:
+
+    ESPECTRO:    eig_k(D H D)  !=  qualquer funcao simples de eig_k(H)  (L67)
+    DIAGONAL:    (D H D)_mm = D_mm^2 * H_mm        EXATO, elementar
+    INVERSA:     (D H D)^-1 = D^-1 H^-1 D^-1  =>  (G^-1)_mm = D_mm^-2 (H^-1)_mm
+
+Logo, embora o espectro seja intratavel, a diagonal de `G^-1` -- que e'
+exatamente a VARIANCIA de cada coeficiente no GLS -- e' explicita:
+
+    Var(c_m) = sigma^2 * r_min^(2m+c-1) * (H^-1)_mm
+
+Verificado: razao `max/min = 1.0` em todos os `m` e todos os `r`, e expoente
+`2m+c-1` com erro 1e-46 (mpmath dps=60).
+
+**Regra:** congruencia diagonal e' um BOM objeto, nao um mau. Ela preserva
+diagonal, traco ponderado, e a diagonal da inversa. Se o que voce quer e'
+variancia por parametro (o caso comum), a congruencia te da' a resposta exata.
+So' nao use congruencia para inferir ESPECTRO -- use similaridade para isso
+(que nesse caso nao existe, porque `H` e' mal condicionada e voce nao vai
+diagonalizar `G` em float de qualquer jeito).
+
+## L70. Var por ordem decai como r_min^(2m): o teto de ordens nao e' da base
+
+Da L69, com `(H^-1)_mm` independente de `r_min`:
+
+    Var(c_m) ~ r_min^(2m+c-1)
+
+O expoente cresce de 2 por ordem. Cada ordem adicional custa um fator
+`r_min^2` (10.24 no ISCO de Kerr). Consequencias:
+
+  - "quantas ordens consigo medir" NAO e' propriedade da base. Depende de
+    `sigma` e de `r_min`, e o corte e' geometrico.
+  - baixar `r_min` de 3.2 para 2.0 melhora a variancia da ordem 8 por 1.9e4
+  - mas `r_min = 3.2` (ISCO) e' fixado pela fisica, nao pelo desenho.
+
+**Regra:** quando alguem perguntar "quantos modos esta familia separa", a
+resposta certa nao e' um numero. E' `Var(c_m) ~ r_min^(2m)` mais um sigma.
+Eu dei o numero 7 no #20 (de um limiar ad hoc) e estava respondendo a pergunta
+errada.
