@@ -1,0 +1,148 @@
+{
+  "experimento": 32,
+  "titulo": "Encerramento honesto da linha #21-#31",
+  "placar": [
+    {
+      "exp": 21,
+      "declarei": "estrutura nova G = D H D",
+      "veredito": "classico",
+      "fonte": "Cauchy 1841"
+    },
+    {
+      "exp": 22,
+      "declarei": "lei de precisao",
+      "veredito": "caso particular",
+      "fonte": "GLS/CRLB; arXiv:2609.21638"
+    },
+    {
+      "exp": 23,
+      "declarei": "H = Hilbert, Cap do intervalo",
+      "veredito": "classico",
+      "fonte": "matriz de Hilbert; teoria do potencial"
+    },
+    {
+      "exp": 24,
+      "declarei": "lei rho*rmin -> 1/4",
+      "veredito": "classico",
+      "fonte": "Widom-Wilf; Cap([a,b])=(b-a)/4"
+    },
+    {
+      "exp": 25,
+      "declarei": "determinante por duas rotas",
+      "veredito": "correto, trivial",
+      "fonte": "Cauchy"
+    },
+    {
+      "exp": 26,
+      "declarei": "r_min != ISCO",
+      "veredito": "correcao minha",
+      "fonte": "---"
+    },
+    {
+      "exp": 27,
+      "declarei": "Gram projetada e' a fisica",
+      "veredito": "FWL",
+      "fonte": "Frisch-Waugh-Lovell 1963"
+    },
+    {
+      "exp": 28,
+      "declarei": "forma (P-1)rmin^(P-1)",
+      "veredito": "ERRADA",
+      "fonte": "soma != integral (L95)"
+    },
+    {
+      "exp": 29,
+      "declarei": "transicao t0=C/rmin^p",
+      "veredito": "pre-assintotica",
+      "fonte": "arXiv:2611.13534"
+    },
+    {
+      "exp": 30,
+      "declarei": "auditoria de prior art",
+      "veredito": "9 itens rebaixados",
+      "fonte": "---"
+    },
+    {
+      "exp": 31,
+      "declarei": "beta = 2m+2c*pmax",
+      "veredito": "heteroced. multiplicativa",
+      "fonte": "Harvey 1976; Park 1966; Entropy 21,337 (2019)"
+    }
+  ],
+  "resultados_novos": 0,
+  "tentativas_de_lacuna": [
+    {
+      "n": 1,
+      "hipotese": "o artigo usa Fisher escalar; o nosso Fisher depende de r",
+      "medi": "expoente muda de 2m para 2m + 2c*pmax; 18/18 dentro de 2e-3",
+      "prior_art": "Harvey 1976: sigma_i^2 = sigma^2 X_i^(2*lambda)",
+      "mapeamento": "nosso sigma_u = eps u^c e' o caso lambda=c",
+      "veredito": "NAO E' LACUNA"
+    },
+    {
+      "n": 2,
+      "hipotese": "o expoente c do ruido e' desconhecido e estimado junto",
+      "medi": "---",
+      "prior_art": "Harvey 1976 faz MLE conjunta de (beta,lambda) e compara com two-step; Greene cobre 'full maximum likelihood'; HIPPO (ICML 2012) estima media e log-variancia juntas",
+      "mapeamento": "estimacao conjunta do perfil de variancia",
+      "veredito": "NAO E' LACUNA"
+    },
+    {
+      "n": 3,
+      "hipotese": "o caso com projecao FWL E ruido heterocedastico",
+      "medi": "---",
+      "prior_art": "composicao de dois teoremas: FWL (1963) + Harvey (1976)",
+      "mapeamento": "FWL com peso Omega^-1 e' GLS; composicao mecanica",
+      "veredito": "NAO E' LACUNA"
+    }
+  ],
+  "licoes_de_metodo": [
+    {
+      "codigo": "L84/L88",
+      "licao": "parametro de discretizacao nao pode depender do que se varia"
+    },
+    {
+      "codigo": "L85",
+      "licao": "verificar contra o mesmo objeto nao e' validar"
+    },
+    {
+      "codigo": "L95",
+      "licao": "soma != integral: o expoente difere em 1"
+    },
+    {
+      "codigo": "L91/L94",
+      "licao": "buscar prior art ANTES de escolher o objeto"
+    },
+    {
+      "codigo": "L93",
+      "licao": "autocorrecao em 55% dos experimentos e' sinal de pressa"
+    }
+  ],
+  "experimentos_que_derrubam": [
+    26,
+    28,
+    30
+  ],
+  "opcoes": [
+    {
+      "id": "A",
+      "descricao": "Mudar de objeto, escolhendo DEPOIS de ler a secao 'Open problems' de 5-10 papers recentes",
+      "custo": "alto (leitura antes de calculo)",
+      "ganho": "unico caminho para resultado novo"
+    },
+    {
+      "id": "B",
+      "descricao": "Aceitar que o projeto e' redescoberta didatica e dizer isso explicitamente",
+      "custo": "baixo",
+      "ganho": "honestidade; valor pedagogico real"
+    },
+    {
+      "id": "C",
+      "descricao": "Trocar de dominio para literatura esparsa",
+      "custo": "alto (dados raros)",
+      "ganho": "incerto"
+    }
+  ],
+  "recomendacao": "B (assumir redescoberta didatica com auditoria de prior art), com A (ler 'open problems' antes de escolher objeto) como proximo passo deliberado",
+  "conclusao": "a linha #21-#31 nao produziu resultado novo em matematica ou estatistica; tres tentativas de lacuna foram todas cobertas por prior art (Harvey 1976, Park 1966, arXiv:2609.21638, arXiv:2611.13534)"
+}

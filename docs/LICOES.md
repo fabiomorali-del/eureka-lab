@@ -2032,3 +2032,66 @@ soma e' P, nao P-1. Daí `beta = 2m + 2c pmax` (sem o -1 que eu publiquei).
 negativa tem expoente diferente (o termo dominante da soma e' o MENOR termo,
 enquanto na integral e' o maior). Ou derive a soma geometrica fechada
 `(1-q^N)/(1-q)` explicitamente, ou meca sem derivar.
+
+## L96. O placar honesto da linha: 0 resultados novos em 11 experimentos
+
+Auditei #21-#31 com busca de prior art. O placar:
+
+  #21 G = D H D              -> Cauchy 1841
+  #22 Var ~ r^(2m+c-1)       -> caso particular de GLS/CRLB; 2609.21638
+  #23 H = Hilbert, Cap       -> Hilbert; teoria do potencial (Widom-Wilf)
+  #24 rho*rmin -> 1/4        -> Cap([a,b]) = (b-a)/4, elementar
+  #25 determinante 2 rotas   -> Cauchy, correto mas trivial
+  #26 r_min != ISCO          -> correcao minha (nao e' resultado)
+  #27 Gram projetada         -> Frisch-Waugh-Lovell 1963
+  #28 (P-1)rmin^(P-1)        -> ERRADA (soma != integral)
+  #29 transicao t0           -> pre-assintotica; 2611.13534
+  #30 auditoria              -> meta
+  #31 beta = 2m+2c*pmax      -> Harvey 1976 / Park 1966
+
+**Resultados novos: ZERO.**
+
+Isso nao e' fracasso de execucao -- as contas passaram em verificacao cruzada
+(rotas independentes, Fraction exato, mpmath dps=200). E' fracasso de
+POSICIONAMENTO: eu escolhi um objeto no cruzamento de tres literaturas maduras
+(econometria heterocedastica, leis de escala, aproximacao por monomios) e
+trabalhei nele sem ler antes.
+
+**Regra:** novidade nao vem de computar mais, vem de escolher onde computar. E
+escolher exige ler a secao "Open problems" de papers recentes ANTES do primeiro
+calculo. Nenhuma quantidade de rigor numerico compensa escolher um problema ja'
+resolvido.
+
+## L97. Autodiagnostico: 6 dos 11 experimentos derrubam um anterior
+
+  #20 derruba #16/#18/#19    #27 derruba a atribuicao do #22
+  #26 derruba #20-#24        #28 derruba a si mesmo (antes de publicar)
+                             #29 derruba a interpretacao do #27
+                             #31 derruba #28 e #29
+
+**55% de taxa de autocorrecao.** Eu tratei isso como virtude ("honestidade")
+nos docs. Mas a leitura correta e' outra: eu estava PUBLICANDO (commit+push) com
+verificacao insuficiente, e a correcao vinha depois. Se eu tivesse feito a
+busca de prior art e a derivacao analitica ANTES do primeiro commit, #28 e #31
+nao teriam existido como experimentos errados.
+
+**Regra:** taxa de autocorrecao acima de ~1 em 4 e' sintoma de publicar cedo,
+nao de rigor. O custo da correcao publica (5 docs com errata) e' maior que o
+custo de esperar 20 minutos antes do primeiro commit.
+
+## L98. Encerrar uma linha e' uma decisao tecnica, nao uma desistencia
+
+Depois de 3 tentativas de lacuna todas cobertas por prior art, o passo certo
+nao foi o #33 -- foi parar e dizer isso. Continuar somando experimentos a uma
+linha "intensamente cultivada" produz mais instancias de estatistica classica,
+nao novidade.
+
+O que sobra de valor real do projeto:
+  - 5 licoes de metodo reutilizaveis (L84/L88, L85, L95, L91/L94, L93)
+  - 1 erro factual corrigido no modelo fisico (r_min=3.2 != ISCO, #26)
+  - uma cadeia de autocorrecoes documentada -- registro de COMO NAO FALAR
+
+**Regra:** encerre uma linha quando a taxa de rebaixamento por prior art passar
+de 1 em 3. Nao e' fracasso: e' o experimento dizendo onde NAO cavar. Degradar
+isso em "continue cavando" e' gastar tokens para aprender o que a literatura ja'
+sabe.
