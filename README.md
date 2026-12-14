@@ -207,16 +207,40 @@ experimento_06_assinatura_coeficientes.py  # sinal do spin por consistência alg
 experimento_07_linearizacao.py      # a lei é exata na coordenada 1/Ω
 experimento_08_*.py                 # linha de base exata até o ISCO (Kerr-Newman)
 experimento_09_custo_informacao.py  # o teto do #04 era o limiar: lei E[chi²]=1+e² e custo e^-4
+experimento_10_ruido_correlacionado.py  # AR(1): o custo e^-4 sobrevive a correlação
+experimento_11_alpha_interpretacao.py   # α é base, não amplitude
+experimento_12_teto_guardiao.py     # todo teto tem guardião
+experimento_13_lei_projecao.py      # π(m): a lei de projeção
+experimento_14_lei_escala.py        # e(m) = C·π(m)·(1.070 r_min)^-m
+experimento_15_superposicao.py      # R(m,m+1) = √(1−1/(2m+7)²)
+experimento_16_postos.py            # postos da Gram  (DERRUBADO pelo #20)
+experimento_17_lei_identificacao.py # identificação      (DERRUBADO pelo #20)
+experimento_18_modos.py             # modos             (DERRUBADO pelo #20)
+experimento_19_conservacao.py       # conservação       (DERRUBADO pelo #20)
+experimento_20_autocorrecao.py      # derruba o PR dos #16-#19: não é grandeza física
+experimento_21_algebra.py           # G = D·H·D (Cauchy 1841)
+experimento_22_precisao.py          # Var(ĉ_m) = σ²r^(2m+c-1)(H⁻¹)_mm
+experimento_23_hankel.py            # G é Hankel; H é a matriz de Hilbert
+experimento_24_capacidade.py        # ρ·r_min → 1/4 = Cap([0,1])
+experimento_25_duas_rotas.py        # det G por quadro e por fórmula: 12/12
+experimento_26_errata_isco.py       # ERRATA: r_min=3.2 NÃO é o ISCO (é 4.36)
+experimento_27_modelo_real.py       # a Gram PROJETADA é a física (FWL, 1963)
+experimento_28_forma_fechada.py     # 3 autocorreções (a forma (P-1) estava errada)
+experimento_29_forma_fechada.py     # transição em t0 = C/r_min^p
+experimento_30_auditoria.py         # AUDITORIA DE PRIOR ART: 9 itens não são nossos
+experimento_31_ruido_multiplicativo.py  # β = 2m+2c·p_max (Harvey 1976 tem o termo)
+experimento_32_encerramento.py      # PLACAR: 0 resultados novos em 11 experimentos
+experimento_33_clustering_resolucao.py  # tentei um problema aberto e falhei
 receitas.py                          # receitas PySR 2.x testadas (reuso)
 docs/
-  LICOES.md                          # 36 lições medidas — incluindo os erros cometidos
-  EXPERIMENTO-02..09.md              # um documento por experimento
+  LICOES.md                          # 101 lições medidas — incluindo os erros cometidos
+  EXPERIMENTO-02..33.md              # um documento por experimento
   TESTE-NAO-CIRCULAR.md              # desenho: as rotas para sair da circularidade
   ESTADO-DA-ARTE.md                  # varredura arXiv/GitHub: o que muda o roteiro
   TRILHA.md                          # comandos verificados nesta máquina
   referencias-verificadas.json       # 22 refs de agente, checadas na API do arXiv
 resultados/
-  resultado_01..09.json              # fronteiras, Fisher, vereditos
+  resultado_01..33.json              # fronteiras, Fisher, vereditos
   experimento_01.png                 # lei descoberta vs verdade oculta
   parecer_thorne.md                  # parecer do físico teórico (agente LLM)
   ias/CONSOLIDADO.md                 # painel IAS: convergências, dissent, o que falhou
@@ -224,8 +248,24 @@ resultados/
 
 ## Lições que este repo guarda
 
-`docs/LICOES.md` registra 36 coisas medidas aqui, incluindo erros meus que foram
-corrigidos:
+`docs/LICOES.md` registra **101 coisas** medidas aqui, incluindo erros meus que
+foram corrigidos. As mais caras:
+
+- **L91/L94 — busque o prior art ANTES de construir.** O #30 achou dois artigos
+  de 2026 e dois de 1976 que cobrem os resultados centrais dos #27/#29/#31. Cada
+  busca certa levava *uma* consulta; o custo de não buscar foi 11 experimentos.
+- **L84/L88 — parâmetro de discretização não pode depender do que se varia.**
+  Usei `N = 60·ln(rmax/rmin)` e ancorei o peso em `rmax`, os dois dependentes de
+  `r_min`. O expoente saía errado por um inteiro — e o inteiro parecia física.
+- **L85 — verificar contra o mesmo objeto não é validar.** Ia publicar 27
+  combinações "com erro < 1%" que eram o mesmo cálculo repetido.
+- **L95 — soma ≠ integral.** Derivei `(P−1)r_min^(P−1)` de uma integral quando o
+  objeto é uma soma discreta; o expoente difere em 1. Publiquei o errado no #28.
+- **L99/L100 — look-elsewhere e unidades.** Um limite derivado para *uma*
+  comparação não vale para ~N; e BIC é `−0.5·k·log(n)` **só** para
+  log-verossimilhança, não para χ². Errei os dois no #33.
+- **L93 — 55% de autocorreção é sintoma de pressa, não de rigor.** Seis dos onze
+  experimentos da linha derrubam um anterior ou a si mesmos.
 
 - li `equations_.iloc[-1]` (a equação mais **complexa**) e concluí que a forma era
   instável entre seeds; lendo o modelo **selecionado** ela é estável em 5/5 e a
@@ -237,27 +277,37 @@ corrigidos:
 
 ## Roteiro
 
-**Feito:** #01 Schwarzschild (Schwarzschild via PySR) · #02 cegueira ao spin ·
+**Feito (#01–#15):** #01 Schwarzschild via PySR · #02 cegueira ao spin ·
 #03 assinatura angular · #04 taxa de falso positivo · #05 extrapolação ·
-#06 sinal do spin por consistência algébrica · #07 linearização exata ·
-#08 Kerr-Newman até o ISCO · #09 custo de informação (corrige o #04).
+#06 sinal do spin · #07 linearização exata · #08 Kerr-Newman até o ISCO ·
+#09 custo de informação · #10 ruído correlacionado (AR(1)) ·
+#11 α é base · #12 todo teto tem guardião · #13 lei de projeção ·
+#14 lei de escala · #15 superposição com interferência.
 
-**Próximo — `g_tφ`:** o único caminho para o **sinal** do spin. `g_tt` carrega
-`a²` (par, cego ao sinal, máximo fora do equador); `g_tφ = −2Mar sin²θ/Σ` carrega
-`a¹` (ímpar, máximo **no** equador). Observável concreto: separação ΔΩ entre
-órbitas prógradas e retrógradas. Ver `docs/EXPERIMENTO-03.md` e a nota
-"Proximo: g_tphi" no canvas.
+**Linha #16–#31 — a estrutura da Gram (ENCERRADA, ver #32).**
+#16–#19 propuseram o PR como grandeza física; **#20 derrubou** (mesmo
+subespaço, `V` diferente ⇒ PR de 1.0069 a 10.0000). A estrutura verdadeira é
+algébrica: `G = D·H·D` (#21), com `H` a matriz de Hilbert (#23). Daí a lei de
+precisão (#22), a taxa de capacidade (#24), a validação cruzada (#25).
 
-**Depois:** LLM dentro do loop de busca (LLM-SR, SR-Scientist) — o estado da arte
-usa o LLM para propor a *forma*, não para interpretar no fim.
+Depois vieram **cinco autocorreções**:
+- #26 — `r_min = 3.2` **não é o ISCO**; com `M=1.5, a=0.8` o ISCO é **4.36**
+- #27 — a Gram **projetada** é a física (FWL 1963); a crua erra por 43.9×
+- #28 — três erros meus; a forma `(P−1)r_min^(P−1)` estava **errada** (soma ≠ integral)
+- #29 — o expoente só vale assintoticamente; transição em `t0 = C/r_min^p`
+- #31 — `β = 2m + 2c·p_max`, e Harvey (1976) já tem o termo
 
-Lacuna verificada no arXiv (dez/2026): `abs:"symbolic regression" AND
-abs:Schwarzschild` devolve **0 resultados**. Não há literatura aplicando SR para
-descobrir métrica — é espaço aberto.
+**#30 — auditoria de prior art: 9 itens rebaixados. #32 — o placar: 0 resultados
+novos em 11 experimentos.** Tudo em `docs/EXPERIMENTO-32.md`, com as fontes.
 
-**Ressalva que os #04/#05 impõem:** SR radial distingue **classe funcional**,
-não geometria. Qualquer resultado futuro precisa de um controle adversarial fora
-da família, e do número de parâmetros declarado ao lado do χ².
+**#33 — ataquei um problema aberto do `arXiv:2609.21638` ("clustering que
+extrai uma lei única quando os dados estão abaixo do limite de subgrupo") e
+falhei: 0/8. O diagnóstico vale (look-elsewhere; penalidade de BIC não se aplica
+a χ²), o resultado não existe.** Ver `docs/EXPERIMENTO-33.md`.
+
+**Próximo — deliberadamente sem cálculo primeiro:** ler a seção *Open problems*
+de 5–10 papers recentes antes de escolher o objeto. A lição L91/L94 é que
+novidade vem de escolher onde computar, não de computar mais.
 
 ## Reproduzir
 
