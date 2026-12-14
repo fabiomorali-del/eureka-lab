@@ -1,0 +1,75 @@
+{
+  "experimento": "35b",
+  "sigma": 0.05,
+  "T": 40,
+  "replicas": 60,
+  "dados": {
+    "global": {
+      "expoente": -0.2660427566880208,
+      "pontos": [
+        {
+          "N": 100,
+          "d50": 0.028536447975106266,
+          "normalizado": 5.707289595021253
+        },
+        {
+          "N": 200,
+          "d50": 0.028584886969532323,
+          "normalizado": 8.085026966242914
+        },
+        {
+          "N": 400,
+          "d50": 0.019449953261596212,
+          "normalizado": 7.7799813046384845
+        },
+        {
+          "N": 800,
+          "d50": 0.017356071058926423,
+          "normalizado": 9.818076432417966
+        },
+        {
+          "N": 1600,
+          "d50": 0.01456492305010175,
+          "normalizado": 11.651938440081398
+        }
+      ]
+    },
+    "metades": {
+      "expoente": -0.47982681958568824,
+      "pontos": [
+        {
+          "N": 100,
+          "d50": 0.010953998440674271,
+          "normalizado": 2.1907996881348537
+        },
+        {
+          "N": 200,
+          "d50": 0.009116406479602641,
+          "normalizado": 2.578509136712003
+        },
+        {
+          "N": 400,
+          "d50": 0.005921589593510321,
+          "normalizado": 2.3686358374041285
+        },
+        {
+          "N": 800,
+          "d50": 0.00436149176058694,
+          "normalizado": 2.4672323200002233
+        },
+        {
+          "N": 1600,
+          "d50": 0.003002310879770171,
+          "normalizado": 2.4018487038161367
+        }
+      ]
+    }
+  },
+  "previsao": {
+    "global": -0.25,
+    "metades": -0.5
+  },
+  "confirmado": true,
+  "bug_corrigido": "detector anterior ordenava b e cortava no meio: z sistematico ~-15 com delta=0. z sem ordenar: media -0.012 dp 1.025",
+  "leitura": "limite de resolucao do paper = limite de INFORMACAO (N^-1/2, GLS que conhece os grupos); teste cego alcanca so' N^-1/4 por causa da cauda de chi2_{N-1} (largura sqrt(2N))"
+}

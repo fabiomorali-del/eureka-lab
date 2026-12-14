@@ -232,16 +232,17 @@ experimento_31_ruido_multiplicativo.py  # β = 2m+2c·p_max (Harvey 1976 tem o t
 experimento_32_encerramento.py      # PLACAR: 0 resultados novos em 11 experimentos
 experimento_33_clustering_resolucao.py  # tentei um problema aberto e falhei
 experimento_34_split_recursivo.py   # split com teste global: nao monotono
+experimento_35_fronteira_deteccao.py  # cego N^(-1/4) vs informado N^(-1/2)
 receitas.py                          # receitas PySR 2.x testadas (reuso)
 docs/
-  LICOES.md                          # 104 lições medidas — incluindo os erros cometidos
-  EXPERIMENTO-02..34.md              # um documento por experimento
+  LICOES.md                          # 106 lições medidas — incluindo os erros cometidos
+  EXPERIMENTO-02..35.md              # um documento por experimento
   TESTE-NAO-CIRCULAR.md              # desenho: as rotas para sair da circularidade
   ESTADO-DA-ARTE.md                  # varredura arXiv/GitHub: o que muda o roteiro
   TRILHA.md                          # comandos verificados nesta máquina
   referencias-verificadas.json       # 22 refs de agente, checadas na API do arXiv
 resultados/
-  resultado_01..34.json              # fronteiras, Fisher, vereditos
+  resultado_01..35.json              # fronteiras, Fisher, vereditos
   experimento_01.png                 # lei descoberta vs verdade oculta
   parecer_thorne.md                  # parecer do físico teórico (agente LLM)
   ias/CONSOLIDADO.md                 # painel IAS: convergências, dissent, o que falhou
@@ -249,7 +250,7 @@ resultados/
 
 ## Lições que este repo guarda
 
-`docs/LICOES.md` registra **104 coisas** medidas aqui, incluindo erros meus que
+`docs/LICOES.md` registra **106 coisas** medidas aqui, incluindo erros meus que
 foram corrigidos. As mais caras:
 
 - **L91/L94 — busque o prior art ANTES de construir.** O #30 achou dois artigos
@@ -306,6 +307,16 @@ Depois vieram **cinco autocorreções**:
 
 **#30 — auditoria de prior art: 9 itens rebaixados. #32 — o placar: 0 resultados
 novos em 11 experimentos.** Tudo em `docs/EXPERIMENTO-32.md`, com as fontes.
+
+**#35 — o achado mais sólido da linha.** O limite de resolução do paper
+(`Δ ~ N^(−1/2)`, Eqs. 48–53) **não é o limiar do teste que eles usam**. Medi os
+dois: o detector que **conhece** os grupos dá expoente **−0.4798**; o teste
+**cego** de excess scatter dá **−0.2660**. A normalizada `Δ√N/σ` fica plana em
+~2.4 no primeiro e cresce de 5.7 para 11.7 no segundo. Motivo: o teste cego
+precisa superar a cauda de `χ²_{N−1}`, que cresce com `√(2N)`. Rebaixado —
+`−1/4` é composição de χ² não-central (Cohen 1988) com a lei do paper, **não
+lei nova**. Mas a distinção não está no paper, e muda a expectativa sobre
+qualquer método automático. Ver `docs/EXPERIMENTO-35.md`.
 
 **#33/#34 — ataquei o problema aberto do `arXiv:2609.21638` ("clustering que
 extrai uma lei única quando os dados estão abaixo do limite de subgrupo").

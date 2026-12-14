@@ -2209,3 +2209,55 @@ verdadeiro quando delta e' grande, e o Bonferroni derruba uma divisao).
 invariancia), o codigo tem que VERIFICAR essa propriedade e imprimir o
 resultado. Propriedade afirmada e nao testada e' propaganda. Aqui ela era
 falsa, e teria ido para o commit se o script nao checasse.
+
+## L105. Ordenar por estatistica e cortar no meio NAO e' um teste
+
+Escrevi um detector que ordenava as estimativas `b` e comparava as N/2 menores
+com as N/2 maiores, chamando a razao de "z". Rodou com delta=0 (SEM estrutura)
+e deu z~15 -- detectando 100% das vezes. Achei que fosse bug de poder; era bug
+de conceito.
+
+Medido, para calibrar:
+
+  z em corte FIXO, sem ordenar : media -0.012  dp 1.025   -> N(0,1) correto
+  z em corte FIXO, apos ordenar: media -14.966 dp 0.602   -> lixo
+  max de z sobre cortes apos ordenar: ~14.93              -> lixo
+
+A ordenacao INDUZ estrutura: por construcao, as N/2 menores sao menores que as
+N/2 maiores. O "teste" mede a ordenacao, nao o dado. Corrigido usando a
+particao verdadeira.
+
+**Regra:** se o detector precisa ordenar o proprio estatistico antes de cortar,
+ele esta' comparando grupos que ele mesmo criou. Um teste valido particiona por
+uma variavel INDEPENDENTE do estatistico testado, ou usa uma estatistica que ja'
+integra sobre todas as particoes com a distribuicao nula correta (como chi2 com
+gl=n-1). Cheque sempre: com o efeito verdadeiro ZERO, a taxa de deteccao tem que
+ficar perto de alpha. Se da' 100%, o "teste" e' um artefato.
+
+## L106. Limite de informacao != limiar de deteccao cega: expoentes diferentes
+
+O paper (2609.21638, Sec. E.2) deriva Delta_min ~ sigma_eff/sqrt(N), expoente
+-1/2. Eu medi empiricamente onde cada detector cruza 50% de deteccao:
+
+  detector CEGo (excess scatter, gl=N-1)         : expoente -0.2660
+  detector que CONHECE os grupos (2 metades)     : expoente -0.4798
+
+E a quantidade normalizada Delta_50*sqrt(N)/sigma:
+  cego     : 5.71 -> 8.09 -> 7.78 -> 9.82 -> 11.65   (CRESCE)
+  conhece  : 2.19 -> 2.58 -> 2.37 -> 2.47 -> 2.40    (PLANA)
+
+O motivo: o teste cego precisa superar a CAUDA de chi2_{N-1}, cuja largura
+cresce como sqrt(2N); da' lambda_50 ~ 2.33*sqrt(N) e, como lambda = N*Delta^2/
+(4se^2), Delta_50 ~ N^(-1/4). O detector informado usa se_diff = 2se/sqrt(N) e
+alcanca N^(-1/2) direto.
+
+CONSEQUENCIA: -1/2 e' limite de INFORMACAO (referencial Cramer-Rao, atingivel
+pelo GLS que conhece os grupos), NAO limiar de teste cego. Para reduzir a
+separacao resolvivel por 2, o metodo cego precisa de 16x mais dados; o
+informado precisa de 4x.
+
+**Regra:** quando um paper da' um expoente de escala para "resolucao" ou
+"detectabilidade", verifique se o estimador que ele pressupoe CONHECE a
+estrutura. Todo limite tipo Cramer-Rao pressupoe isso. Um metodo automatico
+que precisa DESCOBRIR a estrutura paga um expoente extra -- aqui, metade do
+expoente. Nao e' contradicao do paper, e' uma distincao que ele nao faz.
