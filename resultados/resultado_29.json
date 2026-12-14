@@ -1,0 +1,169 @@
+{
+  "experimento": 29,
+  "titulo": "Forma fechada com termo constante; o 9.70 do #27 resolvido",
+  "forma_fechada": {
+    "integral": "I = int_{rmin}^inf r^(-2m)(r^p+C)^(-2c) dr",
+    "troca": "t = C/r^p,  a = (2m-1)/p - 1",
+    "assintotico": "Var ~ rmin^(2m-1+2cp)",
+    "expoente": "beta = 2m - 1 + 2cp",
+    "parametro_de_transicao": "t0 = C/rmin^p"
+  },
+  "verificacao": {
+    "rotas": [
+      "integracao direta em r",
+      "troca de variavel t"
+    ],
+    "total": 7,
+    "concordam": 7,
+    "dados": [
+      {
+        "r_min": 1.0,
+        "I_direto": 0.01434289161367839,
+        "I_por_t": 0.014342891475698479,
+        "razao": 1.0000000096200903,
+        "beta": 8.148104823301066,
+        "t0": 0.8
+      },
+      {
+        "r_min": 10.0,
+        "I_direto": 1.0198396511832679e-10,
+        "I_por_t": 1.0198396542110997e-10,
+        "razao": 0.9999999970310707,
+        "beta": 8.96396515125372,
+        "t0": 0.025298221281347035
+      },
+      {
+        "r_min": 100.0,
+        "I_direto": 1.108068839344474e-19,
+        "I_por_t": 1.1080688468811504e-19,
+        "razao": 0.9999999931983681,
+        "beta": 8.998846915532829,
+        "t0": 0.0008
+      },
+      {
+        "r_min": 1000.0,
+        "I_direto": 1.1110147544168219e-28,
+        "I_por_t": 1.1110147639682426e-28,
+        "razao": 0.9999999914029759,
+        "beta": 8.999963525000828,
+        "t0": 2.5298221281347037e-05
+      },
+      {
+        "r_min": 10000.0,
+        "I_direto": 1.1111080688975124e-37,
+        "I_por_t": 1.1111080788285257e-37,
+        "razao": 0.9999999910620636,
+        "beta": 8.999998846462022,
+        "t0": 8.000000000000001e-07
+      },
+      {
+        "r_min": 100000.0,
+        "I_direto": 1.1111110201370754e-46,
+        "I_por_t": 1.1111110248007244e-46,
+        "razao": 0.9999999958027156,
+        "beta": 8.999999963521912,
+        "t0": 2.5298221281347036e-08
+      },
+      {
+        "r_min": 1000000.0,
+        "I_direto": 1.1111111134636276e-55,
+        "I_por_t": 1.1111111139644438e-55,
+        "razao": 0.9999999995492654,
+        "beta": 8.99999999884646,
+        "t0": 8e-10
+      }
+    ],
+    "nota": "duas rotas genuinamente diferentes, razao 1.000000"
+  },
+  "transicao": {
+    "beta_assintotico": 9,
+    "dados": [
+      {
+        "r_min": 1.0,
+        "t0": 0.8,
+        "beta": 8.148104823301066,
+        "delta": -0.8518951766989336
+      },
+      {
+        "r_min": 10.0,
+        "t0": 0.025298221281347035,
+        "beta": 8.96396515125372,
+        "delta": -0.03603484874627938
+      },
+      {
+        "r_min": 100.0,
+        "t0": 0.0008,
+        "beta": 8.998846915532829,
+        "delta": -0.001153084467171439
+      },
+      {
+        "r_min": 1000.0,
+        "t0": 2.5298221281347037e-05,
+        "beta": 8.999963525000828,
+        "delta": -3.6474999172142475e-05
+      },
+      {
+        "r_min": 10000.0,
+        "t0": 8.000000000000001e-07,
+        "beta": 8.999998846462022,
+        "delta": -1.153537978026975e-06
+      },
+      {
+        "r_min": 1000000.0,
+        "t0": 8e-10,
+        "beta": 8.99999999884646,
+        "delta": -1.1535394861539316e-09
+      },
+      {
+        "r_min": 100000000.0,
+        "t0": 8e-13,
+        "beta": 8.999999999998845,
+        "delta": -1.1546319456101628e-12
+      },
+      {
+        "r_min": 10000000000.0,
+        "t0": 8.000000000000001e-16,
+        "beta": 8.999999999999996,
+        "delta": -3.552713678800501e-15
+      }
+    ],
+    "explica_o_27": "o 9.70 do #27 esta na regiao de transicao E carregava o defeito de N (L84); sem ele da' 9.00"
+  },
+  "projecao_muda_o_sinal": {
+    "dados": [
+      {
+        "r_min": 100.0,
+        "beta_1_sobre_I": 8.99798473916494,
+        "beta_projetado": -9.99872934717185,
+        "dif": -18.996714086336787
+      },
+      {
+        "r_min": 1000.0,
+        "beta_1_sobre_I": 8.999936246789641,
+        "beta_projetado": -9.999959804257797,
+        "dif": -18.999896051047436
+      },
+      {
+        "r_min": 10000.0,
+        "beta_1_sobre_I": 8.999997983826445,
+        "beta_projetado": -9.999998728884705,
+        "dif": -18.99999671271115
+      }
+    ],
+    "lei": {
+      "gram_crua": "G ~ rmin^(-9)  =>  Var ~ rmin^(+9)",
+      "gram_projetada": "G ~ rmin^(-10) =>  Var ~ rmin^(+10)",
+      "leitura": "Var_proj = 1/G_proj; G_proj cresce com rmin porque e' quadrado de distancia. beta_proj = -10.0000 e' a lei, nao erro de sinal."
+    },
+    "erros_corrigidos": [
+      "1a versao: rmax=1e5 fixo -- em rmin=1e4 sobrava 1 decada",
+      "2a versao: rmax=1000*rmin e ancoragem em lW[-1]=lW(rmax) -- escala de W dependia de rmin (beta -4)",
+      "3a versao (correta): ancoragem em r_ref=1 ABSOLUTO"
+    ]
+  },
+  "erro_meu_registrado": {
+    "afirmei": "(t/(t+1))^(2c) -> t^a, expoente 2m-1 = 3",
+    "correto": "(t/(t+1))^(2c) -> t^(2c), expoente 2m-1+2cp = 9",
+    "descoberto_por": "o proprio script imprimiu a contradicao"
+  }
+}

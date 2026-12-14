@@ -1863,3 +1863,71 @@ expoente (dif 0.008).
 desvio sistematico, desconfie do inteiro, nao do dado. O `+1` que eu queria
 era artefato de quadratura (L84) e eu o reinterpretei como efeito fisico da
 projecao. Duas explicacoes inventadas para o mesmo ruido numerico.
+
+## L87. Forma fechada com termo constante: beta = 2m-1+2cp, transicao em t0=C/rmin^p
+
+A integral `I = int r^(-2m)(r^p+C)^(-2c) dr` tem forma fechada por
+`t = C/r^p`:
+
+    I = (C^(1/p-2m/p-2c)/p) int_0^t0 t^(a+2c) (1+t)^(-2c) dt,  a=(2m-1)/p-1
+    t0 = C/rmin^p
+
+Para `t0 -> 0`:  `Var = 1/I ~ rmin^(2m-1+2cp)`.
+Para o projeto (m=2,c=2,p=1.5): exponente 9.
+
+**t0 e' o parametro de escala da transicao.** O expoente so' e' o
+assintotico quando `t0 << 1`; em `t0 ~ 0.1` (regiao real do projeto,
+rmin 3.2-4.36) a correcao e' grande (beta ~ 8.15).
+
+**Regra:** quando uma lei e' assintotica, identifique o parametro
+adimensional que controla a convergencia (aqui `t0 = C/rmin^p`) e reporte
+o valor DELE na regiao de interesse. Sem isso, "expoente 9" sugere que 9
+vale sempre, e vale so' quando `t0 << 1`.
+
+## L88. Normalizar em rmax, quando rmax depende do parametro variado (TERCEIRA vez)
+
+No #29 a funcao de variancia fazia `lW = lW - lW[-1]`, onde `lW[-1]` e' o
+valor em `r = rmax`, e `rmax = 1000*rmin`. A escala de `W` passou a depender
+de `rmin`, e como `Var ~ 1/W`, isso injetou um fator `rmin^-dependente`:
+`beta` saiu `-4` em vez de `-10`.
+
+Correcao: ancorar num `r_ref` ABSOLUTO (`W(r_ref=1)`), nunca em `rmax`.
+
+**Isto e' o mesmo erro da L84**, onde `N = 60*ln(rmax/rmin)` dependia de
+`rmin`. Duas formas do mesmo defeito: **qualquer quantidade usada para
+escalar/normalizar NAO pode depender do parametro que esta' sendo variado**.
+
+**Regra pratica:** antes de rodar uma varredura, liste tudo que entra no
+calculo e marque o que depende do parametro. Se algo depende e nao deveria,
+o resultado vai ter um expoente errado por um inteiro -- e o inteiro vai
+parecer fisica.
+
+## L89. O sinal de um expoente negativo pode ser a lei, nao um bug
+
+No #29, `beta_proj = -10.0000` exato. Passei duas rodadas tentando
+"consertar" antes de ver que era a resposta certa:
+
+    Var_proj = 1/G_proj,  G_proj ~ rmin^(-10)  =>  Var_proj ~ rmin^(+10)
+    d ln Var/d ln rmin = +10
+
+`G_proj` cresce com `rmin` porque e' um QUADRADO de distancia (sempre >= 0).
+A Gram crua decresce (`rmin^-9`) porque e' um produto interno de sinal livre.
+
+**Regra:** antes de tratar um expoente inesperado como bug, pergunte se a
+grandeza no numerador e' quadrado (>=0) ou produto interno (sinal livre).
+Isso decide o sinal do expoente e nao ha' erro nenhum.
+
+## L90. "Nao muda o expoente" pode depender de qual objeto voce compara
+
+No #28 medi `Var` cru vs `Var` projetado com o MESMO N e a diferenca foi
+0.008 -- conclui "projecao nao muda expoente". No #29, comparando os
+objetos certos (G, nao Var) com pesos diferentes, a diferenca e' EXATAMENTE 1.
+
+As duas coisas sao verdadeiras e nao se contradizem:
+
+    mesmo peso      -> efeito desprezivel (0.008)
+    peso diferente  -> efeito exato 1 no expoente da Gram
+
+**Regra:** antes de afirmar "X nao afeta Y", diga em que regime, com que
+peso/controle, e comparando qual objeto. "Nao afeta" sem regime e' uma
+afirmacao que o proximo experimento derruba.
