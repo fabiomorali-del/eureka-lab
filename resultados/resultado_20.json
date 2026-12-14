@@ -1,0 +1,219 @@
+{
+  "experimento": 20,
+  "titulo": "Autocorrecao: PR era da parametrizacao; posto real = 7",
+  "nao_invariante": [
+    {
+      "param": "canonica",
+      "PR": 1.0507148757902462,
+      "lam1": 9.752670447868663
+    }
+  ],
+  "angulos_invariantes": [
+    {
+      "m": 2,
+      "n": 3,
+      "R_medido": 0.9958609488047984,
+      "R_teo": 0.9958591954639384
+    },
+    {
+      "m": 2,
+      "n": 6,
+      "R_medido": 0.9583355268984133,
+      "R_teo": 0.9583148474999099
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "R_medido": 0.9897484799271451,
+      "R_teo": 0.989743318610787
+    },
+    {
+      "m": 4,
+      "n": 7,
+      "R_medido": 0.9843164497244212,
+      "R_teo": 0.9843059135695007
+    },
+    {
+      "m": 2,
+      "n": 11,
+      "R_medido": 0.8807803341359091,
+      "R_teo": 0.8806947647727111
+    }
+  ],
+  "posto_robusto": [
+    {
+      "var": "n_ordens",
+      "valor": 8,
+      "posto": 7
+    },
+    {
+      "var": "n_ordens",
+      "valor": 12,
+      "posto": 7
+    },
+    {
+      "var": "n_ordens",
+      "valor": 16,
+      "posto": 7
+    },
+    {
+      "var": "n_ordens",
+      "valor": 24,
+      "posto": 7
+    },
+    {
+      "var": "n_ordens",
+      "valor": 40,
+      "posto": 7
+    },
+    {
+      "var": "n_ordens",
+      "valor": 80,
+      "posto": 7
+    },
+    {
+      "var": "peso_c",
+      "valor": 0,
+      "posto": 7
+    },
+    {
+      "var": "peso_c",
+      "valor": 2,
+      "posto": 7
+    },
+    {
+      "var": "peso_c",
+      "valor": 4,
+      "posto": 7
+    },
+    {
+      "var": "peso_c",
+      "valor": 6,
+      "posto": 7
+    },
+    {
+      "var": "peso_c",
+      "valor": 8,
+      "posto": 7
+    },
+    {
+      "var": "peso_c",
+      "valor": 10,
+      "posto": 7
+    },
+    {
+      "var": "r_max",
+      "valor": 20.0,
+      "posto": 7
+    },
+    {
+      "var": "r_max",
+      "valor": 100.0,
+      "posto": 7
+    },
+    {
+      "var": "r_max",
+      "valor": 1000.0,
+      "posto": 7
+    },
+    {
+      "var": "r_max",
+      "valor": 10000.0,
+      "posto": 7
+    },
+    {
+      "var": "base_pow",
+      "valor": 0.5,
+      "posto": 7
+    },
+    {
+      "var": "base_pow",
+      "valor": 1.0,
+      "posto": 7
+    },
+    {
+      "var": "base_pow",
+      "valor": 1.5,
+      "posto": 7
+    },
+    {
+      "var": "base_pow",
+      "valor": 3.0,
+      "posto": 7
+    }
+  ],
+  "lei_rmin": {
+    "por_rmin": [
+      {
+        "r_min": 0.5,
+        "posto": 8,
+        "s1_sobre_s8": 41454042.45090402
+      },
+      {
+        "r_min": 0.8,
+        "posto": 10,
+        "s1_sobre_s8": 782702.448911373
+      },
+      {
+        "r_min": 1.0,
+        "posto": 10,
+        "s1_sobre_s8": 251399.65270318303
+      },
+      {
+        "r_min": 1.3,
+        "posto": 10,
+        "s1_sobre_s8": 436178.0152769225
+      },
+      {
+        "r_min": 1.6,
+        "posto": 9,
+        "s1_sobre_s8": 1547760.2989704497
+      },
+      {
+        "r_min": 2.0,
+        "posto": 9,
+        "s1_sobre_s8": 8128766.108626682
+      },
+      {
+        "r_min": 2.5,
+        "posto": 8,
+        "s1_sobre_s8": 46268621.30175587
+      },
+      {
+        "r_min": 3.2,
+        "posto": 7,
+        "s1_sobre_s8": 300164516.0633312
+      },
+      {
+        "r_min": 5.0,
+        "posto": 6,
+        "s1_sobre_s8": 7759470094.143804
+      },
+      {
+        "r_min": 7.0,
+        "posto": 6,
+        "s1_sobre_s8": 85380992969.28087
+      },
+      {
+        "r_min": 10.0,
+        "posto": 5,
+        "s1_sobre_s8": 1061243968315.4316
+      }
+    ],
+    "lei": {
+      "a": 10.957672250077993,
+      "b": 7.302271785076863,
+      "r2": 0.9996740613226951
+    }
+  },
+  "cai": [
+    "#16 posto ~1 e PR(N)",
+    "#18 PR=ln(x)/4",
+    "#19 lambda_1*PR=N*I1/I2"
+  ],
+  "fica": [
+    "#15 R(m,m+1)",
+    "#16 R_mn Cauchy e det",
+    "#20 posto=7 independente de n/peso/r_max/base"
+  ]
+}

@@ -1380,3 +1380,73 @@ Sobrou nosso apenas: a identidade `lambda_1*PR = N*I1/I2`, o `K` por classe
 LEIA antes de reivindicar. Snippet de busca nao basta -- o resumo do meu
 resultado estava no corpo, nao no abstract. Reivindicar novidade sobre coisa
 publicada custa mais credibilidade que a descoberta rende.
+
+## L63. Posto efetivo (PR) NAO e' invariante a reparametrizacao da mesma familia
+
+**O erro mais caro ate' agora.** Medi o participation ratio da Gram das
+deformacoes `1/r^m` e conclui "posto ~1" nos #16, #18 e #19. Apresentei como
+propriedade FISICA. **Nao e'.**
+
+O subespaco projetado e' o mesmo objeto, mas posso escreve-lo como `T -> T V`
+com `V` invertivel. A Gram vira `V'GV` e a correlacao muda. Medido no MESMO
+subespaco:
+
+    monomios 1/r^m (canonica)    PR = 1.0507
+    ortonormal (QR)              PR = 3.2835
+    Gram-Schmidt (mantem ordem)  PR = 10.0000
+    Chebyshev no indice m        PR = 1.0257
+    mistura aleatoria det!=0     PR = 1.0069
+
+PR de 1.007 a 10.000. O numero descreve as coordenadas, nao a fisica.
+
+**A distincao que faltava:**
+
+    produtos internos de elementos FIXOS  -> geometricos, INVARIANTES
+    autovalores de Gram de COEFICIENTES   -> dependem de base, a menos que
+                                             a base seja ortonormal
+
+O #16 tinha os dois na mesma secao e eu nao distingui. A formula de Cauchy
+`R_mn` sobrevive (angulos). O "posto ~1" cai.
+
+**Regra:** antes de reportar posto, numero de modos efetivos, entropia
+espectral ou dimensionalidade intrinseca, (a) declare a base e (b) mostre que
+o numero nao muda sob `T -> T*V` com `V` invertivel aleatorio. Se muda, nao
+e' resultado. E' uma escolha de coordenadas disfarcada.
+
+## L64. O invariante de verdade: posto = 7, so' dependente de r_min
+
+Depois de derrubar o PR, procurei o que NAO muda. O posto numerico
+(`# s_k > 1e-8 s_1` do problema branqueado `A = sqrt(w) proj(1/r^m)`):
+
+    INVARIANTE a: numero de ordens (8..80), peso c (0..10),
+                  r_max (20..10000), base do modelo (r^0.5 .. r^3)
+    DEPENDE de:   r_min
+
+    r_min: 0.5->8  0.8->10  1.0->10  1.6->9  2.0->9  2.5->8
+           3.2->7  5.0->6   10.0->5
+
+Maximo 10 em `r_min ~ 1`. Nosso caso (`r_min=3.2`, ISCO de Kerr) da **7**.
+E a razao de escala segue, com `R^2 = 0.9997`:
+
+    ln(s_1/s_8) = 10.958 + 7.302 ln(r_min)
+
+O expoente `7.302 ~ 7` e' o INDICE do autovalor -- contabilidade de expoentes:
+peso `r^-6` mais decaimento `1/r^m`.
+
+**Consequencia pratica:** 7 e' o numero de ordens que o dado separa de fato.
+Nao melhora com mais ordens, mais dados ou outro peso. So' com `r_min` menor,
+que a fisica fixa no ISCO.
+
+## L65. Trate a base como hipotese, nao como notacao
+
+Corolario da L63, e vale alem deste projeto. Toda vez que escrevi "a base
+`{1/r^2, 1/r^3, ...}`", eu estava escolhendo uma parametrizacao e lendo
+propriedades dela como se fossem do objeto. Isso passou por tres experimentos
+(#16, #18, #19) sem ser pego, porque cada um validava o anterior usando a
+MESMA base.
+
+**Regra:** quando um resultado depende de uma escolha (base, gauge,
+normalizacao, unidade), refaca o calculo com uma escolha DIFERENTE antes de
+publicar. Se o numero muda, o resultado era sobre a escolha. E' o mesmo teste
+que a L29 (invariancia de escala) prescreve -- eu apliquei a escala mas nao a
+base.
