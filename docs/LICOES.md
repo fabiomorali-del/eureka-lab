@@ -1673,3 +1673,52 @@ muda n_max de 8.86 para 4.99 -- fator 1.8, nao 5. Se fosse linear daria 5x.
 **Regra:** toda vez que eu escrever "linear em X" numa conclusao, faca uma
 conta de fator com dois pontos da tabela. Linear significa que dobrar X dobra
 Y. Se nao dobra, nao e' linear -- e eu tinha a tabela na frente.
+
+## L77. Valide a identidade por uma rota que NAO a pressupoe
+
+A identidade `G = D H D` do #21 estava "verificada" comparando `G` com `D H D`
+-- mas os dois lados usam a mesma formula. Isso nao e' teste, e' tautologia.
+
+No #25 montei `G` elemento por elemento (so' a definicao `r^-(m+n+c-1)/(m+n+c-1)`,
+sem fatorar nada) e calculei `mp.det` direto. Comparei com
+`r^(-2S) det H` com `det H` por Cauchy. 12/12 combinacoes com dif `0.0e+00`
+em `dps=200`.
+
+**Regra:** quando a identidade tem dois lados, o teste tem que calcular CADA
+LADO por um caminho que nao passe pelo outro. Se os dois caminhos compartilham
+a formula, o "dif = 0" nao prova nada.
+
+## L78. Um teto assintotico nao e' uma media -- e o determinante acumula
+
+O #24 achou `rho = sigma_(k+1)/sigma_k -> 1/(4r)` e eu quase usei isso para
+prever o determinante: `log prod ~ N log s1 + (N(N-1)/2) log(1/(4r))`.
+Erra por 6-12%.
+
+Por que: `1/(4r)` e' o TETO assintotico. As primeiras ordens decaem MUITO
+mais rapido (do #23: 0.0646 em k=4 contra 0.0785 em k=26, para r=3.2). O
+determinante acumula `N(N-1)/2` passos, entao o decaimento acima do teto
+domina.
+
+Medi a taxa media implicita:
+    rho_eff = exp((log prod - N ln s1)/(N(N-1)/2))
+    r=3.2: N=8 -> 0.0454, N=12 -> 0.0514, N=16 -> 0.0555   (1/(4r)=0.0781)
+    r=10 : N=8 -> 0.0147, N=12 -> 0.0166, N=16 -> 0.0178   (1/(4r)=0.0250)
+`rho_eff < 1/(4r)` sempre, subindo com N em direcao ao teto.
+
+**Regra:** ao usar um limite assintotico para prever uma soma/produto, cheque
+se a convergencia e' rapida. Se as primeiras parcelas estao longe do limite, o
+acumulado nao ve o limite.
+
+## L79. O determinante decai como r^(-N^2), nao r^(-N)
+
+Do #21, `det G(r,N) = r^(-2S(N)) det H_N` com
+    S(N) = N(N+1)/2 + 2N + N(c-1)/2.
+Logo `S ~ N^2/2` e `det G ~ r^(-N^2)`.
+
+Consequencia de desenho que eu nao tinha visto: o CUSTO MARGINAL de
+adicionar a ordem N e' `(N + 2 + (c-1)/2) log r` -- LINEAR em N. Cada ordem
+nova custa mais que a anterior, nao um valor fixo.
+
+**Regra:** quando uma soma de expoentes entra no determinante, o expoente total
+cresce quadraticamente e o custo marginal linearmente. Nao extrapole "custo por
+ordem" de uma tabela curta: em N=4 o marginal e' 8.5, em N=128 e' 132.5.

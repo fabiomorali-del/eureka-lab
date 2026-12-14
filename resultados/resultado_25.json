@@ -1,0 +1,202 @@
+{
+  "experimento": 25,
+  "titulo": "Determinante por duas rotas; a taxa media e' menor que 1/(4r)",
+  "validacao_cruzada": {
+    "rota_A": "det G(r) = r^(-2S) det H (#21), det H por Cauchy",
+    "rota_B": "monta G e chama mp.det",
+    "combinacoes": 12,
+    "concordam": 12,
+    "dif_max": 0.0,
+    "dados": [
+      {
+        "N": 5,
+        "r_min": 2.0,
+        "rota_A": -48.773935227303554,
+        "rota_B": -48.773935227303554,
+        "dif": 0.0
+      },
+      {
+        "N": 5,
+        "r_min": 3.2,
+        "rota_A": -64.04905317778996,
+        "rota_B": -64.04905317778996,
+        "dif": 0.0
+      },
+      {
+        "N": 5,
+        "r_min": 10.0,
+        "rota_A": -101.08066738141181,
+        "rota_B": -101.08066738141181,
+        "dif": 0.0
+      },
+      {
+        "N": 8,
+        "r_min": 2.0,
+        "rota_A": -106.83798151641254,
+        "rota_B": -106.83798151641254,
+        "dif": 0.0
+      },
+      {
+        "N": 8,
+        "r_min": 3.2,
+        "rota_A": -136.9182137881396,
+        "rota_B": -136.9182137881396,
+        "dif": 0.0
+      },
+      {
+        "N": 8,
+        "r_min": 10.0,
+        "rota_A": -209.84200791219496,
+        "rota_B": -209.84200791219496,
+        "dif": 0.0
+      },
+      {
+        "N": 12,
+        "r_min": 2.0,
+        "rota_A": -214.98121838234135,
+        "rota_B": -214.98121838234135,
+        "dif": 0.0
+      },
+      {
+        "N": 12,
+        "r_min": 3.2,
+        "rota_A": -271.3816538918296,
+        "rota_B": -271.3816538918296,
+        "dif": 0.0
+      },
+      {
+        "N": 12,
+        "r_min": 10.0,
+        "rota_A": -408.1137678744334,
+        "rota_B": -408.1137678744334,
+        "dif": 0.0
+      },
+      {
+        "N": 16,
+        "r_min": 2.0,
+        "rota_A": -357.45417993429714,
+        "rota_B": -357.45417993429714,
+        "dif": 0.0
+      },
+      {
+        "N": 16,
+        "r_min": 3.2,
+        "rota_A": -447.6948767494784,
+        "rota_B": -447.6948767494784,
+        "dif": 0.0
+      },
+      {
+        "N": 16,
+        "r_min": 10.0,
+        "rota_A": -666.4662591216444,
+        "rota_B": -666.4662591216444,
+        "dif": 0.0
+      }
+    ]
+  },
+  "taxa_media": {
+    "forma": "rho_eff = exp((log prod - N ln s1)/(N(N-1)/2))",
+    "achado": "rho_eff < 1/(4r) sempre, subindo com N; 1/(4r) e' TETO assintotico, nao media",
+    "dados": [
+      {
+        "N": 8,
+        "r_min": 3.2,
+        "logprod_exato": -136.9182137881396,
+        "logprod_com_1_sobre_4r": -121.71628488463467,
+        "razao_exato_prev": 1.124896425469391,
+        "rho_eff": 0.045394187843722816,
+        "um_sobre_4r": 0.078125
+      },
+      {
+        "N": 8,
+        "r_min": 10.0,
+        "logprod_exato": -209.84200791219496,
+        "logprod_com_1_sobre_4r": -194.9380463398437,
+        "razao_exato_prev": 1.0764548627227368,
+        "rho_eff": 0.014681548231678948,
+        "um_sobre_4r": 0.025
+      },
+      {
+        "N": 12,
+        "r_min": 3.2,
+        "logprod_exato": -271.3816538918296,
+        "logprod_com_1_sobre_4r": -243.7611114150181,
+        "razao_exato_prev": 1.1133098807946682,
+        "rho_eff": 0.05140919462540593,
+        "um_sobre_4r": 0.078125
+      },
+      {
+        "N": 12,
+        "r_min": 10.0,
+        "logprod_exato": -408.1137678744334,
+        "logprod_com_1_sobre_4r": -380.9401764085,
+        "razao_exato_prev": 1.071332962887049,
+        "rho_eff": 0.016562725885960066,
+        "um_sobre_4r": 0.025
+      },
+      {
+        "N": 16,
+        "r_min": 3.2,
+        "logprod_exato": -447.6948767494784,
+        "logprod_com_1_sobre_4r": -406.5970606896413,
+        "razao_exato_prev": 1.1010775040776977,
+        "rho_eff": 0.05546922195499022,
+        "um_sobre_4r": 0.078125
+      },
+      {
+        "N": 16,
+        "r_min": 10.0,
+        "logprod_exato": -666.4662591216444,
+        "logprod_com_1_sobre_4r": -625.9643777429793,
+        "razao_exato_prev": 1.064703172926072,
+        "rho_eff": 0.0178385196903838,
+        "um_sobre_4r": 0.025
+      }
+    ],
+    "consequencia": "prever det com rho=1/(4r) supera o det real em 6-12%"
+  },
+  "escala_determinante": {
+    "forma": "log det G(r,N) = -2S(N) log r + log det H_N",
+    "S": "N(N+1)/2 + 2N + N(c-1)/2",
+    "limite": "S/N^2 -> 1/2, logo det ~ r^(-N^2)",
+    "custo_marginal": "(N + 2 + (c-1)/2) log r, LINEAR em N",
+    "dados": [
+      {
+        "N": 4,
+        "S": 24.0,
+        "S_sobre_N2": 1.5,
+        "custo_marginal": 8.5
+      },
+      {
+        "N": 8,
+        "S": 64.0,
+        "S_sobre_N2": 1.0,
+        "custo_marginal": 12.5
+      },
+      {
+        "N": 16,
+        "S": 192.0,
+        "S_sobre_N2": 0.75,
+        "custo_marginal": 20.5
+      },
+      {
+        "N": 32,
+        "S": 640.0,
+        "S_sobre_N2": 0.625,
+        "custo_marginal": 36.5
+      },
+      {
+        "N": 64,
+        "S": 2304.0,
+        "S_sobre_N2": 0.5625,
+        "custo_marginal": 68.5
+      },
+      {
+        "N": 128,
+        "S": 8704.0,
+        "S_sobre_N2": 0.53125,
+        "custo_marginal": 132.5
+      }
+    ]
+  }
+}
