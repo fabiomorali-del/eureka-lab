@@ -1,0 +1,46 @@
+{
+  "experimento": 36,
+  "sigma": 0.05,
+  "T": 40,
+  "replicas": 60,
+  "mesma_amostra": {
+    "freq_deteccao": 1.0,
+    "nota": "z de etapa 2 e' sempre significativo: o split foi escolhido para maximizar z"
+  },
+  "amostra_nova": {
+    "expoente": -0.28225280763568983,
+    "pontos": [
+      {
+        "N": 100,
+        "d50": 0.03000000000000001,
+        "erro_atribuicao": 0.3164705882352941
+      },
+      {
+        "N": 200,
+        "d50": 0.03409352153851483,
+        "erro_atribuicao": 0.2996232986061609
+      },
+      {
+        "N": 400,
+        "d50": 0.024826636523224817,
+        "erro_atribuicao": 0.3460317143966869
+      },
+      {
+        "N": 800,
+        "d50": 0.019538116815514706,
+        "erro_atribuicao": 0.37736437549102786
+      },
+      {
+        "N": 1600,
+        "d50": 0.014899888810467863,
+        "erro_atribuicao": 0.40551038719309557
+      }
+    ]
+  },
+  "referencias": {
+    "cego": -0.25,
+    "informado": -0.5
+  },
+  "erro_atribuicao": "depende so' de delta/se, NAO de N: identico em N=100/400/1600; concorda com Phi(-delta/2se)",
+  "veredito": "NAO transmite: -0.28 vs cego -0.25. N^(-1/4) e' teto real; nao ha' pos-processamento da saida cega que recupere a informacao que ela nao mediu"
+}

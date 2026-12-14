@@ -233,16 +233,17 @@ experimento_32_encerramento.py      # PLACAR: 0 resultados novos em 11 experimen
 experimento_33_clustering_resolucao.py  # tentei um problema aberto e falhei
 experimento_34_split_recursivo.py   # split com teste global: nao monotono
 experimento_35_fronteira_deteccao.py  # cego N^(-1/4) vs informado N^(-1/2)
+experimento_36_duas_etapas.py       # a particao cega NAO transmite (-0.28)
 receitas.py                          # receitas PySR 2.x testadas (reuso)
 docs/
-  LICOES.md                          # 106 lições medidas — incluindo os erros cometidos
-  EXPERIMENTO-02..35.md              # um documento por experimento
+  LICOES.md                          # 109 lições medidas — incluindo os erros cometidos
+  EXPERIMENTO-02..36.md              # um documento por experimento
   TESTE-NAO-CIRCULAR.md              # desenho: as rotas para sair da circularidade
   ESTADO-DA-ARTE.md                  # varredura arXiv/GitHub: o que muda o roteiro
   TRILHA.md                          # comandos verificados nesta máquina
   referencias-verificadas.json       # 22 refs de agente, checadas na API do arXiv
 resultados/
-  resultado_01..35.json              # fronteiras, Fisher, vereditos
+  resultado_01..36.json              # fronteiras, Fisher, vereditos
   experimento_01.png                 # lei descoberta vs verdade oculta
   parecer_thorne.md                  # parecer do físico teórico (agente LLM)
   ias/CONSOLIDADO.md                 # painel IAS: convergências, dissent, o que falhou
@@ -250,7 +251,7 @@ resultados/
 
 ## Lições que este repo guarda
 
-`docs/LICOES.md` registra **106 coisas** medidas aqui, incluindo erros meus que
+`docs/LICOES.md` registra **109 coisas** medidas aqui, incluindo erros meus que
 foram corrigidos. As mais caras:
 
 - **L91/L94 — busque o prior art ANTES de construir.** O #30 achou dois artigos
@@ -307,6 +308,15 @@ Depois vieram **cinco autocorreções**:
 
 **#30 — auditoria de prior art: 9 itens rebaixados. #32 — o placar: 0 resultados
 novos em 11 experimentos.** Tudo em `docs/EXPERIMENTO-32.md`, com as fontes.
+
+**#36 — fechei a via do pós-processamento.** Se o custo cego é `N^(−1/4)`,
+um método em duas etapas recuperaria `N^(−1/2)`? **Não.** Na mesma amostra a
+detecção dá **freq = 1.000 sempre** (o split foi escolhido para maximizar `z` —
+testar depois é ler de volta o critério). Em amostra nova, expoente **−0.2823**,
+praticamente o cego. A partição tem ~30% de erro de atribuição, e esse erro
+depende só de `δ/se`, não de `N` (verificado: 0.303/0.305/0.302 em
+N=100/400/1600). O `N^(−1/4)` é **teto real**, não defeito corrigível. Ver
+`docs/EXPERIMENTO-36.md`.
 
 **#35 — o achado mais sólido da linha.** O limite de resolução do paper
 (`Δ ~ N^(−1/2)`, Eqs. 48–53) **não é o limiar do teste que eles usam**. Medi os

@@ -2261,3 +2261,59 @@ informado precisa de 4x.
 estrutura. Todo limite tipo Cramer-Rao pressupoe isso. Um metodo automatico
 que precisa DESCOBRIR a estrutura paga um expoente extra -- aqui, metade do
 expoente. Nao e' contradicao do paper, e' uma distincao que ele nao faz.
+
+## L107. Selecionar a particao com os dados e testa-la nos mesmos dados da' freq=1.0
+
+Tentei um metodo em duas etapas: etapa 1 acha a particao por split otimo, etapa
+2 testa a diferenca entre as medias dessa particao. Na MESMA amostra:
+
+  delta=0.05, N=400 -> freq de deteccao 1.000
+  delta=0.20, N=400 -> freq de deteccao 1.000
+  delta=0.50, N=400 -> freq de deteccao 1.000
+
+Nao existe limiar: detecta SEMPRE. Porque o split foi ESCOLHIDO para maximizar
+o z; testar esse z depois e' ler de volta o criterio de escolha, nao testar.
+
+Em amostra NOVA (particao pre-fixada), o mesmo procedimento da' expoente -0.28,
+praticamente o cego (-0.25) e longe do informado (-0.50). Ou seja: nao havia
+nada a transmitir.
+
+**Regra:** sempre que um criterio de selecao e um teste usam os mesmos dados,
+a taxa de deteccao vai a 1.0 sob H0 e o analista confunde isso com poder. A
+unica medida valida e' aplicar a particao selecionada a uma amostra
+INDEPENDENTE. Se o numero nao sobrevive a isso, ele era o vies.
+
+## L108. Erro de atribuicao de rotulo: rotulo e' arbitrario, o erro nao e' 1
+
+Bug meu no #36: calculei erro de atribuicao como `mean(rot != verdade)` e deu
+1.000 para delta=1.0 -- ou seja, "100% errado" com separacao de 20 desvios,
+impossivel. Causa: o split atribui 1 ao TOPO de b (maior expoente), enquanto
+minha "verdade" marcava 1 no primeiro grupo. Rotulo binario e' ARBITRARIO.
+
+Fix: erro = min(mean(rot != verdade), mean((1-rot) != verdade)).
+
+**Regra:** com rotulo binario simetrico, qualquer metrica de concordancia tem
+que ser invariante a troca de rotulo. Achar "modelo destruido" (erro ~1.0)
+quando o modelo poderia estar perfeito com rotulos trocados e' um bug, nao um
+resultado. Cheque `min(erro, 1-erro)` antes de se assustar.
+
+## L109. Metrica que "depende de N" pode ser artefato da grade do sweep
+
+No #36 o erro de atribuicao parecia crescer com N: 0.316 -> 0.406 ao longo do
+sweep. Parecia um efeito -- mais sistemas, pior recuperacao.
+
+Controle: fixei a separacao ADIMENSIONAL delta/se e variei N:
+  N=100, 400, 1600 com delta/se=1 -> 0.303, 0.305, 0.302
+  com delta/se=2                  -> 0.161, 0.162, 0.163
+Praticamente identico. O erro depende so' de delta/se e concorda com
+Phi(-delta/(2se)) na faixa <= 2.
+
+O crescimento aparente vinha de a grade de delta ser GEOMETRICA em N no sweep
+(delta_50 escala com N), entao N maior caia em delta/se menor -- e erro maior.
+Era a grade, nao a fisica.
+
+**Regra:** quando uma metrica parece depender do tamanho da amostra, fixe a
+variavel ADIMENSIONAL relevante (aqui delta/se) e varie N sozinho. Se o efeito
+desaparecer, ele era composicao da grade de varredura com a escala do ponto de
+operacao. E' a mesma armadilha da L103 e da L84/L88: variavel de interesse
+carregada junto com uma grandeza que nao devia entrar.
