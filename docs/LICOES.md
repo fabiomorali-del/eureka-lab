@@ -1815,3 +1815,51 @@ total, mas e' sistematico.
 **Regra:** depois de qualquer ajuste em log-log, refaca o ajuste em janelas e
 olhe o expoente local. Se ele deriva monotonicamente numa direcao, ha' um termo
 subdominante e o expoente "unico" e' efetivo, nao estrutural. Reporte a faixa.
+
+## L84. N nao pode depender do parametro que voce esta' variando
+
+No #27 e na 1a versao do #28 eu usei `N = 60*ln(rmax/rmin)` pontos na grade.
+O `N` entao DEPENDE de `rmin`. Comparar `Var(rmin=1e3)` com `Var(rmin=1e4)`
+compara duas QUADRATURAS DIFERENTES, e o expoente sai com off-by-one:
+
+    N fixo (200/1000/4000): expoente = 11.0052 / 11.0002 / 11.0000
+    N = 60 ln(rmax/rmin)  : expoente = 12.0000     <- +1 artificial
+
+**Regra:** ao varrer um parametro, TODOS os outros parametros da discretizacao
+ficam FIXOS. Se `N` escala com o que voce varia, a diferenca entre duas
+medidas mistura "efeito do parametro" com "efeito da resolucao".
+
+**Efeito colateral descoberto:** os "expoentes locais subindo de 9.09 a 9.95"
+que eu reportei no #27 como fenomeno fisico estavam CONTAMINADOS por isso.
+A deriva pode ser real, mas parte dela e' artefato meu.
+
+## L85. Verificar um numero contra outro experimento que calcula o MESMO objeto nao e' validacao
+
+Na 1a versao do #28 eu montei 27 combinacoes de (c, p_max, m), todas com
+"erro < 1%", e ia publicar como confirmacao da lei `beta = 2c p_max + 2m`.
+Era CIRCULAR: o loop chamava a mesma funcao `var_k` que o #27 usou.
+
+    #27 reportou   : 9.7041
+    #28 recalculou : 9.7081    <- mesmo objeto, outra densidade
+
+Concordar aqui nao prova nada. O que provou algo foi o caso PURO, onde um
+lado e' quadratura e o outro e' forma fechada `(P-1) rmin^(P-1)`:
+razao 0.999998 em 6/6.
+
+**Regra:** para validar, os dois lados tem que ser derivados por caminhos
+DIFERENTES. Duas execucoes do mesmo codigo com parametros diferentes nao sao
+dois caminhos -- sao o mesmo caminho duas vezes. Teste: se eu apagar o codigo
+de um dos lados e reescreve-lo do zero, ele ainda da' o mesmo numero? Se nao
+posso responder, nao e' validacao.
+
+## L86. Uma "lei" que nasce de tabela circular herda o erro da tabela
+
+A lei `beta = 2c p_max + 2m` nasceu do ajuste na tabela circular do L85 e
+carregava um +1 errado (o certo e' `2c p_max + 2m - 1`). Tambem escrevi que
+"o +1 vem da projecao FWL", e MEDI que nao: projetado e cru dao o mesmo
+expoente (dif 0.008).
+
+**Regra:** quando um ajuste empirico produz um inteiro "quase redondo" com
+desvio sistematico, desconfie do inteiro, nao do dado. O `+1` que eu queria
+era artefato de quadratura (L84) e eu o reinterpretei como efeito fisico da
+projecao. Duas explicacoes inventadas para o mesmo ruido numerico.

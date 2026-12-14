@@ -1,0 +1,140 @@
+{
+  "experimento": 28,
+  "titulo": "Forma fechada do expoente; tres autocorrecoes",
+  "resultado_verificado": {
+    "forma": "Var = (2c p_max + 2m - 1) * rmin^(2c p_max+2m-1)",
+    "dominio": "caso puro W = r^-a, rmax >> rmin",
+    "validacao": "quadratura numerica vs forma fechada",
+    "combinacoes": 6,
+    "dentro_1e4": 6.0,
+    "dados": [
+      {
+        "a": 3.0,
+        "m": 2,
+        "expoente": 6.0,
+        "numerico": 5.999994061286452e+18,
+        "fechada": 6e+18,
+        "razao": 0.9999990102144087
+      },
+      {
+        "a": 3.0,
+        "m": 3,
+        "expoente": 8.0,
+        "numerico": 7.999987274193892e+24,
+        "fechada": 8.000000000000001e+24,
+        "razao": 0.9999984092742364
+      },
+      {
+        "a": 6.0,
+        "m": 2,
+        "expoente": 9.0,
+        "numerico": 8.999982502023649e+27,
+        "fechada": 9e+27,
+        "razao": 0.9999980557804055
+      },
+      {
+        "a": 6.0,
+        "m": 3,
+        "expoente": 11.0,
+        "numerico": 1.0999969670202635e+34,
+        "fechada": 1.0999999999999999e+34,
+        "razao": 0.9999972427456942
+      },
+      {
+        "a": 7.0,
+        "m": 2,
+        "expoente": 10.0,
+        "numerico": 9.999976669375259e+30,
+        "fechada": 1e+31,
+        "razao": 0.9999976669375259
+      },
+      {
+        "a": 7.0,
+        "m": 3,
+        "expoente": 12.0,
+        "numerico": 1.1999961398460187e+37,
+        "fechada": 1.2e+37,
+        "razao": 0.9999967832050156
+      }
+    ],
+    "nota": "para o projeto c=2,p_max=1.5,m=2: expoente 9; o #22 estava certo no assintotico"
+  },
+  "correcoes_minhas": {
+    "c1_projecao": {
+      "afirmei": "o +1 vem da projecao FWL",
+      "medido": "projetado e cru dao o mesmo expoente (dif 0.008)",
+      "status": "hipotese refutada",
+      "dados": [
+        {
+          "m": 2,
+          "cru": 9.699765648920224,
+          "projetado": 9.7081360542229,
+          "dif": 0.008370405302676076
+        },
+        {
+          "m": 3,
+          "cru": 11.699931168588561,
+          "projetado": 11.706126523814511,
+          "dif": 0.006195355225949939
+        }
+      ]
+    },
+    "c2_n_depende_de_rmin": {
+      "afirmei": "o expoente e' 12 para m=3, c=2",
+      "medido": "com N fixo e' 11.0000; o 12.0000 era off-by-one",
+      "causa": "N = 60 ln(rmax/rmin) muda a quadratura entre rmin",
+      "contamina": "#27 (expoentes locais 9.09-9.95)",
+      "dados": [
+        {
+          "N": 200,
+          "expoente": 11.005154470373375
+        },
+        {
+          "N": 1000,
+          "expoente": 11.000209734414186
+        },
+        {
+          "N": 4000,
+          "expoente": 11.000013101643466
+        }
+      ]
+    },
+    "c3_p_local": {
+      "afirmei": "beta(r) = 2c p_local(r) + 2m - 1 explica o 9.70",
+      "medido": "prediz 8.97-9.00, real 9.71-9.85; erro 0.88",
+      "status": "hipotese refutada",
+      "dados": [
+        {
+          "janela": "1e+01-1e+02",
+          "p_local": 1.493282106513161,
+          "predito": 8.973128426052643,
+          "medido": 9.853105955491047,
+          "erro": 0.8799775294384045
+        },
+        {
+          "janela": "1e+02-1e+03",
+          "p_local": 1.4997866367212818,
+          "predito": 8.999146546885127,
+          "medido": 9.824020786227434,
+          "erro": 0.8248742393423072
+        },
+        {
+          "janela": "1e+03-1e+04",
+          "p_local": 1.4999932519370325,
+          "predito": 8.99997300774813,
+          "medido": 9.7081360542229,
+          "erro": 0.7081630464747697
+        }
+      ]
+    }
+  },
+  "circularidade_admitida": {
+    "fato": "o sweep mede o mesmo objeto do #27; concordar nao e' validar",
+    "unica_validacao": "caso puro (quadratura vs algebra)"
+  },
+  "aberto": {
+    "pergunta": "por que 9.70 e nao 9?",
+    "pista": "W = (r^1.5+0.8)^-4 e' menor que r^-6 em r pequeno (0.0953 vs 1 em r=1): o peso e' suprimido perto de rmin e o integral age como se comecasse mais longe",
+    "status": "forma fechada nao derivada"
+  }
+}
