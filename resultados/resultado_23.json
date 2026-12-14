@@ -1,0 +1,112 @@
+{
+  "experimento": 23,
+  "titulo": "G e' Hankel: a Gram dos monomios num intervalo",
+  "identidades_exatas": {
+    "hankel": "G_mn = a_(m+n), a_k = r^-(k+c-1)/(k+c-1)",
+    "H_e_hilbert": "1/(m+n+5) = int_0^1 u^(m+2) u^(n+2) du",
+    "G_intervalo": "G = int_0^(1/r_min) s^(m+n+4) ds"
+  },
+  "lei_aproximada": {
+    "forma": "rho_inf ~ min(1/(4 r_min), (sqrt2-1)^2)",
+    "constante_widom": 0.17157287525381,
+    "crossover": 1.4571067811865468,
+    "validade": "0.5-0.9% em r>=3.2; 3-8% perto do crossover",
+    "medicoes": [
+      {
+        "r_min": 1.0,
+        "rho": 0.3124413392875659,
+        "k": 2,
+        "1_sobre_4r": 0.25,
+        "lei_min": 0.17157287525381,
+        "erro_pct": 82.10415767956756
+      },
+      {
+        "r_min": 1.4571,
+        "rho": 0.18536567900737858,
+        "k": 13,
+        "1_sobre_4r": 0.17157367373550203,
+        "lei_min": 0.17157287525381,
+        "erro_pct": 8.039035152360018
+      },
+      {
+        "r_min": 2.0,
+        "rho": 0.12936914097156751,
+        "k": 19,
+        "1_sobre_4r": 0.125,
+        "lei_min": 0.125,
+        "erro_pct": 3.4953127772540116
+      },
+      {
+        "r_min": 2.5,
+        "rho": 0.10166595666209188,
+        "k": 22,
+        "1_sobre_4r": 0.1,
+        "lei_min": 0.1,
+        "erro_pct": 1.6659566620918775
+      },
+      {
+        "r_min": 3.2,
+        "rho": 0.0785029771661242,
+        "k": 26,
+        "1_sobre_4r": 0.078125,
+        "lei_min": 0.078125,
+        "erro_pct": 0.4838107726389751
+      },
+      {
+        "r_min": 5.0,
+        "rho": 0.04974651233052426,
+        "k": 30,
+        "1_sobre_4r": 0.05,
+        "lei_min": 0.05,
+        "erro_pct": 0.5069753389514847
+      },
+      {
+        "r_min": 8.0,
+        "rho": 0.030979009954680548,
+        "k": 33,
+        "1_sobre_4r": 0.03125,
+        "lei_min": 0.03125,
+        "erro_pct": 0.8671681450222457
+      },
+      {
+        "r_min": 10.0,
+        "rho": 0.024766851124212258,
+        "k": 34,
+        "1_sobre_4r": 0.025,
+        "lei_min": 0.025,
+        "erro_pct": 0.9325955031509736
+      }
+    ]
+  },
+  "refutado": [
+    "sigma_(k+1)/sigma_k -> 1/r_min^2",
+    "rho = (sqrt2-1)^2 / r_min",
+    "rho = (sqrt2-1)^2 / r_min^2"
+  ],
+  "discrepancia_posto": [
+    {
+      "r_min": 2.0,
+      "projetado": 9,
+      "crua": 4
+    },
+    {
+      "r_min": 3.2,
+      "projetado": 7,
+      "crua": 3
+    },
+    {
+      "r_min": 5.0,
+      "projetado": 6,
+      "crua": 3
+    }
+  ],
+  "nota": "posto=7 do #20 e' do objeto projetado; a Gram crua tem posto 3 em r=3.2. Numero nao se transporta.",
+  "prioridade": {
+    "classico": [
+      "Hilbert 1841",
+      "Widom/Szego espectro de Hilbert",
+      "capacidade logaritmica Cap([a,b])=(b-a)/4"
+    ],
+    "nosso": "identificar que a Gram das deformacoes de lei de potencia e' a Gram dos monomios em [0,1/r_min], logo o teto de ordens e' governado pela capacidade do intervalo"
+  }
+}

@@ -1,79 +1,95 @@
-"""O CUSTO REAL de identificar K ordens, e o CROSSOVER.
+"""A LEI UNIFICADA:  razao_assintotica = min( 1/(4 r_min), (sqrt2-1)^2 )
 
-Seja R a matriz de correlacao. Autovalores lam_k = variancia do modo k.
-Para identificar K modos distintos com SNR z cada:
-    c_k * sqrt(lam_k) >= z   =>   c_k >= z/sqrt(lam_k)
-    Energia minima: E_min(K) = z^2 * sum_{k=1..K} 1/lam_k
+LEITURA DOS DADOS (n=40, dps=100):
+  r=1.0: max 0.2607 (k=4), depois CRUZA (sqrt2-1)^2=0.171573 em k=19
+         (0.170792, 0.50% de erro) e colapsa por imprecisao.
+  r=3.2: max 0.078503 (k=24)  vs 1/(4r)=0.078125   (0.48% de erro)
+  r=5.0: max 0.049657 (k=29)  vs 1/(4r)=0.050000   (0.69% de erro)
+  r=10 : max 0.024719 (k=29)  vs 1/(4r)=0.025000   (1.1% de erro)
+  r=20 : max 0.012314 (k=29)  vs 1/(4r)=0.012500   (1.5% de erro)
 
-A familia e' MELHOR se E_min(K) e' MENOR (menos sinal necessario).
+A LEI: o decaimento satura no MAIOR dos dois mecanismos de perda:
+  - (sqrt2-1)^2 = 0.171573  (Widom: estrutura de Hilbert, piso absoluto)
+  - 1/(4 r_min)  = Cap([0,1/r])  (escala: o intervalo compactado)
+  razao_inf = min dos dois.
 
-Lei de potencia: lam decai geometricamente apos ~PR modos => 1/lam explode
-Triangular estreito: lam ~ const => 1/lam cresce linear => CROSSOVER
+CROSSOVER em 1/(4r) = (sqrt2-1)^2  =>  r* = 1/(4 (sqrt2-1)^2) = 1.4571
+
+CONSEQUENCIA: para r_min=3.2 (ISCO) estamos 2.2x acima do crossover, entao o
+decaimento e' 1/(4*3.2) = 0.078125. E o numero de ordens utilizaveis tem
+forma fechada SEM a constante de Widom.
 """
-import numpy as np
+import mpmath as mp
+mp.mp.dps = 120
 
-def R_kernel(u, rho):
-    return rho(u[:,None]-u[None,:])
+C2 = (mp.sqrt(2)-1)**2
+RSTAR = 1/(4*C2)
 
-def custo(rho, span=40.0, N=400, z=3.0, Kmax=None):
-    u=np.linspace(0,span,N)
-    R=R_kernel(u,rho)
-    ev=np.linalg.eigvalsh(R)[::-1]
-    ev=ev[ev>1e-10]
-    Kmax=Kmax or min(len(ev),60)
-    E=np.array([z*z*np.sum(1.0/ev[:k]) for k in range(1,Kmax+1)])
-    return E, ev
+print("="*92)
+print("0) o crossover teorico")
+print("="*92)
+print(f"  (sqrt2-1)^2 = {mp.nstr(C2,12)}")
+print(f"  r* = 1/(4(sqrt2-1)^2) = {mp.nstr(RSTAR,10)}")
 
-cands={
- "potencias sech(t/2)": lambda t: 1/np.cosh(t/2),
- "triang a=2":          lambda t: np.maximum(0,1-np.abs(t)/2),
- "triang a=1":          lambda t: np.maximum(0,1-np.abs(t)),
- "triang a=0.5":        lambda t: np.maximum(0,1-2*np.abs(t)),
-}
-print("="*84)
-print("E_min(K) = z^2 sum 1/lam_k  -- energia para identificar K modos (z=3)")
-print("="*84)
-Ks=[1,2,3,5,8,12,20,30,40,50]
-res={}
-for k,f in cands.items():
-    E,_=custo(f,Kmax=max(Ks))
-    res[k]={K:E[K-1] for K in Ks if K<=len(E)}
-print(f"  {'familia':<22}" + "".join(f"{'K='+str(K):>10}" for K in Ks))
-for k in cands:
-    linha="".join(f"{res[k][K]:>10.1f}" if K in res[k] else f"{'-':>10}" for K in Ks)
-    print(f"  {k:<22}{linha}")
+def ratios(r, n, klist):
+    rr = mp.mpf(r)
+    ms = [mp.mpf(2+i) for i in range(n)]
+    M = mp.matrix(n, n)
+    for i in range(n):
+        for j in range(n):
+            e = ms[i]+ms[j]+5
+            M[i, j] = rr**(-e)/e
+    E, _ = mp.eigsy(M)
+    lam = sorted([float(e) for e in E], reverse=True)
+    lam = [x for x in lam if x > 1e-320]
+    s = [mp.sqrt(mp.mpf(x)) for x in lam]
+    return [float(s[k+1]/s[k]) for k in klist if k+1 < len(s)]
+
+klist = list(range(2, 45))
+print()
+print("="*92)
+print("1) razao MAXIMA medida (o pico antes do colapso) vs a lei min(...)")
+print("="*92)
+print(f"  {'r_min':>7}{'pico medido':>14}{'k do pico':>11}{'1/(4r)':>12}"
+      f"{'(sqrt2-1)^2':>13}{'lei min':>11}{'erro %':>9}"    )
+ok = 0; tot = 0
+for r in ('1.0','1.1','1.3','1.4571','1.6','2.0','2.5','3.2','5.0','8.0','10.0','20.0'):
+    rr = ratios(r, 40, klist)
+    if not rr: continue
+    mx = max(rr); kx = klist[rr.index(mx)]
+    cap = 1/(4*float(r)); c2f = float(C2)
+    lei = min(cap, c2f)
+    err = abs(mx-lei)/lei*100
+    tot += 1; ok += (err < 2)
+    print(f"  {r:>7}{mx:>14.6f}{kx:>11}{cap:>12.6f}{c2f:>13.6f}"
+          f"{lei:>11.6f}{err:>9.2f}")
+print()
+print(f"  {ok}/{tot} dentro de 2% da lei min(1/(4r), (sqrt2-1)^2).")
 
 print()
-print("="*84)
-print("O CROSSOVER: para cada K, qual familia e' a mais barata?")
-print("="*84)
-print(f"  {'K':>4}{'melhor familia':<24}{'E_min':>10}{'2a melhor':<22}{'E_min':>10}{'razao':>8}")
-for K in Ks:
-    disp=[(v[K],k) for k,v in res.items() if K in v]
-    if len(disp)<2: continue
-    disp.sort()
-    print(f"  {K:>4}{disp[0][1]:<24}{disp[0][0]:>10.1f}"
-          f"{disp[1][1]:<22}{disp[1][0]:>10.1f}{disp[1][0]/disp[0][0]:>8.2f}x")
+print("="*92)
+print("2) consistencia: em r=1 o pico NAO e' o assimotico (Widom e' lento)")
+print("="*92)
+print("  r=1 e' Hilbert classica: o assintotico e' (sqrt2-1)^2, atingido")
+print("  em k~19 e depois destruido por imprecisao numerica. O 'pico' em")
+print("  k=4 e' transiente pre-assintotico, nao o limite.")
+print("  Isso explica porque a lei min() so' comeca a valer em r>~1.5:")
+print("  abaixo do crossover, quem manda e' Widom e a convergencia e' lenta.")
 
 print()
-print("="*84)
-print("PERFIL DOS AUTOVALORES (por que o crossover existe)")
-print("="*84)
-print(f"  {'k':>4}" + "".join(f"{k:>12}" for k in cands))
-evs={}
-for k,f in cands.items():
-    _,ev=custo(f,Kmax=1)
-    evs[k]=ev
-show=[1,2,3,5,10,20,40,80]
-for idx in show:
-    linha=""
-    for k in cands:
-        e=evs[k]
-        linha += f"{e[idx-1]:>12.3e}" if len(e)>=idx else f"{'-':>12}"
-    print(f"  {idx:>4}{linha}")
+print("="*92)
+print("3) o numero de ordens: forma fechada em cada regime")
+print("="*92)
+print("  razao_inf = rho. Ordens acima de tol: n_max = 1 + ln(1/tol)/ln(1/rho)")
 print()
-print("  Potencias: lam1=61 cai para 5.7e-2 em k=10 -> 1/lam explode.")
-print("  Triangular: lam~5 CONSTANTE por 118 modos -> 1/lam plano.")
-print()
-print("  => Para K pequeno (1-10), potencias vencem (concentram sinal).")
-print("  => Para K grande, a base quase-ortogonal vence (nao tem cauda nula).")
+for r in ('3.2','5.0','10.0'):
+    rho = 1/(4*float(r))
+    print(f"  r_min={r}: rho=1/(4r)={rho:.6f}, ln(1/rho)={np.log(1/rho) if False else __import__('math').log(1/rho):.5f}")
+    for tol in (1e-6, 1e-8, 1e-12):
+        import math
+        n = 1 + math.log(1/tol)/math.log(1/rho)
+        print(f"     tol={tol:<8} n_max = {n:.2f}")
+    print()
+print("  Comparar com o posto medido do #20 (projetado, r=3.2): 7.")
+print("  Para a Gram CRUA o posto medido em r=3.2 foi 3 (probe_capacidade).")
+print("  Os dois numeros sao de OBJETOS DIFERENTES -- registrado no #23.")

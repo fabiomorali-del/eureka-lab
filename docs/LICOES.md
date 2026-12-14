@@ -1549,3 +1549,74 @@ O expoente cresce de 2 por ordem. Cada ordem adicional custa um fator
 resposta certa nao e' um numero. E' `Var(c_m) ~ r_min^(2m)` mais um sigma.
 Eu dei o numero 7 no #20 (de um limiar ad hoc) e estava respondendo a pergunta
 errada.
+
+## L71. Confira o OBJETO antes de comparar dois numeros de "posto"
+
+Descobri que o `posto = 7` do #20 e o `posto = 3` do #23 nao sao versoes do
+mesmo numero: sao matrixes DIFERENTES.
+
+  #20: projecao no ortogonal de span{r^1.5, 1}, peso r^-6, grade [3.2, 200]
+  #23: Gram crua, int_{r_min}^inf, sem projetor
+
+  r_min     posto PROJETADO    posto GRAM CRUA
+  2.0              9                  4
+  3.2              7                  3
+  5.0              6                  3
+
+O "7" nao se transporta. E' a L63 de novo (numero sem objeto declarado), agora
+em forma mais sutil: eu declarei o objeto no codigo do #20, mas o TEXTO falava
+de "a familia" como se houvesse uma so.
+
+**Regra:** toda vez que um numero aparecer duas vezes no projeto, escreva ao
+lado qual matriz o produziu. Se os objetos diferem, nao compare e nao transporte.
+
+## L72. G e' Hankel, e Hankel de lei de potencia e' Gram de monomios
+
+Identidade exata (verificada a 0.0e+00 e 2.8e-17):
+
+    G_mn = r^-(m+n+c-1)/(m+n+c-1) = int_{r_min}^inf r^-(m+n) r^-c dr
+                                  = int_0^(1/r_min) s^(m+n+c-2) ds
+
+Logo:
+  - G_mn depende SO' de m+n  =>  G e' HANKEL
+  - com c=6: H_mn = 1/(m+n+5) = int_0^1 u^(m+2)u^(n+2) du  =>  H e' a matriz
+    de HILBERT (1841), a Gram dos monomios em [0,1]
+  - portanto G e' a Gram dos monomios no intervalo [0, 1/r_min]
+  - a congruencia D H D do #21 e' literalmente REESCALAR O INTERVALO
+
+**Por que importa:** existe teoria espectral classica para Hilbert (Widom 1966:
+`lam_n ~ pi^2 (sqrt2-1)^(4n+4)`), e ela explica o decaimento sem eu inventar
+nada. Antes do #23 eu estava contando modos de um objeto projetado com limiar
+ad-hoc; o objeto natural tem espectro conhecido ha 60 anos.
+
+**Regra:** antes de inventar uma lei de decaimento, calcule a FUNCAO GERATRIZ e
+veja se a matriz e' Toeplitz/Hankel. Se for, a literatura de aproximacao e
+teoria do potencial ja' tem a resposta.
+
+## L73. Decaimento governado pela CAPACIDADE do intervalo, nao pela escala de D
+
+Medido (n=40, mpmath dps=250), razao maxima `sigma_(k+1)/sigma_k`:
+
+    r_min     rho medido    1/(4r)     erro
+    1.4571    0.185366      0.171574   8.04%
+    2.0       0.129369      0.125000   3.50%
+    2.5       0.101666      0.100000   1.67%
+    3.2       0.078503      0.078125   0.48%
+    5.0       0.049747      0.050000   0.51%
+    8.0       0.030979      0.031250   0.87%
+    10.0      0.024767      0.025000   0.93%
+
+`1/(4r) = Cap([0, 1/r])`, a capacidade logaritmica do intervalo. Em r=1
+(Hilbert classica) a razao CRUZA `(sqrt2-1)^2 = 0.171573` em k=19 (medido
+0.170792, erro 0.46%) -- e' o assintotico de Widom, alcancado devagar.
+
+    LEI APROXIMADA:  rho_inf ~ min(1/(4 r_min), (sqrt2-1)^2)
+    CROSSOVER:       r* = 1/(4(sqrt2-1)^2) = 1.4571
+
+**Nao e' identidade.** Acerta 0.5-0.9% em r>=3.2 e erra 3-8% perto do crossover.
+Duas previsoes minhas morreram no caminho (`rho -> 1/r^2` e `rho -> C/r`).
+
+**Regra:** quando a estrutura e' `D H D` com `D` diagonal, o decaimento NAO
+vem do espectro de `H` composto com `D` (L67). Vem de reler `D H D` como o
+MESMO problema num dominio reescalonado. Procure a releitura geometrica antes
+de tentar algebra espectral.
