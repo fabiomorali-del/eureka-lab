@@ -231,16 +231,17 @@ experimento_30_auditoria.py         # AUDITORIA DE PRIOR ART: 9 itens não são 
 experimento_31_ruido_multiplicativo.py  # β = 2m+2c·p_max (Harvey 1976 tem o termo)
 experimento_32_encerramento.py      # PLACAR: 0 resultados novos em 11 experimentos
 experimento_33_clustering_resolucao.py  # tentei um problema aberto e falhei
+experimento_34_split_recursivo.py   # split com teste global: nao monotono
 receitas.py                          # receitas PySR 2.x testadas (reuso)
 docs/
-  LICOES.md                          # 101 lições medidas — incluindo os erros cometidos
-  EXPERIMENTO-02..33.md              # um documento por experimento
+  LICOES.md                          # 104 lições medidas — incluindo os erros cometidos
+  EXPERIMENTO-02..34.md              # um documento por experimento
   TESTE-NAO-CIRCULAR.md              # desenho: as rotas para sair da circularidade
   ESTADO-DA-ARTE.md                  # varredura arXiv/GitHub: o que muda o roteiro
   TRILHA.md                          # comandos verificados nesta máquina
   referencias-verificadas.json       # 22 refs de agente, checadas na API do arXiv
 resultados/
-  resultado_01..33.json              # fronteiras, Fisher, vereditos
+  resultado_01..34.json              # fronteiras, Fisher, vereditos
   experimento_01.png                 # lei descoberta vs verdade oculta
   parecer_thorne.md                  # parecer do físico teórico (agente LLM)
   ias/CONSOLIDADO.md                 # painel IAS: convergências, dissent, o que falhou
@@ -248,7 +249,7 @@ resultados/
 
 ## Lições que este repo guarda
 
-`docs/LICOES.md` registra **101 coisas** medidas aqui, incluindo erros meus que
+`docs/LICOES.md` registra **104 coisas** medidas aqui, incluindo erros meus que
 foram corrigidos. As mais caras:
 
 - **L91/L94 — busque o prior art ANTES de construir.** O #30 achou dois artigos
@@ -264,6 +265,12 @@ foram corrigidos. As mais caras:
 - **L99/L100 — look-elsewhere e unidades.** Um limite derivado para *uma*
   comparação não vale para ~N; e BIC é `−0.5·k·log(n)` **só** para
   log-verossimilhança, não para χ². Errei os dois no #33.
+- **L102 — teste o estatístico contra uma partição ALEATÓRIA antes de calibrar
+  a penalidade.** Passei o #33 inteiro calibrando um χ² que caía igual com e
+  sem estrutura. Custa 10 linhas e teria poupado 2 experimentos.
+- **L104 — se você afirma uma propriedade no docstring, o código tem que
+  verificá-la.** Escrevi "cresce monotonicamente"; o script imprimiu
+  `monotono: False`. Propriedade afirmada e não testada é propaganda.
 - **L93 — 55% de autocorreção é sintoma de pressa, não de rigor.** Seis dos onze
   experimentos da linha derrubam um anterior ou a si mesmos.
 
@@ -300,10 +307,15 @@ Depois vieram **cinco autocorreções**:
 **#30 — auditoria de prior art: 9 itens rebaixados. #32 — o placar: 0 resultados
 novos em 11 experimentos.** Tudo em `docs/EXPERIMENTO-32.md`, com as fontes.
 
-**#33 — ataquei um problema aberto do `arXiv:2609.21638` ("clustering que
-extrai uma lei única quando os dados estão abaixo do limite de subgrupo") e
-falhei: 0/8. O diagnóstico vale (look-elsewhere; penalidade de BIC não se aplica
-a χ²), o resultado não existe.** Ver `docs/EXPERIMENTO-33.md`.
+**#33/#34 — ataquei o problema aberto do `arXiv:2609.21638` ("clustering que
+extrai uma lei única quando os dados estão abaixo do limite de subgrupo").
+Não resolvi.** O #34 achou por que as três tentativas do #33 falhavam: o
+χ² dentro-de-grupo cai igual com partição real e com partição **aleatória**
+(razão ~0.1 nos dois casos) — não mede estrutura, e nenhuma penalidade
+conserta isso. O teste global, ao contrário, é calibrado (p=0.70 sem estrutura,
+p=0.0004 com δ=0.02). O split recursivo sobre ele devolve 1 lei em 95% dos
+casos sem estrutura e cresce com a separação, mas **não é monótono** (cai de
+3.90 para 3.50 em δ=0.4). Ver `docs/EXPERIMENTO-33.md` e `-34.md`.
 
 **Próximo — deliberadamente sem cálculo primeiro:** ler a seção *Open problems*
 de 5–10 papers recentes antes de escolher o objeto. A lição L91/L94 é que

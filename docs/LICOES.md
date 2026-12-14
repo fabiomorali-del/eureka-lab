@@ -2155,3 +2155,57 @@ autores normalmente ja' tem a PARTE FACIL (detectar que X existe). A parte
 que falta e' a ESTIMACAO de X -- e ela costuma exigir penalidade derivada,
 nao importada. Antes de atacar o problema, separe "detectar" de "estimar" e
 verifique qual dos dois ja' esta' resolvido.
+
+## L102. Teste o estatistico contra um baseline ALEATORIO antes de calibrar
+
+Passei o #33 inteiro tentando achar a penalidade correta para `chi2_dentro`,
+porque ele "quase funcionava": caia com k, dava valores plausiveis, mas nunca
+acertava K. Tentei `k*log n`, `2k`, `k*log gl`, criterio de ganho -- nada.
+
+O teste que eu devia ter feito PRIMEIRO: esse chi2 cai TAMBEM quando nao ha'
+estrutura? Particao por quantis vs particao ALEATORIA (k=3):
+
+  delta=0.000 (1 grupo real):  chi2 quantis=55.2   chi2 aleatoria=280.3  razao=0.197
+  delta=0.400 (3 grupos reais): chi2 quantis=3906.5 chi2 aleatoria=33119.7 razao=0.118
+
+A razao e' ~0.1 NOS DOIS CASOS. χ² dentro sempre melhora com mais grupos
+porque agrupar vizinhos reduz variancia -- nao porque achou estrutura. O
+estatistico nao carrega informacao sobre K, e nenhuma penalidade conserta um
+estatistico sem informacao.
+
+**Regra:** antes de calibrar qualquer penalidade/threshold, compare o
+estatistico sob a hipotese ALTERNATIVA contra o que ele da' com uma particao
+ALEATORIA do mesmo tamanho. Se as duas dao parecido, o estatistico nao mede o
+que voce quer, e ajustar a penalidade e' trabalho perdido. Custa 10 linhas e
+teria me poupado 2 experimentos.
+
+## L103. Uma seed nao e' uma medida -- e o "alvo" pode estar errado
+
+Dois erros no mesmo numero no #34:
+
+1. O "5/8 acertos" do #34c usava UMA realizacao por delta. Com 20 replicas o
+   numero real e' outro, e a variabilidade (dp=0.22 a 0.59) e' comparavel ao
+   efeito que eu estava medindo. Medir K com uma seed e' sortear.
+
+2. Eu declarei "alvo K=3 para todo delta>0". ERRADO: com delta=0.02 e
+   se~0.03 por sistema, so' DOIS grupos sao resolviveis. Devolver 2 e' o
+   comportamento CERTO. Eu estava medindo o metodo contra um gabarito que
+   nao era o do problema.
+
+**Regra:** quando o metodo devolve "menos que o verdadeiro", pergunte se o
+verdadeiro e' RESOLVIVEL antes de contar como erro. Um gabarito que exige
+distinguir o indistinguivel transforma acerto em erro. E sempre >=20 replicas
+antes de reportar taxa.
+
+## L104. O proprio codigo pode refutar o que o docstring afirma
+
+Escrevi no docstring do #34 "cresce monotonicamente com a separacao". O script
+calculou e imprimiu `monotono: False` -- a sequencia sobe ate delta=0.2 e
+DEPOIS CAI (3.90 -> 3.90 -> 3.50). Mais separacao dando MENOS grupos e'
+incoerente, e o defeito e' real (o scan do corte escolhe um corte que nao e' o
+verdadeiro quando delta e' grande, e o Bonferroni derruba uma divisao).
+
+**Regra:** se voce afirma uma propriedade no texto (monotonia, convergencia,
+invariancia), o codigo tem que VERIFICAR essa propriedade e imprimir o
+resultado. Propriedade afirmada e nao testada e' propaganda. Aqui ela era
+falsa, e teria ido para o commit se o script nao checasse.
