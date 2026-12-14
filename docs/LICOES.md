@@ -1773,3 +1773,45 @@ O ganho esta' na variancia POR ORDEM (1e4 a 1e9).
 `m`. Nunca meca o ganho pelo numero de ordens (que e' logaritmico); meca pelo
 fator de variancia por ordem. As duas respostas diferem por ordens de grandeza
 e levam a decisoes opostas.
+
+## L82. Frisch-Waugh-Lovell: a variancia de um coeficiente e' a regressao PARCIAL
+
+O modelo real do projeto e' `1/Omega = r^1.5/sqrt(M) + a + k a R0^2/r^2`, com
+os TRES coeficientes estimados juntos. A variancia de `k_hat` NAO e' a da
+Gram de `r^-2` sozinho:
+
+    Var(k) = sigma^2 / || Proj_{span{r^1.5,1}}^perp (r^-2) ||^2_W
+
+Verificado: razao `1.000000` com a variancia GLS real.
+
+A versao "crua" (sem projetar) erra por `43.9x` em r_min=3.2, e o erro
+cresce com r_min (33.8x em r_min=2, 53.5x em r_min=10).
+
+**Regra:** nunca calcule a variancia de um coeficiente pela diagonal do
+preditor sozinho quando ha outros regressores. O que importa e' a parte do
+preditor ORTOGONAL aos demais (FWL, 1963). O #22 nao fez isso e subestimou a
+variancia por 44x -- numero que teria virado uma "lei" publicada errada.
+
+## L83. Lei de potencia com expoente que ENCOLHE com a distancia e' soma de potencias
+
+O #22 previu `Var(k) ~ r_min^9` (expoente 2m+c-1 da versao crua). Medido na
+versao PROJETADA (a fisica):
+
+    Var(k) ~ r_min^9.7041,  R^2 = 0.999737
+
+mas os expoentes LOCAIS crescem monotonicamente:
+
+    2.0-3.2: 9.0905   4.4-6.0: 9.7039   8.0-15.0: 9.9276
+    2.5-4.4: 9.4209   5.0-8.0: 9.7986   10.0-20.0: 9.9512
+
+Nao e' lei de potencia pura: e' soma de potencias convergindo para 10 = 9+1
+(a correcao de projecao e' de um expoente a mais).
+
+**Sinal de alarme:** quando um ajuste `ln y = a + b ln x` da' R^2 de 0.9997 mas
+os expoentes LOCAIS derivam monotonicamente, o modelo nao e' potencia pura.
+O R^2 alto esconde a deriva porque o residuo e' pequeno RELATIVO a variacao
+total, mas e' sistematico.
+
+**Regra:** depois de qualquer ajuste em log-log, refaca o ajuste em janelas e
+olhe o expoente local. Se ele deriva monotonicamente numa direcao, ha' um termo
+subdominante e o expoente "unico" e' efetivo, nao estrutural. Reporte a faixa.

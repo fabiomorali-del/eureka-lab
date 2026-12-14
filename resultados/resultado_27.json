@@ -1,0 +1,100 @@
+{
+  "experimento": 27,
+  "titulo": "A Gram PROJETADA e' a fisica; o #22 estava na matriz errada",
+  "correcao_do_23": {
+    "errado": "o #20 mede outro objeto; o posto 7 nao se transporta",
+    "correto": "o objeto projetado do #20 E' o fisico, porque o modelo real estima r^-2 junto com r^1.5 e 1. O #23 estava errado em desprioriza-lo."
+  },
+  "resultado_principal": {
+    "identidade": "Var(k) = sigma^2 / ||Proj_perp(r^-2)||^2_W",
+    "razao_com_GLS": 0.9999999999999865,
+    "var_real": 0.00011681753559214675,
+    "var_pela_projetada": 0.00011681753559214834,
+    "var_pela_crua": 2.6595779629217068e-06,
+    "erro_da_crua_x": 43.92333566481189
+  },
+  "expoente": {
+    "medido": 9.704079650963392,
+    "r2": 0.9997372260907946,
+    "previsto_pelo_22": 9,
+    "limite": 10,
+    "locais": [
+      {
+        "faixa": "2.0-3.2",
+        "expoente_local": 9.090513129600067
+      },
+      {
+        "faixa": "2.5-4.4",
+        "expoente_local": 9.420912466468845
+      },
+      {
+        "faixa": "3.2-5.0",
+        "expoente_local": 9.578981763185748
+      },
+      {
+        "faixa": "4.4-6.0",
+        "expoente_local": 9.703889307845653
+      },
+      {
+        "faixa": "5.0-8.0",
+        "expoente_local": 9.798600616134388
+      },
+      {
+        "faixa": "6.0-10.0",
+        "expoente_local": 9.86429630447104
+      },
+      {
+        "faixa": "8.0-15.0",
+        "expoente_local": 9.927641122243408
+      },
+      {
+        "faixa": "10.0-20.0",
+        "expoente_local": 9.95124507143278
+      }
+    ],
+    "leitura": "soma de potencias; 9.70 efetivo na faixa do ISCO, tendendo a 10 em r_min grande"
+  },
+  "descarte_da_projecao": [
+    {
+      "r_min": 2.0,
+      "gram_crua": 20714335.87152945,
+      "gram_projetada": 613005.9221227524,
+      "razao": 33.79141232404191,
+      "var_real": 1.6313056104532865e-06
+    },
+    {
+      "r_min": 3.2,
+      "gram_crua": 375999.50591463,
+      "gram_projetada": 8560.358639060461,
+      "razao": 43.923335664812484,
+      "var_real": 0.00011681753559214675
+    },
+    {
+      "r_min": 4.36,
+      "gram_crua": 21465.506752572608,
+      "gram_projetada": 446.5335307953788,
+      "razao": 48.0714331000801,
+      "var_real": 0.002239473479670782
+    },
+    {
+      "r_min": 6.0,
+      "gram_crua": 1025.607669723336,
+      "gram_projetada": 20.158120249908997,
+      "razao": 50.87814027341989,
+      "var_real": 0.0496078001124444
+    },
+    {
+      "r_min": 10.0,
+      "gram_crua": 6.98590234473859,
+      "gram_projetada": 0.13054929344989571,
+      "razao": 53.5116059239321,
+      "var_real": 7.6599418776920585
+    }
+  ],
+  "o_que_muda": [
+    "#22 vale para a Gram CRUA, nao para o modelo do projeto",
+    "no modelo real a variancia e' 45x maior que a formula do #22 preve",
+    "o expoente efetivo e' 9.70, nao 9",
+    "o objeto do #20 (projetado) e' o fisico"
+  ]
+}
