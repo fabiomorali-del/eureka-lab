@@ -1267,3 +1267,62 @@ correta que eu tinha no disco e ainda não havia commitado.
 `git show HEAD:<arquivo> | head` e confirme que a versão em HEAD é a que você
 quer. Se o seu trabalho só existe no disco, `checkout` é destrutivo.
 Alternativa segura: `cp arquivo arquivo.bak` antes, ou `git stash push arquivo`.
+
+## L57. `2*sqrt(ab)/(a+b)` nao simplifica para `2/sqrt(r+1/r)`
+
+**Custo real.** Escrevi a matriz de correlacao como `2/sqrt(r + 1/r)` com
+`r = x_m/x_n`, achando que era a forma estavel de `2 sqrt(x_m x_n)/(x_m+x_n)`.
+
+    correto:  2 sqrt(ab)/(a+b) = 2/(sqrt r + 1/sqrt r) = sech(dl/2)
+    errado:   2/sqrt(r + 1/r)
+
+So coincidem em `r=1`. `max|erro| = 0.414` na matriz inteira. Resultado:
+`PR = 16.32` onde o correto era `12.877` -- **27% de erro com cara de numero**.
+
+**Regra:** ao "estabilizar" uma expressao algebrica, verifique contra a
+definicao em >= 3 pontos assimetricos (razoes tipo 2, 10, 0.1). Verificar so
+em `r=1` (onde quase tudo coincide) e' o erro classico.
+
+**Forma correta e estavel:** `R = 1/cosh(dl/2)` com `dl = ln(x_m/x_n)`.
+Nao estoura (cosh so' overflow em `dl > 1420`) e e' exata.
+
+## L58. `PR` de matriz quase-singular: use `(tr R)^2/tr(R^2)`, nao `eigvalsh`
+
+A matriz de correlacao das deformacoes tem `cond = 7.4e301` com `N=600`.
+Autovalores abaixo de `1e-14` sao ruido puro do `float64` -- e o `PR` MUDA
+conforme o threshold, o que e' assinatura de medicao nao resolvida.
+
+Solucao: `PR = (tr R)^2 / tr(R^2) = (sum lambda)^2 / sum lambda^2`, calculado
+por traco. Identidade exata para qualquer matriz simetrica, sem diagonalizar,
+imune ao ruido abaixo de `eps`. Confirmado: bateu com `eigvalsh` a 6 digitos
+quando a diagonalizacao era confiavel, e continuou valido onde ela falhava.
+
+**Regra:** `PR` (ou qualquer momento espectral) de matriz com `cond > 1e12`
+deve sair de tracos, nao de autovalores.
+
+## L59. O "posto ~1" do #16 era amontoamento, nao fisica: `PR = ln(x_max/x_min)/4`
+
+**Medido** em `experimento_18_modos.py`. A lei correta do numero de modos:
+
+    PR = min(N, 1 + ln(x_max/x_min)/4)      x_m = 2m + c
+
+Constante **4 exato** (nao `2pi`). Verificado: `span/PR = 3.883, 3.940, 3.970,
+3.979, 3.987` para span 50..500, convergindo para 4.
+
+**A correcao:** o #16 mediu `PR(N) = 0.918 + 0.062 ln N` e concluiu "a fisica
+tem posto 1". Errado. Com `m=2,3,4,...` o espaçamento `ln((2m+8)/(2m+6)) -> 0`:
+os pontos AMONTOAM em `u=ln(2m+c)`. O span cresce so' como `ln M`, entao
+`span/4 << M` sempre e o PR fica preso perto de 1. M=800 da 1.28 -- nao e' a
+fisica, e' a grade.
+
+**O que NAO ajuda (testado e refutado):** escolher expoentes geometricos da
+ganho de apenas **1.09x** (1.00x em M=8, 1.09x em M=100). Um teste anterior
+sugeriu 2-4x porque comparava SPANS diferentes -- comparacao invalida.
+
+**O que o numero diz:** identificar K ordens exige `x_max/x_min = e^{4(K-1)}`,
+isto e', com `x=2m+6`: K=3 pede `m ~ 1.5e4`, K=5 pede `m ~ 4.4e7`, K=6 pede
+`m ~ 2.4e9`. Custo duplamente exponencial, nao so' `r_min^4` por ordem.
+
+**Regra:** antes de concluir "a natureza tem posto baixo", verifique se o
+espacamento da sua grade nao esta amontoando. Calcule o span em variavel de
+log e compare `span/4` com `N`. Se `span/4 << N`, o posto baixo e' seu desenho.
