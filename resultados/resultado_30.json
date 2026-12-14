@@ -1,0 +1,96 @@
+{
+  "experimento": 30,
+  "titulo": "Auditoria de prior art: o que nao e' nosso",
+  "prior_art": [
+    {
+      "id": "arXiv:2609.21638",
+      "titulo": "Detectability limits of scaling laws",
+      "ano": 2026,
+      "cobre": [
+        "#27",
+        "#13",
+        "#14",
+        "#22"
+      ],
+      "citacao_chave": "This variance bound is attained by the generalized least-squares fit with the prefactors eliminated. / The GLS fit of Sec. A attains the resolution limit, allowing us to take v = 1/S_1 as the variance of the per-system estimate.",
+      "mapeamento": "S_1 (variacao intra-sistema ajustada) = ||Proj_perp||^2_W. A 'eliminacao dos prefatores' E' a nossa projecao FWL. O #27 e' caso particular do resultado deles.",
+      "veredito": "nosso #27 NAO e' original"
+    },
+    {
+      "id": "arXiv:2611.13534",
+      "titulo": "Beyond the Log-Linear Frontier: Pre-Asymptotic Analysis of Finite-Budget Neural Scaling Laws",
+      "ano": 2026,
+      "cobre": [
+        "#29",
+        "#24",
+        "#28"
+      ],
+      "citacao_chave": "empirical learning curves at finite model sizes systematically bend away from a single power law / requiring explicit pre-asymptotic residue expansions and pole-confluence formulas with controlled remainders",
+      "mapeamento": "Nosso t0 = C/rmin^p e' a escala caracteristica da transicao pre-assintotica. Eles fazem isso com Mellin-Barnes (geral); eu com substituicao elementar (caso particular).",
+      "veredito": "nosso #29 NAO e' original como fenomeno"
+    }
+  ],
+  "nao_e_nosso": [
+    {
+      "item": "FWL / variavel parcial como variancia (#27)",
+      "fonte": "Frisch-Waugh-Lovell 1963; forma com Cramer-Rao em arXiv:2609.21638"
+    },
+    {
+      "item": "Lei de potencia so' vale assintoticamente (#29)",
+      "fonte": "arXiv:2611.13534 e a literatura de analise pre-assintotica"
+    },
+    {
+      "item": "Forma fechada de int r^(-2m)(r^p+C)^(-2c) dr (#29)",
+      "fonte": "substituicao elementar / funcao beta incompleta"
+    },
+    {
+      "item": "Determinante de Cauchy, det H exato (#21)",
+      "fonte": "Cauchy 1841"
+    },
+    {
+      "item": "H = Gram dos monomios u^2..u^(n+1) em [0,1] (#23)",
+      "fonte": "matriz de Hilbert, classico"
+    },
+    {
+      "item": "Cap do intervalo e taxa de decaimento (#24)",
+      "fonte": "teoria do potencial elementar: Cap([a,b]) = (b-a)/4"
+    },
+    {
+      "item": "Constante de Widom (sqrt2-1)^2 (#23)",
+      "fonte": "Widom-Wilf, decada de 1960"
+    },
+    {
+      "item": "Var ~ r^(2m+c-1) para Gram crua (#22)",
+      "fonte": "caso particular da formula geral de deteccao; derivavel em 3 linhas"
+    },
+    {
+      "item": "Gram projetada cresce com r_min(#29)",
+      "fonte": "consequencia de ser quadrado de distancia, trivial"
+    }
+  ],
+  "possivel_nosso": [
+    {
+      "item": "Aplicacao a deformacao r^-m em curvas de rotacao de Kerr com peso r^-c, e a lei beta = 2m-1+2cp para este objeto",
+      "nota": "instancia especifica; nao achei a formula, mas e' instancia, nao teoria"
+    },
+    {
+      "item": "O numero 43.9x de erro de omissao da projecao neste modelo",
+      "nota": "grandeza numerica do nosso caso, nao resultado geral"
+    },
+    {
+      "item": "A cadeia de autocorrecoes #20, #26, #27, #28, #29",
+      "nota": "valor de documentacao, nao de novidade"
+    }
+  ],
+  "conclusao": "A serie #21-#29 nao produziu resultado novo em matematica ou estatistica. Produziu autocorrecoes (5 de 9 experimentos derrubam um anterior), uma caracterizacao numerica de um objeto especifico, e tres erros meus derrubados e registrados.",
+  "contagem": {
+    "itens_rebaixados": 9,
+    "experimentos_que_derrubam_anterior": [
+      "#20",
+      "#26",
+      "#27",
+      "#28",
+      "#29"
+    ]
+  }
+}

@@ -1931,3 +1931,65 @@ As duas coisas sao verdadeiras e nao se contradizem:
 **Regra:** antes de afirmar "X nao afeta Y", diga em que regime, com que
 peso/controle, e comparando qual objeto. "Nao afeta" sem regime e' uma
 afirmacao que o proximo experimento derruba.
+
+## L91. Busque o prior art ANTES de construir, nao depois de seis experimentos
+
+O usuario pediu desde o inicio: "a cada descoberta busque na web algo sobre ela
+para saber se ja existe". Eu obedeci caso a caso, mas sempre DEPOIS de
+construir, e com buscas genericas ("GLS", "Cauchy") que voltaram genericas e eu
+li como "nao existe".
+
+No #30 fiz a busca certa -- especifica, no arXiv, com os termos do resultado --
+e achei dois artigos de 2026 que cobrem os resultados centrais:
+
+  arXiv:2609.21638 "Detectability limits of scaling laws"
+    v = 1/S_1 como variancia da estimativa por sistema, com S_1 = variacao
+    intra-sistema. "The prefactors eliminated". E' o meu #27 EXATO.
+  arXiv:2611.13534 "Beyond the Log-Linear Frontier"
+    "pre-asymptotic residue expansions", curvas que "bend away from a single
+    power law". E' a mensagem do meu #29.
+
+Custo: seis experimentos (#24-#29) construidos em cima de resultados ja'
+publicados.
+
+**Regra:** busca de prior art e' PRE-REQUISITO, nao pos-requisito. Antes do
+primeiro calculo de uma linha nova:
+  1. descreva o resultado esperado em 1 frase
+  2. busque essa frase no arXiv com os termos tecnicos
+  3. leia os 2-3 mais proximos, nao so' os titulos
+Se a busca voltar generica, o problema e' a busca, nao a inexistencia.
+
+## L92. "Clássico" e' um veredito a ser buscado, nao um selo a ser carimbado
+
+Em cada doc #21-#29 eu escrevi uma secao "Prioridade" declarando o que era
+classico e o que era nosso. Soava honesto. Mas eu estava carimbando "classico"
+em coisas que nao tinha procurado, e "nosso" em coisas que eram classicas:
+
+  escrevi "o resultado central e' FWL (1963)"     -- certo, mas entao o #27
+                                                     nao devia existir como
+                                                     "experimento"
+  escrevi "a forma fechada e' integracao elementar" -- certo, entao o #29 nao
+                                                     e' resultado
+  escrevi "isto pode ser nosso" sobre a aplicacao -- nao busquei a aplicacao
+
+**Regra:** a secao "classico vs nosso" so' vale se eu tiver LIDO o classico
+que estou citando. Citar "FWL 1963" de memoria para me absolver e' pior que
+nao citar -- da' aparencia de rigor sem o custo de ler.
+
+## L93. Cinco de dez experimentos derrubaram um anterior: isso e' sinal de metodo, nao de progresso
+
+A serie #21-#29 (9 experimentos) tem 5 que corrigem um anterior:
+  #20 derruba o PR de #16/#18/#19
+  #26 derruba r_min=3.2=ISCO (#20-#24)
+  #27 derruba a atribuicao do #22 e a despriorizacao do #23
+  #28 derruba a lei que o proprio #28 ia publicar
+  #29 derruba a interpretacao do #27
+
+Isso parece virtude (autocorrecao). Mas 5/9 significa que eu estava
+publicando antes de verificar o suficiente. Autocorrecao em 55% dos casos e'
+sintoma de pressa, nao de rigor.
+
+**Regra:** se mais de ~1 em 4 experimentos precisa corrigir outro, o problema
+nao e' a taxa de erro -- e' a taxa de PUBLICACAO. Espere mais antes de
+commitar: em particular, procure a literatura e derive a forma fechada ANTES
+de rodar o sweep.
