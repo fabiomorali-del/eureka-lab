@@ -1993,3 +1993,42 @@ sintoma de pressa, nao de rigor.
 nao e' a taxa de erro -- e' a taxa de PUBLICACAO. Espere mais antes de
 commitar: em particular, procure a literatura e derive a forma fechada ANTES
 de rodar o sweep.
+
+## L94. Tres tentativas de novidade, tres prior arts: o terreno esta' cultivado
+
+  #27 "variancia = inverso da Gram projetada"  -> arXiv:2609.21638 (2026)
+  #29 "lei so' vale assintoticamente"          -> arXiv:2611.13534 (2026)
+  #31 "ruido multiplicativo muda o expoente"   -> Harvey 1976, Park 1966
+
+Cada busca certa levou UMA consulta. O custo de buscar antes era ~2 minutos;
+o custo de nao buscar foi 11 experimentos (#21-#31) sobre resultados
+publicados.
+
+**O padrao nao e' azar.** Regressao com ruido heterocedastico, leis de
+potencia e limites de deteccao sao areas com decadas de literatura. Trabalhar
+nelas "inventando" sem ler garante redescobrir. Se o objetivo e' resultado
+novo, o terreno tem que ser escolhido DEPOIS de ler, nao antes.
+
+**Regra:** antes de escolher o proximo experimento, liste 3 termos tecnicos
+que um autor da area usaria. Busque cada um. Leia o abstract dos 3 primeiros.
+Se todos os 3 parecem "quase o que eu quero fazer", a area esta' cultivada --
+mude de area ou mude a pergunta.
+
+## L95. Soma nao e' integral: o expoente difere em 1 e isso vira uma "lei" errada
+
+No #28 derivei `Var ~ (P-1) rmin^(P-1)` de uma INTEGRAL, mas o objeto e'
+uma SOMA discreta sobre grade log. Medi:
+
+  N=100:   soma 4.106158e-36
+  N=1000:  soma 3.665732e-35
+  N=10000: soma 3.623761e-34
+  integral:        9.090909e-35   (constante)
+
+A soma CRESCE com N e nao tem o expoente da integral. O expoente correto da
+soma e' P, nao P-1. Daí `beta = 2m + 2c pmax` (sem o -1 que eu publiquei).
+
+**Regra:** quando o objeto e' `X^T W X` numa grade finita, NAO aproxime por
+`int w f^2 dr` para derivar o expoente. A soma de Riemann de uma potencia
+negativa tem expoente diferente (o termo dominante da soma e' o MENOR termo,
+enquanto na integral e' o maior). Ou derive a soma geometrica fechada
+`(1-q^N)/(1-q)` explicitamente, ou meca sem derivar.

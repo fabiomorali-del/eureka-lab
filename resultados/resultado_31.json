@@ -1,0 +1,236 @@
+{
+  "experimento": 31,
+  "titulo": "Ruido multiplicativo no limite de deteccao: beta = 2m + 2c p_max",
+  "forma": "beta = 2m + 2*c*p_max",
+  "verificacao": {
+    "total": 18,
+    "erro_menor_1e3": 18,
+    "dados": [
+      {
+        "m": 2,
+        "c": 0.0,
+        "p_max": 1.0,
+        "previsto": 4.0,
+        "medido": 4.000000000000001,
+        "erro": 8.881784197001252e-16
+      },
+      {
+        "m": 2,
+        "c": 0.0,
+        "p_max": 1.5,
+        "previsto": 4.0,
+        "medido": 3.999999999999999,
+        "erro": -8.881784197001252e-16
+      },
+      {
+        "m": 2,
+        "c": 1.0,
+        "p_max": 1.0,
+        "previsto": 6.0,
+        "medido": 5.999514516120108,
+        "erro": -0.00048548387989200137
+      },
+      {
+        "m": 2,
+        "c": 1.0,
+        "p_max": 1.5,
+        "previsto": 7.0,
+        "medido": 6.999985234354027,
+        "erro": -1.4765645972580899e-05
+      },
+      {
+        "m": 2,
+        "c": 2.0,
+        "p_max": 1.0,
+        "previsto": 8.0,
+        "medido": 7.999054761183563,
+        "erro": -0.0009452388164365999
+      },
+      {
+        "m": 2,
+        "c": 2.0,
+        "p_max": 1.5,
+        "previsto": 10.0,
+        "medido": 9.999971046537272,
+        "erro": -2.895346272779875e-05
+      },
+      {
+        "m": 3,
+        "c": 0.0,
+        "p_max": 1.0,
+        "previsto": 6.0,
+        "medido": 6.000000000000001,
+        "erro": 8.881784197001252e-16
+      },
+      {
+        "m": 3,
+        "c": 0.0,
+        "p_max": 1.5,
+        "previsto": 6.0,
+        "medido": 5.999999999999999,
+        "erro": -8.881784197001252e-16
+      },
+      {
+        "m": 3,
+        "c": 1.0,
+        "p_max": 1.0,
+        "previsto": 8.0,
+        "medido": 7.9994735364711875,
+        "erro": -0.0005264635288124708
+      },
+      {
+        "m": 3,
+        "c": 1.0,
+        "p_max": 1.5,
+        "previsto": 9.0,
+        "medido": 8.999983821971245,
+        "erro": -1.617802875486518e-05
+      },
+      {
+        "m": 3,
+        "c": 2.0,
+        "p_max": 1.0,
+        "previsto": 10.0,
+        "medido": 9.998982465177733,
+        "erro": -0.0010175348222674074
+      },
+      {
+        "m": 3,
+        "c": 2.0,
+        "p_max": 1.5,
+        "previsto": 12.0,
+        "medido": 11.999968761482217,
+        "erro": -3.12385177831942e-05
+      },
+      {
+        "m": 4,
+        "c": 0.0,
+        "p_max": 1.0,
+        "previsto": 8.0,
+        "medido": 8.0,
+        "erro": 0.0
+      },
+      {
+        "m": 4,
+        "c": 0.0,
+        "p_max": 1.5,
+        "previsto": 8.0,
+        "medido": 8.0,
+        "erro": 0.0
+      },
+      {
+        "m": 4,
+        "c": 1.0,
+        "p_max": 1.0,
+        "previsto": 10.0,
+        "medido": 9.99944143028507,
+        "erro": -0.0005585697149292912
+      },
+      {
+        "m": 4,
+        "c": 1.0,
+        "p_max": 1.5,
+        "previsto": 11.0,
+        "medido": 10.999982685436718,
+        "erro": -1.7314563281800588e-05
+      },
+      {
+        "m": 4,
+        "c": 2.0,
+        "p_max": 1.0,
+        "previsto": 12.0,
+        "medido": 11.99892451657167,
+        "erro": -0.0010754834283304149
+      },
+      {
+        "m": 4,
+        "c": 2.0,
+        "p_max": 1.5,
+        "previsto": 14.0,
+        "medido": 13.999966863712832,
+        "erro": -3.3136287168389345e-05
+      }
+    ]
+  },
+  "desvio_estrutural": {
+    "afirmacao_anterior": "beta = 2m-1+2c*pmax (#28)",
+    "medido": "beta = 2m+2c*pmax; o desvio e' 1.0000",
+    "nao_depende_de": [
+      "N (200 a 200000)",
+      "C (0 a 5)",
+      "c (0 e 2)"
+    ],
+    "dados_N": [
+      {
+        "N": 200,
+        "c0": 6.0,
+        "c2": 11.999968521219484,
+        "desvio": -3.147878051557029e-05
+      },
+      {
+        "N": 3200,
+        "c0": 6.0,
+        "c2": 11.999968747666841,
+        "desvio": -3.125233315870446e-05
+      },
+      {
+        "N": 51200,
+        "c0": 5.999999999999998,
+        "c2": 11.99996876309334,
+        "desvio": -3.1236906659515284e-05
+      },
+      {
+        "N": 200000,
+        "c0": 5.999999999999997,
+        "c2": 11.999968763862254,
+        "desvio": -3.123613774569378e-05
+      }
+    ],
+    "dados_C": [
+      {
+        "C": 0.0,
+        "beta": 5.999999999999999,
+        "desvio_de_2m": -8.881784197001252e-16
+      },
+      {
+        "C": 0.8,
+        "beta": 5.999999999999999,
+        "desvio_de_2m": -8.881784197001252e-16
+      },
+      {
+        "C": 2.0,
+        "beta": 5.999999999999999,
+        "desvio_de_2m": -8.881784197001252e-16
+      },
+      {
+        "C": 5.0,
+        "beta": 5.999999999999999,
+        "desvio_de_2m": -8.881784197001252e-16
+      }
+    ],
+    "conclusao": "estrutural, nao discretizacao, nao a constante"
+  },
+  "erro_do_28": {
+    "causa": "tratei sum w t^2 como int w t^2 dr; a soma discreta e a integral nao tem o mesmo expoente",
+    "dados_soma_vs_integral": [
+      {
+        "N": 100,
+        "soma": 4.1061577706476996e-36,
+        "integral": 9.090909090818183e-35
+      },
+      {
+        "N": 1000,
+        "soma": 3.665732047900614e-35,
+        "integral": 9.090909090818183e-35
+      },
+      {
+        "N": 10000,
+        "soma": 3.6237610732703134e-34,
+        "integral": 9.090909090818183e-35
+      }
+    ]
+  },
+  "o_que_e_deles": "arXiv:2609.21638: limite de deteccao com Fisher ESCALAR, i.e. ruido homocedastico. Na nossa linguagem e' c=0: beta = 2m.",
+  "o_que_seria_nosso": "o termo 2c*p_max, de sigma_u = eps u^c (ruido multiplicativo, Fisher dependente de r). PENDENTE de busca de prior art.",
+  "pendente": "buscar 'multiplicative noise detection limit' e 'heteroscedastic Fisher information power law exponent'"
+}
