@@ -1425,7 +1425,7 @@ Depois de derrubar o PR, procurei o que NAO muda. O posto numerico
     r_min: 0.5->8  0.8->10  1.0->10  1.6->9  2.0->9  2.5->8
            3.2->7  5.0->6   10.0->5
 
-Maximo 10 em `r_min ~ 1`. Nosso caso (`r_min=3.2`, ISCO de Kerr) da **7**.
+Maximo 10 em `r_min ~ 1`. Nosso caso (`r_min=3.2`) da **7**. [CORRIGIDO pela L80: 3.2 NAO e ISCO]
 E a razao de escala segue, com `R^2 = 0.9997`:
 
     ln(s_1/s_8) = 10.958 + 7.302 ln(r_min)
@@ -1434,8 +1434,10 @@ O expoente `7.302 ~ 7` e' o INDICE do autovalor -- contabilidade de expoentes:
 peso `r^-6` mais decaimento `1/r^m`.
 
 **Consequencia pratica:** 7 e' o numero de ordens que o dado separa de fato.
-Nao melhora com mais ordens, mais dados ou outro peso. So' com `r_min` menor,
-que a fisica fixa no ISCO.
+Nao melhora com mais ordens, mais dados ou outro peso. So' com `r_min` menor.
+
+[CORRIGIDO pela L80: eu escrevi que `r_min` e' fixado pela fisica no ISCO.
+ERRADO -- ver L80. `r_min=3.2` e' piso de grade; o ISCO e' 4.36.]
 
 ## L65. Trate a base como hipotese, nao como notacao
 
@@ -1538,12 +1540,13 @@ Da L69, com `(H^-1)_mm` independente de `r_min`:
     Var(c_m) ~ r_min^(2m+c-1)
 
 O expoente cresce de 2 por ordem. Cada ordem adicional custa um fator
-`r_min^2` (10.24 no ISCO de Kerr). Consequencias:
+`r_min^2` (10.24 com r_min=3.2). Consequencias:
 
   - "quantas ordens consigo medir" NAO e' propriedade da base. Depende de
     `sigma` e de `r_min`, e o corte e' geometrico.
   - baixar `r_min` de 3.2 para 2.0 melhora a variancia da ordem 8 por 1.9e4
-  - mas `r_min = 3.2` (ISCO) e' fixado pela fisica, nao pelo desenho.
+  - e `r_min` e' ALAVANCA LIVRE de desenho [CORRIGIDO pela L80: eu tinha
+    escrito que 3.2 era ISCO fixado pela fisica. Nao e': o ISCO e' 4.36].
 
 **Regra:** quando alguem perguntar "quantos modos esta familia separa", a
 resposta certa nao e' um numero. E' `Var(c_m) ~ r_min^(2m)` mais um sigma.
@@ -1722,3 +1725,51 @@ nova custa mais que a anterior, nao um valor fixo.
 **Regra:** quando uma soma de expoentes entra no determinante, o expoente total
 cresce quadraticamente e o custo marginal linearmente. Nao extrapole "custo por
 ordem" de uma tabela curta: em N=4 o marginal e' 8.5, em N=128 e' 132.5.
+
+## L80. Nao importe uma constante sem conferir o VALOR no seu cenario
+
+**O erro.** Escrevi nos #20-#24 que `r_min = 3.2` era o ISCO de Kerr,
+"fisicamente fixo pela natureza". Repeti em 4 docs e 3 licoes. E' falso:
+
+    M = 1.5, a = 0.8   (parametros do projeto)
+    r_isco(a=0.8, M=1.5) = 4.3600
+    R_MIN da grade       = 3.2     -> 26.6% ABAIXO do ISCO
+
+`3.2` e' so' o piso da grade (`experimento_13`: `R_MIN, R_MAX = 3.2, 200.0`).
+A grade entra DENTRO da regiao sem orbita circular estavel.
+
+**Consequencia numerica.** `Var ~ r_min^(2m+c-1)`, entao usar 3.2 em vez de
+4.36 divide a variancia por `(4.36/3.2)^(2m+5)` = 16x (m=2) a 662x (m=8).
+Os numeros do #22 sao bons demais por esse fator. A FORMULA esta certa; o
+`r_min` usado e' que nao era o que eu disse.
+
+**O que NAO quebrou.** `G = D H D`, a congruencia, `det = r^-2S det H` e
+`Var = sigma^2 r^(2m+c-1)(H^-1)` sao identidades ALGEBRICAS em `r`. Valem
+para qualquer `r`. So' a INTERPRETACAO de `r` estava errada.
+
+**Leitura correta:** `r_min` e' ALAVANCA LIVRE de desenho; a fisica impoe
+PISO (o ISCO), nao o valor. Baixar abaixo do ISCO "melhora" a precisao mas
+mede o vazio.
+
+**Regra:** ao usar um parametro como "constante fisica", calcule-o a partir dos
+parametros REAIS do modelo e compare com o valor que esta no codigo. 3.2 e' um
+numero plausivel para um ISCO (Schwarzschild com M~0.53, ou Kerr com a~0.74 e
+M=1) -- e foi por isso que passou por 5 experimentos sem ser checado.
+Plausibilidade nao e' verificacao.
+
+## L81. O ganho fisico real e' precisao por ordem, nao numero de ordens
+
+Com a errata da L80, a alavanca fisica e' o spin: `r_min >= r_isco(a)`, e o
+ISCO desce com `a`. De a=0.8 (projeto) para a=1.0:
+
+    VARIANCIA: (4.36/1.5)^(2m+5) = 1.48e4 (m=2) a 5.39e9 (m=8)
+    ORDENS:    n_max 6.44 -> 10.28  (= 2.0x, com tol=1e-8)
+
+Duas ordens de magnitude de diferenca separam as duas leituras. Se eu tivesse
+so' olhado "quantas ordens ganho", concluiria que spin quase nao ajuda (2x).
+O ganho esta' na variancia POR ORDEM (1e4 a 1e9).
+
+**Regra:** quando a lei e' `Var ~ r^(2m)`, a alavanca em `r` e' EXPONENCIAL em
+`m`. Nunca meca o ganho pelo numero de ordens (que e' logaritmico); meca pelo
+fator de variancia por ordem. As duas respostas diferem por ordens de grandeza
+e levam a decisoes opostas.

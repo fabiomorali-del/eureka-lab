@@ -68,9 +68,14 @@ Erro ~`1e-46` — o piso do mpmath a dps=60. **A lei é exata, não ajustada.**
 | 8 | 4.1e+10 | 1.9e+04 | 1.8e+02 |
 | 10 | 4.3e+12 | 1.3e+05 | 4.8e+02 |
 
-`r_min = 3.2` é o ISCO de Kerr — fisicamente fixo. Baixar `r_min` significa
-observar mais perto do horizonte, o que exige outro tipo de medida (não mais
-trajetórias de estrelas).
+> **ERRATA (Exp #26):** escrevi aqui que `r_min = 3.2` era o ISCO. **Não é.**
+> Com `M = 1.5` e `a = 0.8` (parâmetros do projeto), `r_isco = 4.3600`. O `3.2`
+> é apenas o piso da grade, e está 27% **abaixo** do ISCO. A fórmula e a tabela
+> acima continuam válidas como álgebra; o que estava errado era a leitura
+> física de `r_min`. Ver `docs/EXPERIMENTO-26.md`.
+
+`r_min = 3.2` **não** é o ISCO — é o piso da grade. O ISCO real é `4.36`, e
+a grade entra 27% dentro dele.
 
 E o custo é **exponencial em `m`**: cada ordem adicional multiplica o requisito
 de precisão por `r_min² = 10.24`.

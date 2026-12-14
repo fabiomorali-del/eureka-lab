@@ -1,0 +1,209 @@
+{
+  "experimento": 26,
+  "titulo": "ERRATA: r_min=3.2 nao e' o ISCO; o ISCO e' 4.36",
+  "validade_formula_isco": [
+    {
+      "a": 0.0,
+      "r_isco_M": 6.0,
+      "tabelado": 6.0
+    },
+    {
+      "a": 0.5,
+      "r_isco_M": 4.233002529530826,
+      "tabelado": 4.233
+    },
+    {
+      "a": 0.9,
+      "r_isco_M": 2.320883041761887,
+      "tabelado": 2.3209
+    },
+    {
+      "a": 0.99,
+      "r_isco_M": 1.4544979380596716,
+      "tabelado": 1.4545
+    },
+    {
+      "a": 1.0,
+      "r_isco_M": 1.0,
+      "tabelado": 1.0
+    }
+  ],
+  "erro": {
+    "afirmado": "r_min=3.2 e' o ISCO de Kerr, fisicamente fixo",
+    "real": "r_isco(a=0.8, M=1.5) = 4.3600; 3.2 e' piso de grade",
+    "defasagem_pct": 26.604928565402542,
+    "parametros": {
+      "M": 1.5,
+      "a": 0.8,
+      "R_MIN_grade": 3.2
+    },
+    "tabela": [
+      {
+        "a": 0.0,
+        "r_isco": 9.0,
+        "R_MIN_dentro": 1.0
+      },
+      {
+        "a": 0.3,
+        "r_isco": 7.467925245863925,
+        "R_MIN_dentro": 1.0
+      },
+      {
+        "a": 0.5,
+        "r_isco": 6.34950379429624,
+        "R_MIN_dentro": 1.0
+      },
+      {
+        "a": 0.7,
+        "r_isco": 5.089692705272446,
+        "R_MIN_dentro": 1.0
+      },
+      {
+        "a": 0.8,
+        "r_isco": 4.359965781696293,
+        "R_MIN_dentro": 1.0
+      },
+      {
+        "a": 0.9,
+        "r_isco": 3.481324562642831,
+        "R_MIN_dentro": 1.0
+      },
+      {
+        "a": 0.95,
+        "r_isco": 2.905856817209494,
+        "R_MIN_dentro": 0.0
+      },
+      {
+        "a": 0.99,
+        "r_isco": 2.1817469070895075,
+        "R_MIN_dentro": 0.0
+      },
+      {
+        "a": 1.0,
+        "r_isco": 1.5,
+        "R_MIN_dentro": false
+      }
+    ]
+  },
+  "consequencia_variancia": [
+    {
+      "m": 2,
+      "fator": 16.18072297053442
+    },
+    {
+      "m": 4,
+      "fator": 55.76097158818166
+    },
+    {
+      "m": 6,
+      "fator": 192.15989039056566
+    },
+    {
+      "m": 8,
+      "fator": 662.2091119147649
+    }
+  ],
+  "ganho_com_spin": [
+    {
+      "a": 0.8,
+      "r_isco": 4.359965781696293,
+      "ganho_vs_a08": {
+        "2": 1.0,
+        "4": 1.0,
+        "6": 1.0,
+        "8": 1.0
+      }
+    },
+    {
+      "a": 0.9,
+      "r_isco": 3.481324562642831,
+      "ganho_vs_a08": {
+        "2": 7.579614163915454,
+        "4": 18.64667342620201,
+        "6": 45.87284027183452,
+        "8": 112.85216545103907
+      }
+    },
+    {
+      "a": 0.95,
+      "r_isco": 2.905856817209494,
+      "ganho_vs_a08": {
+        "2": 38.53717074294843,
+        "4": 195.3058742961408,
+        "6": 989.8076013159229,
+        "8": 5016.331900684361
+      }
+    },
+    {
+      "a": 0.99,
+      "r_isco": 2.1817469070895075,
+      "ganho_vs_a08": {
+        "2": 508.28630277908513,
+        "4": 8106.31085837674,
+        "6": 129282.01167993495,
+        "8": 2061830.4474148583
+      }
+    },
+    {
+      "a": 1.0,
+      "r_isco": 1.5,
+      "ganho_vs_a08": {
+        "2": 14809.022596287985,
+        "4": 1057045.5026953549,
+        "6": 75450299.80901967,
+        "8": 5385527611.398986
+      }
+    }
+  ],
+  "ordens_com_spin": [
+    {
+      "a": 0.0,
+      "r_isco": 9.0,
+      "n_max_1e8": 5.140388835753876,
+      "ganho_vs_a0": 1.0
+    },
+    {
+      "a": 0.5,
+      "r_isco": 6.34950379429624,
+      "n_max_1e8": 5.6947617184433685,
+      "ganho_vs_a0": 1.1078464879609036
+    },
+    {
+      "a": 0.8,
+      "r_isco": 4.359965781696293,
+      "n_max_1e8": 6.443594410480576,
+      "ganho_vs_a0": 1.2535227618701292
+    },
+    {
+      "a": 0.9,
+      "r_isco": 3.481324562642831,
+      "n_max_1e8": 6.994202209119311,
+      "ganho_vs_a0": 1.3606367986155583
+    },
+    {
+      "a": 0.99,
+      "r_isco": 2.1817469070895075,
+      "n_max_1e8": 8.502819681112065,
+      "ganho_vs_a0": 1.6541199416610017
+    },
+    {
+      "a": 1.0,
+      "r_isco": 1.5,
+      "n_max_1e8": 10.280777671507751,
+      "ganho_vs_a0": 2.0
+    }
+  ],
+  "o_que_nao_muda": [
+    "G = D H D (#21) -- identidade algebrica em r",
+    "G(c r) = D_c G D_c (#21) -- idem",
+    "det G = r^-2S det H (#21) -- idem",
+    "Var = sigma^2 r^(2m+c-1) (H^-1)_mm (#22) -- idem",
+    "Var ~ r^(-2m) e det ~ r^(-N^2) (#24, #25) -- idem"
+  ],
+  "o_que_muda": [
+    "r_min NAO e' fixado pela fisica; e' alavanca livre",
+    "a fisica impoe PISO (ISCO), nao o valor",
+    "os numeros de variancia do #22 sao 16x-662x menores que os de uma grade fisicamente valida",
+    "a grade do projeto entra dentro do ISCO (r<4.36): extrapolacao"
+  ]
+}
