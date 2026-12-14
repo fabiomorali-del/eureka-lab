@@ -1,0 +1,123 @@
+{
+  "experimento": 33,
+  "titulo": "Clustering com parada no limite de resolucao derivado",
+  "problema_aberto": "arXiv:2609.21638 Conclusion: 'clustering methods that automatically extract a single law whenever the data lie below the subgroup limit'",
+  "estatistica": "se_i = sigma/sqrt(S1_i); se_grupo = sigma/sqrt(sum S1); se_diff = sigma*sqrt(1/S1a + 1/S1b); parada quando gap < z*se_diff, z=2",
+  "correcoes": {
+    "v1_estatistica": "calculava sigma_beta com formula sem sentido (8.5e-01); k_por_bic quebrava com k=1",
+    "v1_algoritmo": "aglomerava SISTEMAS e parava no primeiro gap grande -> nenhum par excedia o limite -> K=24 para K_true=3 (0/8 acertos). v2 funde enquanto algum par for indistingivel."
+  },
+  "varredura_separacao": [
+    {
+      "delta": 0.005,
+      "K_true": 3,
+      "K_limite": 7,
+      "K_BIC": 6,
+      "K_gap": 8,
+      "se_diff": 0.00439092095522399,
+      "razao": 1.138713279284013
+    },
+    {
+      "delta": 0.01,
+      "K_true": 3,
+      "K_limite": 7,
+      "K_BIC": 6,
+      "K_gap": 7,
+      "se_diff": 0.003987999916973589,
+      "razao": 2.5075226199073732
+    },
+    {
+      "delta": 0.02,
+      "K_true": 3,
+      "K_limite": 8,
+      "K_BIC": 6,
+      "K_gap": 4,
+      "se_diff": 0.00433591503244596,
+      "razao": 4.612636513939637
+    },
+    {
+      "delta": 0.03,
+      "K_true": 3,
+      "K_limite": 9,
+      "K_BIC": 6,
+      "K_gap": 5,
+      "se_diff": 0.0044223401763070725,
+      "razao": 6.783738655096373
+    },
+    {
+      "delta": 0.05,
+      "K_true": 3,
+      "K_limite": 10,
+      "K_BIC": 6,
+      "K_gap": 7,
+      "se_diff": 0.004219520546377746,
+      "razao": 11.8496875297651
+    },
+    {
+      "delta": 0.1,
+      "K_true": 3,
+      "K_limite": 12,
+      "K_BIC": 6,
+      "K_gap": 4,
+      "se_diff": 0.003932396585285455,
+      "razao": 25.429785076659797
+    },
+    {
+      "delta": 0.2,
+      "K_true": 3,
+      "K_limite": 14,
+      "K_BIC": 6,
+      "K_gap": 13,
+      "se_diff": 0.003926604710943452,
+      "razao": 50.93458973412826
+    },
+    {
+      "delta": 0.4,
+      "K_true": 3,
+      "K_limite": 15,
+      "K_BIC": 6,
+      "K_gap": 10,
+      "se_diff": 0.00421448180850635,
+      "razao": 94.91083795703072
+    }
+  ],
+  "varredura_N": [
+    {
+      "N": 60,
+      "se_diff": 0.00869682317740106,
+      "K_limite": 6,
+      "K_BIC": 6
+    },
+    {
+      "N": 120,
+      "se_diff": 0.007028393752590276,
+      "K_limite": 9,
+      "K_BIC": 6
+    },
+    {
+      "N": 300,
+      "se_diff": 0.004062851304099404,
+      "K_limite": 13,
+      "K_BIC": 6
+    },
+    {
+      "N": 600,
+      "se_diff": 0.003039282229664974,
+      "K_limite": 17,
+      "K_BIC": 6
+    },
+    {
+      "N": 1200,
+      "se_diff": 0.002162809169431085,
+      "K_limite": 19,
+      "K_BIC": 6
+    }
+  ],
+  "acertos": 0,
+  "fragilidade": "SIGMA passado como verdadeiro; num caso real precisa ser estimado",
+  "prior_art_proximo": [
+    "excess scatter test (2609.21638) -- global, nao retorna grupos",
+    "Distinguishability criterion (arXiv:2404.15967) -- threshold escolhido",
+    "BIC stopping para AHC -- threshold escolhido"
+  ]
+}

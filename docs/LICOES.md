@@ -2095,3 +2095,63 @@ O que sobra de valor real do projeto:
 de 1 em 3. Nao e' fracasso: e' o experimento dizendo onde NAO cavar. Degradar
 isso em "continue cavando" e' gastar tokens para aprender o que a literatura ja'
 sabe.
+
+## L99. Look-elsewhere: merge local dentro de um grupo real para cedo
+
+Tentei separar grupos de expoentes comparando pares com o limite de resolucao.
+Falhou 0/8 com `K_limite` de 7 a 15 quando `K_true=3`. Diagnostico:
+
+Uma SUBAMOSTRA de 10 pontos DENTRO de um grupo real, com 300 sistemas:
+    se_subamostra = 0.03/sqrt(10) = 0.0095
+    diferenca entre submedias por flutuacao ~ 0.013
+    razao 1.4  -- vizinha do limite z=2
+
+Logo o algoritmo para DENTRO do grupo, porque flutuacao local parece
+separacao real. Com 300 sistemas ha' ~300 chances de achar um par que
+"parece" separado (look-elsewhere), e a chance de nenhum parecer e' baixa.
+
+Confirmado pelo outro lado: com K_true=1 o chi2 GLOBAL da' 306.9 contra
+gl=299 (p~0.4) -- o teste global acerta, o merge LOCAL erra.
+
+**Regra:** qualquer criterio de parada que olhe par a par precisa de correcao
+para multiplas comparacoes (Bonferroni, FDR, ou um teste global). Um limite
+derivado para UMA comparacao nao vale para ~N comparacoes. Esse e' o motivo
+estrutural de o problema de clustering com limite derivado estar aberto.
+
+## L100. Penalidade de BIC nao se aplica a chi2 (erro de 2 ordens de grandeza)
+
+Tentei escolher K minimizando `chi2_dentro + k*log(n)`. Nunca acertou: K de
+5 a 7 para K_true=3, e K=6 para K_true=1.
+
+Diagnostico: `k*log(n) ~ 6*5.7 = 34` enquanto chi2 cai de 294 para 0 quando
+k vai de 1 a n. A penalidade nunca compensa.
+
+**O erro:** `-0.5*k*log(n)` e' a penalidade de BIC para a LOG-VEROSSIMILHANCA
+de um modelo. chi2 nao e' -2 log-verossimilhanca de um modelo nessa
+parametrizacao -- chi2 e' um estatistico de teste cuja distribuicao sob H0
+tem media gl. A penalidade correta para uma sequencia de chi2 com
+nao-centralidade crescente escala como ~2*gl*log(gl), e tem que ser derivada
+do proprio limite de resolucao, nao importada.
+
+**Regra:** antes de somar uma penalidade a um estatistico, confirme que a
+penalidade corresponde aquele estatistico. "BIC" nao e' uma constante
+universal de regularizacao; e' -0.5*k*log(n) APENAS para log-verossimilhanca.
+Somar BIC a chi2 e' comparar unidades diferentes.
+
+## L101. O limite derivado funciona; traduzir "ha estrutura" em "sao K grupos" nao
+
+O que ficou claro no #33, medido nos dois sentidos:
+
+  quando ha' UM grupo  : chi2 global = 306.9 vs gl=299  -> p~0.4  CORRETO
+  quando ha' TRES      : chi2 global excede            -> detecta CORRETO
+
+O limite de resolucao do 2609.21638 faz o seu trabalho. O que nao existe e'
+a traducao "o teste global detectou estrutura -> os grupos sao exatamente
+estes K". Essa traducao exige (a) correcao para multiplas comparacoes (L99)
+e (b) uma penalidade derivada do limite (L100).
+
+**Regra:** quando um problema aberto pede "um metodo que devolva X", os
+autores normalmente ja' tem a PARTE FACIL (detectar que X existe). A parte
+que falta e' a ESTIMACAO de X -- e ela costuma exigir penalidade derivada,
+nao importada. Antes de atacar o problema, separe "detectar" de "estimar" e
+verifique qual dos dois ja' esta' resolvido.
